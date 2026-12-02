@@ -100,11 +100,14 @@ function showPhase(id, first){
   const box = document.getElementById("phase");
   box.innerHTML = `<article class="phase">
     <header class="ph-head"><div class="ph-num">${pad(i + 1)}</div><div><h2>${f.titre}</h2><p>${f.intro}</p></div><span class="status ${f.statut}">${LBL[f.statut]}</span></header>
-    ${f.blocs.map((b, k) => `<section class="blk" data-k="${k}">${bloc(b)}</section>`).join("")}
+    ${f.blocs.map((b, k) => { const pe = f.blocs[k - 1], ne = f.blocs[k + 1], eq = b.type === "equation";
+      const open = eq && !(pe && pe.type === "equation") ? `<div class="eq-row">` : "", close = eq && !(ne && ne.type === "equation") ? `</div>` : "";
+      return open + `<section class="blk${eq ? " blk-eq" : ""}" data-k="${k}">${bloc(b)}</section>` + close; }).join("")}
     <nav class="ph-nav">${prev ? `<button data-id="${prev.id}"><small>← Étape précédente</small><b>${prev.court}</b></button>` : "<span></span>"}
       ${next ? `<button class="nx" data-id="${next.id}"><small>Étape suivante →</small><b>${next.court}</b></button>` : ""}</nav>
   </article>`;
   box.querySelectorAll(".ph-nav button").forEach(b => b.onclick = () => go(b.dataset.id));
+  box.querySelectorAll("[data-stl]").forEach(el => import("./viewer3d.js").then(m => m.mount(el, el.dataset.stl)).catch(() => {}));
   box.querySelectorAll("[data-pieuvre]").forEach(el => WIDGETS.pieuvre(el, JSON.parse(el.dataset.pieuvre)));
   f.blocs.forEach((b, k) => { if (b.type === "widget" && WIDGETS[b.nom]) WIDGETS[b.nom](box.querySelector(`[data-k="${k}"]`)); });
   if (!first) { const bar = document.getElementById("pbar"), top = box.getBoundingClientRect().top + scrollY - bar.offsetHeight;
@@ -131,6 +134,8 @@ function bloc(b){
     case "docs": return T("Documents") + `<div class="docs">${b.items.map(d => `<a class="doc" href="${d.lien || "#"}" ${d.lien ? 'target="_blank"' : ""}><i>${(d.lien.split(".").pop() || "PDF").toUpperCase().slice(0, 4) || "PDF"}</i>${d.nom}</a>`).join("")}</div>`;
     case "barres": { const mx = Math.max(...b.items.map(i => i.val), b.ref ? b.ref.val : 0) * 1.08;
       return T(b.titre) + `<div class="card bars">${b.items.map(i => `<div class="bar-row"><span class="bar-l">${i.label}</span><div class="bar-t">${b.ref ? `<i class="bar-ref" style="left:${b.ref.val / mx * 100}%"></i>` : ""}<div class="bar-f ${i.alerte ? "al" : ""}" style="width:${i.val / mx * 100}%"></div></div><b class="bar-v">${i.note || (String(i.val).replace(".", ",") + " " + (b.unite || ""))}</b></div>`).join("")}${b.ref ? `<p class="bar-leg"><i></i>${b.ref.label}</p>` : ""}</div>`; }
+    case "stl3d": return T(b.titre) + `<div class="card v3d" data-stl="${b.src}"><div class="v3d-stage"><img class="v3d-ph" src="assets/img/cao-stl-iso.png" alt=""></div>
+      <div class="v3d-bar">${[["iso", "3D"], ["dessus", "Dessus"], ["cote", "Côté"], ["face", "Face"]].map(([k, l], i) => `<button class="chip ${i ? "" : "on"}" data-v="${k}">${l}</button>`).join("")}<span class="mut mono">${b.legende || ""}</span></div></div>`;
     case "fast": return T(b.titre) + `<div class="card fast"><div class="fast-root">${b.racine}</div><div class="fast-br">${b.branches.map((x, i) => `<div class="fast-row"><div class="fast-f"><small>F${i + 1}</small>${x.f}</div><div class="fast-s">${x.s.map(y => `<div>${y}</div>`).join("")}</div></div>`).join("")}</div></div>`;
     case "pieuvre": return T(b.titre) + `<div class="card pv" data-pieuvre='${JSON.stringify(b).replace(/'/g, "&#39;")}'></div>`;
     case "plages": { const lg = v => Math.log(v), x = v => (lg(v) - lg(b.min)) / (lg(b.max) - lg(b.min)) * 100;

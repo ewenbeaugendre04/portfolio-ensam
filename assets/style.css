@@ -112,8 +112,10 @@ img{max-width:100%;display:block}
 .steps .card{position:relative;padding-top:52px;background:var(--tint);border-color:transparent}
 .steps .card::before{counter-increment:s;content:"0" counter(s);position:absolute;top:20px;left:28px;font:500 .8rem var(--mono);color:var(--c)}
 .steps h4{font-size:1.1rem;margin-bottom:6px}.steps p{margin:0;color:var(--mut)}
-.eq{background:var(--c-dk);color:#fff;border-radius:var(--r);padding:28px 32px}
-.eq .f{font:500 1.35rem var(--mono);margin:6px 0}.eq .l{font:.8rem var(--mono);color:rgba(255,255,255,.6)}
+.eq{background:var(--c-dk);color:#fff;border-radius:var(--r);padding:16px 20px;height:100%}
+.eq .eyebrow{font-size:.66rem}
+.eq .f{font:500 .95rem/1.5 var(--mono);margin:6px 0 4px;overflow-wrap:anywhere}.eq .l{font:.74rem/1.45 var(--mono);color:rgba(255,255,255,.65);margin:0}
+.eq-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:40px}.eq-row .blk{margin:0}
 .quote{position:relative;background:var(--c);color:#fff;padding:32px 36px 32px 76px;border-radius:var(--r);font-size:1.2rem;font-weight:500;line-height:1.5}
 .quote::before{content:"“";position:absolute;left:26px;top:14px;font:700 4rem/1 var(--sans);color:var(--acc)}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
@@ -262,3 +264,14 @@ body.in-projet .switch{display:none}
 .bm-sc span{background:var(--tint);border-radius:8px;padding:8px;font:.66rem var(--mono);color:var(--mut)}
 .bm-sc b{display:block;font:700 1rem var(--sans);color:var(--c)}
 @media(max-width:900px){.bm-wrap{grid-template-columns:1fr}}
+
+/* Visionneuse 3D */
+.v3d{padding:0;overflow:hidden}
+.v3d-stage{position:relative;height:440px;background:radial-gradient(circle at 50% 40%,#fff,#f1eef0);cursor:grab}
+.v3d-stage canvas{position:absolute;inset:0}
+.v3d-ph{position:absolute;inset:0;margin:auto;max-width:70%;max-height:80%;object-fit:contain;transition:opacity .4s}
+.v3d.ready .v3d-ph{opacity:0}
+.v3d-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line)}
+.v3d-bar span{font-size:.72rem;margin-left:auto}
+@media(max-width:820px){.v3d-stage{height:320px}.v3d-bar span{margin:4px 0 0;width:100%}}
+.gal .ph-img img{height:240px;width:100%;object-fit:contain;padding:10px}

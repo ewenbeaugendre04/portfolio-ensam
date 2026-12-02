@@ -13,3 +13,4 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | TP_flexion 3 points 2026 copy.docx | 1bMASp8wompDWcCYRAXdQmNlYQ031zcT9 | mat | 02/12/2026 |
 | TP Flexion 3 points - MARET BEAUGENDRE.xlsx | 1I33p1znLmXns2iY664VvpOYe3St_YjwG | mat (non téléchargeable : 13 Mo > 10 Mo) | 02/12/2026 |
 | EDC Rdm Pied.pdf | 1KEPJ_MJl8fL6Hz3KHTRNmegLbY81vuFD | rdm | 02/12/2026 |
+| Pied_prothétique - MARET_BEAUGENDRE - PGE 1A TD2.stl | 1yVTRRDJtLxkW3hoOVqLzVpOJaF5EUAD_ | cao (visionneuse 3D + vues) | 02/12/2026 |

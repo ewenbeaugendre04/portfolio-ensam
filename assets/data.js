@@ -16,6 +16,7 @@
    { type:"tableau",  titre, entetes:[...], lignes:[[...]] }
    { type:"equation", titre, formule, legende }
    { type:"citation", html }                                   (point clé mis en avant)
+   { type:"stl3d",    titre, src:"assets/models/x.stl", legende }  (visionneuse 3D)
    { type:"widget",   nom:"map"|"matrice"|"rdm"|"courbe"|"iterations" }
    { type:"docs",     items:[{nom, lien}] }
    { type:"bilan",    titre, reussites:[...], difficultes:[...] }
@@ -77,7 +78,7 @@ const BREVETS = [
   {"n": 26, "titre": "Pied artificiel", "num": "CH83211A", "date": "01/12/1919", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DCH83211A", "dep": "Bocksberger Oscar", "x": -1, "y": -1},
   {"n": 27, "titre": "Pied prothétique", "num": "WO2020012319A1", "date": "16/01/2020", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DWO2020012319A1", "dep": "Comité International de la Croix-Rouge (CICR)", "x": 1, "y": 3},
   {"n": 28, "titre": "Additive manufacturing produced prosthetic foot", "num": "US2016106555A1", "date": "21/04/2016", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DUS2016106555A1", "dep": "Ohio Willow Wood Co", "x": 2, "y": 3},
-  {"n": 29, "titre": "Method for design and manufacture of compliant prosthetic foot", "num": "US12090067B2", "date": "17/09/2029", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DUS12090067B2", "dep": "Massachusetts Institute of Technology", "x": 3, "y": 2}
+  {"n": 29, "titre": "Method for design and manufacture of compliant prosthetic foot", "num": "US12090067B2", "date": "21/04/2023", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DUS12090067B2", "dep": "Massachusetts Institute of Technology", "x": 3, "y": 2}
 ];
 
 const PROJETS = {
@@ -86,7 +87,7 @@ const PROJETS = {
     sousTitre: "Un pied monobloc imprimé en 3D pour un enfant de 8 ans, du cahier des charges à l'essai sur banc",
     image: "assets/img/cao-hero.png",
     binome: ["Benoît Maret", "Ewen Beaugendre"],
-    encadrants: "N. Maranzana · X. Bonnet",
+    encadrants: "Xavier Bonnet · Pierre-Yves Rohan",
     resume: "Concevoir, dimensionner et valider un pied prothétique pour enfant fabriqué en impression 3D PLA. Il doit avoir une flèche de 23 mm sous 270 N appliqués à 20° sur l'avant-pied, et résister à 1080 N.",
     specs: [
       { val: "20°", label: "Angle de chargement" },
@@ -178,7 +179,7 @@ const PROJETS = {
       { id: "rdm", court: "RDM", titre: "Dimensionnement RDM — modèle poutre", statut: "fait",
         intro: "Trois premiers modèles calculés à la main, tous refusés en résistance, puis une architecture monobloc dont on fixe les trois épaisseurs avec un modèle poutre d'Euler-Bernoulli.",
         blocs: [
-          { type: "texte-figure", fond: "teinte", titre: "Étape 1 — Premiers modèles (24/09/2026)", html: "<p>Avant l'architecture finale, nous avons calculé trois modèles de lame de plus en plus réalistes, avec une même méthode : <b>imposer la flèche de 23 mm sous 270 N à 20°</b>, en déduire l'épaisseur, puis vérifier la contrainte de flexion avec un coefficient de sécurité de 4.</p><p class='mut' style='font-size:.9rem'>Données : E = 3 250 MPa, Re ≈ 101 MPa → Re/4 = 25,25 MPa, b = 40 mm. Encadrant : X. Bonnet.</p>", src: "assets/img/rdm-modeles-edc.jpg", legende: "Esquisses des modèles 1 et 2 sous l'emboîture" },
+          { type: "texte-figure", fond: "teinte", titre: "Étape 1 — Premiers modèles (24/09/2026)", html: "<p>Avant l'architecture finale, nous avons calculé trois modèles de lame de plus en plus réalistes, avec une même méthode : <b>imposer la flèche de 23 mm sous 270 N à 20°</b>, en déduire l'épaisseur, puis vérifier la contrainte de flexion avec un coefficient de sécurité de 4.</p><p class='mut' style='font-size:.9rem'>Données : E = 3 250 MPa, Re ≈ 101 MPa → Re/4 = 25,25 MPa, b = 40 mm. Encadrant : X. Bonnet.</p>", src: "assets/img/rdm-modele-simple-donnees.jpg", legende: "Modèle simple : poutre encastrée chargée à 20° — données de départ" },
           { type: "etapes", titre: "Trois modèles, une même démarche", items: [
             { titre: "Modèle simple", texte: "Poutre droite encastrée, section constante, L = 165 mm. La flèche de 23 mm donne h = 11,51 mm, mais σmax = 47,4 MPa." },
             { titre: "Modèle complexe 1", texte: "Section décroissante h(x) = a − kx. a = 16 mm est fixé par la résistance à l'encastrement ; c = 3,6 mm pour 23 mm de flèche. La contrainte max. se déplace à x = 117 mm : 35,2 MPa." },
@@ -206,7 +207,7 @@ const PROJETS = {
       { id: "cao", court: "CAO & impression", titre: "Conception CAO & impression", statut: "fait",
         intro: "Du calcul à l'architecture : une pièce unique imprimée sans support, qui intègre les cotes issues du dimensionnement.",
         blocs: [
-          { type: "figure", titre: "Architecture monobloc", src: "assets/img/cao-architecture.jpg", legende: "Pied monobloc : plaque de liaison, bras incliné, lame à section décroissante" },
+          { type: "texte-figure", fond: "teinte", titre: "Architecture monobloc", html: "<p>Une seule pièce, imprimée sans support : une <b>plaque de liaison</b> vissée sous l'emboîture, un <b>bras incliné</b> qui transmet l'effort et participe à la flèche, et une <b>lame à section décroissante</b> qui emmagasine puis restitue l'énergie.</p>", src: "assets/img/cao-stl-iso.png", legende: "Rendu du modèle STL" },
           { type: "etapes", titre: "Chaque zone a sa fonction", items: [
             { titre: "Plaque de liaison", texte: "Se lier à l'emboîture : 4 vis M5, entraxe 30 mm." },
             { titre: "Bras incliné (épaisseur e)", texte: "Transmettre l'effort au sol et participer à la flèche." },
@@ -214,7 +215,8 @@ const PROJETS = {
             { titre: "Monobloc, sans support", texte: "Une seule pièce imprimée (FC1), sans assemblage ni articulation." }] },
           { type: "texte", fond: "teinte", titre: "Lien avec le FAST", html: "<p>Fonction « Marcher » : en <b>plantiflexion</b>, le pied doit stabiliser, emmagasiner l'énergie et amortir ; en <b>dorsiflexion</b>, il doit restituer l'énergie.</p>" },
           { type: "chiffres", items: [{ val: "220 mm", label: "Longueur" }, { val: "110 mm", label: "Hauteur" }, { val: "42 mm", label: "Largeur" }, { val: "0,15 kg", label: "PLA avec les paramètres choisis (0,31 kg si plein)" }] },
-          { type: "galerie", titre: "Modèle CAO", items: [{ src: "assets/img/cao-iso.jpg", legende: "Vue isométrique" }, { src: "assets/img/cao-dessus.jpg", legende: "Vue de dessus" }] },
+          { type: "stl3d", titre: "Le pied en 3D", src: "assets/models/pied.stl", legende: "Modèle STL du pied — faites-le tourner, zoomez, ou choisissez une vue" },
+          { type: "galerie", titre: "Vues du modèle", items: [{ src: "assets/img/cao-stl-cote.png", legende: "Vue de côté — profil du pied (220 × 110 mm)" }, { src: "assets/img/cao-stl-dessus.png", legende: "Vue de dessus — plaque percée 4 × M5, largeur 42 mm" }] },
           { type: "tableau", titre: "Dimensions de pied par pointure (cm)", entetes: ["Pointure", "Longueur L", "Largeur A", "Largeur B"], focus: 0, lignes: [["<b>35</b>", "<b>22,9</b>", "<b>8,1</b>", "<b>5,2</b>"], ["36", "23,5", "8,15", "5,3"], ["37", "24,4", "8,3", "5,4"], ["38", "25", "8,4", "5,5"], ["39", "25,6", "8,5", "5,6"], ["40", "26,2", "8,6", "5,7"], ["41", "27", "8,7", "5,8"], ["42", "27,7", "8,8", "5,9"]] },
           { type: "liste", titre: "Cotes relevées sur le modèle", items: ["Lame : 17 mm au coude, 6,5 mm en bout", "Bras et plaque : 17 mm", "Plaque percée pour la liaison à l'emboîture", "Talon ajouté pour l'attaque du pas (flèche < 1 mm)", "Modèle poutre 1D symétrique dans le plan XY → il n'entre pas dans une pointure 35"] },
           { type: "texte-figure", fond: "sombre", titre: "Préparation de l'impression", html: "<p>Le pied est tranché dans Cura, imprimé à plat pour garder les couches dans le plan de flexion (cf. essai ISO 178). La matière est concentrée en périphérie : parois de 4 mm et remplissage de 20 %.</p><p>[À compléter : imprimante, durée, photos du pied n°1]</p>", src: "assets/img/cao-cura.jpg", legende: "Tranchage dans Cura" },
