@@ -103,6 +103,22 @@ const PROJETS = {
           { type: "chiffres", items: [{ val: "8 ans", label: "Enfant amputé sous le genou" }, { val: "27 kg", label: "→ effort max. 1 080 N en plantiflexion" }, { val: "Pointure 35", label: "Pied de 220 mm à loger dans la chaussure" }, { val: "6 mois", label: "Durée de vie minimale visée" }] },
           { type: "texte", fond: "teinte", titre: "Le constat", html: "<p>L'utilisateur est un <b>enfant de 8 ans amputé sous le genou</b> (amputation transtibiale). Les prothèses du marché sont chères et peu adaptées à un enfant en croissance, qui doit en changer souvent. L'impression 3D permet au contraire de produire vite, sur mesure et à bas coût.</p>" },
           { type: "citation", html: "Comment concevoir, pour un enfant amputé, un pied monobloc imprimé en 3D, à moins de 500 €, qui résiste à 1 080 N sans rompre pendant 6 mois ?" },
+          { type: "fast", titre: "Fonctions primaires — ce que le pied doit faire à chaque phase du pas", racine: "Marcher", branches: [
+            { f: "Plantiflexion", s: ["Stabiliser", "Emmagasiner l'énergie, amortir le poids"] },
+            { f: "Dorsiflexion", s: ["Restituer l'énergie", "Accrocher le sol en fin de mouvement"] }] },
+          { type: "etapes", titre: "Bête à cornes", items: [
+            { titre: "À qui rend-il service ?", texte: "Aux enfants amputés sous le genou, issus de familles aux moyens modestes." },
+            { titre: "Sur quoi agit-il ?", texte: "Sur le quotidien de l'enfant et sa capacité à se déplacer librement et en autonomie." },
+            { titre: "Dans quel but ?", texte: "Rendre la mobilité en remplaçant les petites articulations du pied par la déformation de la prothèse." }] },
+          { type: "tableau", titre: "Cycle de vie : du besoin au critère", entetes: ["Phase", "Besoin", "Traduction", "Critère"], lignes: [
+            ["Conception", "S'inspirer d'autres brevets pour la forme", "Forme", "Esthétique"],
+            ["Fabrication", "Impression 3D", "Coût matière", "—"],
+            ["Mise en place", "Se connecter à l'enfant", "Plaque carrée", "4 vis M5, entraxe 30 mm"],
+            ["Utilisation", "Résister aux chocs et à la déformation", "Enfant de 27 kg", "1 080 N en restant élastique"],
+            ["Maintenance", "Nettoyage", "Matériau résistant à l'eau et à la poussière", "Aucun recoin"],
+            ["Stockage", "Encombrement", "Chaussure pointure 35", "22 × 7 × 11 cm (L × l × h)"],
+            ["Vieillissement", "Usure quotidienne", "Frottements et déformations sur différents sols", "Durée de vie de 6 mois"],
+            ["Fin de vie", "Recyclage", "Matériau recyclable", "—"]] },
           { type: "pieuvre", titre: "Analyse fonctionnelle externe — diagramme pieuvre", centre: "Pied prothétique", fp: { id: "FP1", label: "Se déplacer (course, saut)", a: "Enfant amputé", b: "Sol" }, fc: [
             { id: "FC1", label: "Fabrication", detail: "Être fabriqué en impression 3D — 1 pièce" },
             { id: "FC2", label: "Coût", detail: "Coût matière + procédé < 500 €" },
@@ -125,9 +141,9 @@ const PROJETS = {
             ["<b>FC4</b> Durée d'utilisation", "Temps avant dégradation", "1 an", "6 mois mini", "F2"],
             ["<b>FC5</b> Confort, sans douleur", "Flèche", "< 23 mm", "23,5 mm max", "F0"],
             ["<b>FC6</b> Entrer dans la chaussure", "Longueur", "220 mm", "229 mm max", "F2"]] },
-          { type: "barres", titre: "Hiérarchisation des fonctions", unite: "%", items: [{ label: "FC3 Environnement", val: 26 }, { label: "FP1 Se déplacer", val: 23 }, { label: "FC5 Confort", val: 15 }, { label: "FC6 Dimensions", val: 15 }, { label: "FC1 Impression 3D", val: 13 }, { label: "FC4 Durée de vie", val: 8 }, { label: "FC2 Coût", val: 0, note: "[valeur à compléter]" }] },
+          { type: "barres", titre: "Hiérarchisation des fonctions", unite: "%", items: [{ label: "FC3 Environnement", val: 26 }, { label: "FP1 Se déplacer", val: 23 }, { label: "FC5 Confort", val: 15 }, { label: "FC6 Dimensions", val: 15 }, { label: "FC1 Impression 3D", val: 13 }, { label: "FC4 Durée de vie", val: 8 }, { label: "FC2 Coût", val: 0 }] },
           { type: "texte", fond: "sombre", titre: "Ce qu'on en retient", html: "<p>FC3 et FP1 pèsent à elles deux environ 50 % : <b>la sécurité mécanique de l'enfant passe avant le coût</b>. Ce sont elles qui guident le dimensionnement : résister à 1 080 N avec un coefficient de 4, tout en gardant une flèche de 23 mm pour le confort.</p>" },
-          { type: "docs", items: [{ nom: "Soutenance bloc 1", lien: "assets/docs/soutenance-bloc1.pdf" }] }
+          { type: "docs", items: [{ nom: "Rendu cahier des charges fonctionnel (30/09/2026)", lien: "assets/docs/cahier-des-charges.pdf" }, { nom: "Soutenance bloc 1", lien: "assets/docs/soutenance-bloc1.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 02 */
@@ -161,9 +177,11 @@ const PROJETS = {
             { label: "PLA", min: 2.2, max: 2.7, focus: true }, { label: "Polycarbonate (PC)", min: 2.4, max: 2.77 }] },
           { type: "chiffres", items: [{ val: "PLA", label: "Lame imprimée en fabrication additive" }, { val: "FDM", label: "Extrusion de matière" }, { val: "≈ 2,5 €/kg", label: "Prix matière" }, { val: "≈ 519 €", label: "Imprimante de bureau (Bambu Lab P2S)" }] },
           { type: "bilan", titre: "Procédé : impression FDM", reussites: ["Prototype rapide directement depuis la CAO", "Géométrie personnalisable : le pied suit la croissance", "Coût accessible"], difficultes: ["Limite élastique faible des polymères", "Porosités et anisotropie (cf. essai ISO 178)", "Ra de 0,2 à 0,4 mm : post-traitement possible"] },
+          { type: "texte-figure", fond: "sombre", titre: "Et l'emboîture ?", html: "<p>Le premier TP CES traitait aussi l'<b>emboîture</b>, qui doit être rigide et tenace plutôt que souple. On maximise le module d'Young et la ténacité (20 à 500 MPa·√m) tout en minimisant la masse volumique, puis le prix.</p><p>Ici, l'indice change complètement le classement : le <b>composite à fibres de carbone</b> répond à tous les critères. Il peut être mis en forme à l'ENSAM par moulage au sac sous vide : plus cher, mais sans porosité, avec un meilleur état de surface et répétable en petite série.</p>", src: "assets/img/mat-ces-emboiture.png", legende: "CES EduPack — E × ténacité en fonction de ρ (emboîture)", inverse: true },
           { type: "texte-figure", fond: "teinte", titre: "Pourquoi un essai de flexion ?", html: "<p>Lors de la marche, la lame se comporte comme une poutre encastrée côté jambe et chargée à son extrémité : sa raideur en flexion fixe la raideur du pied et la restitution d'énergie.</p><p>En flexion, la contrainte est nulle sur la fibre neutre et maximale sur les fibres extrêmes. On imprime donc le pied <b>« creux »</b> : des parois épaisses et un remplissage faible, sans perdre beaucoup de raideur. Mais une pièce imprimée est anisotrope et son comportement dépend du remplissage et des parois : il faut le mesurer.</p>", src: "assets/img/mat-cura-coupe-pied.jpg", legende: "Coupe du pied dans Cura : parois de 4 mm (5 lignes), remplissage 20 %" },
           { type: "texte-figure", titre: "Protocole — ISO 178 simplifiée", html: "<p>Éprouvettes 80 × 10 × 4 mm (b = 15 mm pour h = 8 mm), portée L = 64 mm, rayons du poinçon et des appuis de 5 mm. Vitesse de traverse de 5 mm/min, enregistrement continu de F = f(s) jusqu'à la rupture. Au moins 5 éprouvettes par configuration, à 20 °C.</p><p>Les courbes brutes sont transformées en σf = 3FL / 2bh² et εf = 6sh / L².</p>", src: "assets/img/mat-montage-flexion.jpg", legende: "Essai de flexion 3 points sur éprouvette PLA", inverse: true },
           { type: "galerie", titre: "Trois sens d'impression testés", items: [{ src: "assets/img/mat-orientation-XY.jpg", legende: "XY — à plat" }, { src: "assets/img/mat-orientation-YZ.jpg", legende: "YZ — sur la tranche" }, { src: "assets/img/mat-orientation-Z.jpg", legende: "Z — debout" }] },
+          { type: "galerie", titre: "En salle d'essai", items: [{ src: "assets/img/mat-eprouvettes-plateau.jpg", legende: "Éprouvettes pleines et creuses (10 %) sur le plateau" }, { src: "assets/img/mat-flexion-instron.jpg", legende: "Éprouvette en flexion 3 points sur Instron" }, { src: "assets/img/mat-eprouvette-imprimee.jpg", legende: "Éprouvette avant essai" }, { src: "assets/img/mat-eprouvette-rompue.jpg", legende: "Éprouvette rompue" }] },
           { type: "barres", titre: "Résistance en flexion par orientation", unite: "MPa", ref: { val: 103, label: "Fiche Ultimaker PLA : 103 MPa" }, items: [{ label: "XY", val: 83.2 }, { label: "YZ", val: 93.5 }, { label: "Z", val: 69.4, alerte: true }] },
           { type: "tableau", titre: "Résultats vs fiche fournisseur (Ultimaker PLA)", entetes: ["", "XY", "YZ", "Z", "Référence"], lignes: [
             ["σmax (MPa)", "83,2 <span class='mut'>(−19,2 %)</span>", "93,5 <span class='mut'>(−9,2 %)</span>", "69,4 <span class='mut'>(−32,6 %)</span>", "103"],
@@ -172,7 +190,7 @@ const PROJETS = {
           { type: "citation", html: "Le PLA imprimé est nettement anisotrope : le sens Z perd un tiers de sa résistance. → Imprimer le pied à plat (couches dans le plan de flexion) et concentrer la matière en périphérie." },
           { type: "texte-figure", fond: "sombre", titre: "Pleine ou creuse ?", html: "<p>Éprouvettes creuses : remplissage Grid 10 %, 5 parois (≈ 2 mm), peaux de 2,4 mm (16 couches). Rigidité et résistance baissent <b>beaucoup moins que la masse</b> : à masse égale, la poutre creuse est plus performante. En contrepartie, elle est nettement moins ductile.</p><p>Les peaux reprennent la traction et la compression, les parois le cisaillement, et le remplissage maintient l'écartement des peaux. Toute la charge passe par une coque mince : la peau comprimée, mal soutenue, peut être poinçonnée sous l'appui central.</p>", src: "assets/img/mat-eprouvette-creuse.jpg", legende: "Éprouvette creuse dans Cura (10 %, couches de 0,15 mm)" },
           { type: "texte", fond: "teinte", titre: "Vers un modèle de dimensionnement", html: "<p>Nous proposons un moment quadratique équivalent pour la section creuse, fonction de la largeur b, de la hauteur h, de l'épaisseur des parois e, du taux de remplissage ρ et de l'efficacité du motif k (≈ 0,3 pour un Grid à ±45°). Appliqué à notre éprouvette (L = 128, e = 2,4, b = 15, h = 8, k = 0,3, ρ = 0,1), ce <b>modèle I_eq</b> sera réutilisé pour dimensionner le pied. [Équation à ajouter]</p>" },
-          { type: "docs", items: [{ nom: "TP flexion 3 points", lien: "assets/docs/tp-flexion-3-points.pdf" }, { nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] }
+          { type: "docs", items: [{ nom: "TP flexion 3 points", lien: "assets/docs/tp-flexion-3-points.pdf" }, { nom: "TP1 CES — lame & emboîture", lien: "assets/docs/tp1-ces-lame-emboiture.pdf" }, { nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 04 */
@@ -215,11 +233,12 @@ const PROJETS = {
             { titre: "Lame à section décroissante (a → c)", texte: "Emmagasiner puis restituer l'énergie, reproduire le déroulé du pas." },
             { titre: "Monobloc, sans support", texte: "Une seule pièce imprimée (FC1), sans assemblage ni articulation." }] },
           { type: "texte", fond: "teinte", titre: "Lien avec le FAST", html: "<p>Fonction « Marcher » : en <b>plantiflexion</b>, le pied doit stabiliser, emmagasiner l'énergie et amortir ; en <b>dorsiflexion</b>, il doit restituer l'énergie.</p>" },
+          { type: "texte-figure", titre: "Esquisse paramétrée", html: "<p>Le profil est dessiné en 2D puis extrudé sur la largeur. L'esquisse fixe l'encombrement (220 mm de long, 110 mm de haut), l'angle de 135° entre le bras et la lame, et la direction de chargement à 20° en bout de lame.</p><p>Les épaisseurs sont pilotées par des paramètres pour suivre le dimensionnement : bras et plaque, coude, bout de lame et longueur de lame.</p>", src: "assets/img/cao-esquisse.png", legende: "Esquisse 2D cotée du profil du pied" },
           { type: "chiffres", items: [{ val: "220 mm", label: "Longueur" }, { val: "110 mm", label: "Hauteur" }, { val: "42 mm", label: "Largeur" }, { val: "0,15 kg", label: "PLA avec les paramètres choisis (0,31 kg si plein)" }] },
           { type: "tableau", titre: "Dimensions de pied par pointure (cm)", entetes: ["Pointure", "Longueur L", "Largeur A", "Largeur B"], focus: 0, lignes: [["<b>35</b>", "<b>22,9</b>", "<b>8,1</b>", "<b>5,2</b>"], ["36", "23,5", "8,15", "5,3"], ["37", "24,4", "8,3", "5,4"], ["38", "25", "8,4", "5,5"], ["39", "25,6", "8,5", "5,6"], ["40", "26,2", "8,6", "5,7"], ["41", "27", "8,7", "5,8"], ["42", "27,7", "8,8", "5,9"]] },
           { type: "liste", titre: "Cotes relevées sur le modèle", items: ["Lame : 17 mm au coude, 6,5 mm en bout", "Bras et plaque : 17 mm", "Plaque percée pour la liaison à l'emboîture", "Talon ajouté pour l'attaque du pas (flèche < 1 mm)", "Modèle poutre 1D symétrique dans le plan XY → il n'entre pas dans une pointure 35"] },
-          { type: "texte-figure", fond: "sombre", titre: "Préparation de l'impression", html: "<p>Le pied est tranché dans Cura, imprimé à plat pour garder les couches dans le plan de flexion (cf. essai ISO 178). La matière est concentrée en périphérie : parois de 4 mm et remplissage de 20 %.</p><p>[À compléter : imprimante, durée, photos du pied n°1]</p>", src: "assets/img/cao-cura.jpg", legende: "Tranchage dans Cura" },
-          { type: "galerie", titre: "Fabrication du pied n°1", items: [{ src: "", legende: "Impression" }, { src: "", legende: "Pied n°1 imprimé" }] }
+          { type: "texte-figure", fond: "sombre", titre: "Préparation de l'impression", html: "<p>Le pied est tranché dans Cura, imprimé à plat pour garder les couches dans le plan de flexion (cf. essai ISO 178). La matière est concentrée en périphérie : parois de 4 mm et remplissage de 20 %.</p><p>[À compléter : imprimante, durée d'impression]</p>", src: "assets/img/cao-cura.jpg", legende: "Tranchage dans Cura" },
+          { type: "galerie", titre: "Le pied n°1 imprimé", items: [{ src: "assets/img/cao-pied1-imprime-1.jpg", legende: "Pied n°1 en PLA, adaptateur pyramidal vissé sur la plaque" }, { src: "assets/img/cao-pied1-imprime-2.jpg", legende: "Vue arrière : bras incliné et talon" }] }
         ] },
 
       /* ---------------------------------------------------------- 06 */
@@ -239,10 +258,10 @@ const PROJETS = {
       { id: "essai1", court: "Essai pied n°1", titre: "Essai du pied n°1 sur banc", statut: "fait",
         intro: "Charge imposée sur l'avant-pied à 20° pour vérifier la flèche et la résistance, puis analyse de la rupture.",
         blocs: [
-          { type: "texte-figure", titre: "Montage", html: "<p>[EXEMPLE] Pied encastré, effort appliqué à l'avant-pied avec une inclinaison de 20°. Vitesse [à compléter].</p>", src: "", legende: "Banc d'essai" },
+          { type: "texte-figure", titre: "Montage", html: "<p>Le pied, équipé de son adaptateur pyramidal, est monté tête en bas sur la machine d'essai Instron : le pylône est fixé sur un support incliné et le plateau de la traverse vient appuyer sur l'avant-pied. L'effort reproduit ainsi le chargement incliné du cahier des charges. Vitesse [à compléter].</p>", src: "assets/img/essai1-montage.jpg", legende: "Pied n°1 sur la machine Instron" },
           { type: "widget", nom: "courbe" },
           { type: "chiffres", items: [{ val: "[…] mm", label: "Flèche à 270 N (cible 23)" }, { val: "[…] N", label: "Effort à rupture (cible 1080)" }, { val: "[…] N/mm", label: "Raideur" }] },
-          { type: "texte-figure", fond: "couleur", titre: "Pourquoi le pied a cassé", html: "<p>[EXEMPLE] Amorçage au niveau de […], délaminage entre couches et concentration de contraintes au raccordement.</p>", src: "", legende: "Faciès de rupture", inverse: true },
+          { type: "texte-figure", fond: "couleur", titre: "Pourquoi le pied a cassé", html: "<p>Le pied a rompu <b>au coude</b>, au raccordement entre le bras incliné et la lame, là où la géométrie change brutalement de direction.</p><p>La cassure met à nu la structure interne : parois périphériques pleines et remplissage en grille. Le faciès, en escalier, semble suivre les couches d'impression, ce qui laisse penser à une décohésion entre couches. [Effort à rupture à compléter]</p>", src: "assets/img/essai1-rupture.jpg", legende: "Pied n°1 rompu au coude", inverse: true },
           { type: "bilan", reussites: ["[…]"], difficultes: ["[…]"] }
         ] },
 
@@ -263,9 +282,10 @@ const PROJETS = {
         ] },
 
       /* ---------------------------------------------------------- 09 */
-      { id: "pied2", court: "Pied n°2 & conclusion", titre: "Pied n°2 : métrologie, essai & conclusion", statut: "a-venir",
+      { id: "pied2", court: "Pied n°2 & conclusion", titre: "Pied n°2 : métrologie, essai & conclusion", statut: "en-cours",
         intro: "Contrôler le pied optimisé, le tester, comparer aux simulations et conclure le projet.",
         blocs: [
+          { type: "galerie", titre: "Contrôle dimensionnel", items: [{ src: "assets/img/pied2-metrologie-1.jpg", legende: "Pied bridé sur la machine à mesurer tridimensionnelle (palpeur Renishaw)" }, { src: "assets/img/pied2-metrologie-2.jpg", legende: "Palpage du bras et de la plaque" }] },
           { type: "tableau", titre: "Métrologie", entetes: ["Cote", "CAO (mm)", "Mesurée (mm)", "Écart"], lignes: [["[…]", "[…]", "[…]", "[…]"]] },
           { type: "figure", titre: "Essai du pied n°2", src: "", legende: "Courbe force – déplacement" },
           { type: "tableau", titre: "Comparaison", entetes: ["", "Exigence", "MEF", "Pied n°1", "Pied n°2"], lignes: [["Flèche à 270 N", "23 mm", "[…]", "[…]", "[…]"], ["Effort max", "1080 N", "[…]", "[…]", "[…]"]] },

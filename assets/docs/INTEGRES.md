@@ -14,3 +14,12 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | TP Flexion 3 points - MARET BEAUGENDRE.xlsx | 1I33p1znLmXns2iY664VvpOYe3St_YjwG | mat (non téléchargeable : 13 Mo > 10 Mo) | 02/12/2026 |
 | EDC Rdm Pied.pdf | 1KEPJ_MJl8fL6Hz3KHTRNmegLbY81vuFD | rdm | 02/12/2026 |
 | Pied_prothétique - MARET_BEAUGENDRE - PGE 1A TD2.stl | 1yVTRRDJtLxkW3hoOVqLzVpOJaF5EUAD_ | cao (visionneuse 3D + vues) | 02/12/2026 |
+| Rendu - Cahier des charges - MARET_BEAUGENDRE1.docx | 11U9luO2eXmlEob2bgk2Fj371C_38GvBH | cdc (fonctions primaires, bête à cornes, cycle de vie, FC2 = 0 %, PDF) | 02/12/2026 |
+| TP_CES_Pied Prothétique_MARET BEAUGENDRE.docx | 1XZXeG0SelNESAOGNNM4CuDnm6jEx-nHx | mat (cas emboîture, PDF) | 02/12/2026 |
+| IMG_0148.PNG | 1qoN4YPwyK2_Tuw2NrbyYm0mLauD7oC9A | cao (esquisse cotée) | 02/12/2026 |
+| IMG_0654.HEIC, IMG_0657.HEIC | 1RTXQ5a5VhySIu_1cwejaAUfpJJKXKixd, 1R-fBIMhWUrxvjXFW7ZfBe8aMYE_EezvG | cao (pied n°1 imprimé) | 02/12/2026 |
+| IMG_0666.HEIC | 12WC_BUUYUnI08q8SOqnyNtmhADSvztWs | essai1 (montage Instron) | 02/12/2026 |
+| 09B81A90-C2A6-4891-8D62-EE11976C5613.JPG | 1CMSYhUW4oozQlAsBCU4BXnQtAEiNP8uP | essai1 (rupture au coude) | 02/12/2026 |
+| IMG_0660.mov, IMG_0662.mov | 1HX30pSFk3HtKZ7bgEY_39zXMiC0BBZi1, 1mPvurTEnfsxDg55Q4h1iG97GcfUZeFAp | essai1 — NON intégrées (vidéos de 10,5 et 57 Mo > 10 Mo) | 02/12/2026 |
+| IMG_0876.HEIC, IMG_0877.HEIC | 1WGSllXXFeJEzgfN9zmMtVU6tXBA5b2i2, 1jafex7E2LQbdJkSw1sNrO40rLUFQXqm8 | pied2 (métrologie MMT) | 02/12/2026 |
+| IMG_0275.HEIC, IMG_0276.HEIC, IMG_0279.HEIC, IMG_0881.jpg | 1EB1vE6H8vkARrHALHlzdqgnQqEy25Wgy, 1HbUjy1KPanXhw9zqJwGDBvTsstYcxSv-, 1e2Dq8vWjkZzwuiDx1IuAJLHm7RgoAegM, 1tF0l3pV7Sfhi9F7WjqmSTcZdw4OI-Vu- | mat (éprouvettes, flexion Instron) | 02/12/2026 |
