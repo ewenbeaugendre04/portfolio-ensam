@@ -150,3 +150,28 @@ WIDGETS.brevets = function(el){
   el.querySelectorAll(".chip").forEach(c => c.onclick = () => { el.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
     gs.forEach(o => o.g.style.opacity = c.dataset.f === "tous" || zone(o.b) === c.dataset.f ? 1 : .15); });
 };
+
+WIDGETS.pieuvre = function(el, d){
+  const C = cssv("--c"), W = 760, H = 400, cx = W / 2, cy = 190;
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" });
+  const info = document.createElement("p"); info.className = "pv-info"; info.innerHTML = `<b>${d.fp.id}</b> — ${d.fp.label} : le pied permet à l'enfant d'agir sur le sol.`;
+  // FP : arc reliant les deux éléments en passant par le centre
+  const A = [cx - 260, 50], B = [cx + 260, 50];
+  S("path", { d: `M${A[0]},${A[1] + 18} Q${cx},${2 * cy - A[1] - 18} ${B[0]},${B[1] + 18}`, fill: "none", stroke: C, "stroke-width": 3 }, svg);
+  S("text", { x: cx, y: 56, "text-anchor": "middle", style: `font:600 12px var(--mono);fill:${C}` }, svg, d.fp.id + " · " + d.fp.label);
+  const node = (x, y, label, opts = {}) => { const g = S("g", { class: "pv-n" + (opts.fp ? " fp" : "") }, svg), w = Math.max(96, label.length * 7.4 + 28);
+    S("rect", { x: x - w / 2, y: y - 18, width: w, height: 36, rx: 18, fill: opts.fp ? C : "#fff", stroke: opts.fp ? C : "#15161a", "stroke-width": 1.4 }, g);
+    S("text", { x, y: y + 4.5, "text-anchor": "middle", style: `font:500 12.5px var(--sans);fill:${opts.fp ? "#fff" : "#15161a"}` }, g, label); return g; };
+  // FC
+  const n = d.fc.length;
+  d.fc.forEach((f, i) => { const a = Math.PI * (0.12 + 0.76 * i / (n - 1)), x = cx - Math.cos(a) * 300, y = cy + Math.sin(a) * 160 + 10;
+    S("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: "#bdb9ae", "stroke-width": 1.4 }, svg);
+    const mx = (cx + x) / 2, my = (cy + y) / 2; S("text", { x: mx, y: my - 6, "text-anchor": "middle", style: "font:600 10.5px var(--mono);fill:#6e6d68" }, svg, f.id);
+    const g = node(x, y, f.label); g.style.cursor = "pointer";
+    const on = () => { svg.querySelectorAll(".pv-n").forEach(e => e.classList.remove("hl")); g.classList.add("hl"); info.innerHTML = `<b>${f.id}</b> — ${f.detail}`; };
+    g.addEventListener("mouseenter", on); g.addEventListener("click", on); });
+  node(A[0], A[1], d.fp.a, { fp: true }); node(B[0], B[1], d.fp.b, { fp: true });
+  const c = S("g", {}, svg); S("ellipse", { cx, cy, rx: 92, ry: 34, fill: cssv("--c-dk") }, c);
+  S("text", { x: cx, y: cy + 5, "text-anchor": "middle", style: "font:700 14px var(--sans);fill:#fff" }, c, d.centre);
+  el.appendChild(svg); el.appendChild(info);
+};

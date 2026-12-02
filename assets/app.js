@@ -105,6 +105,7 @@ function showPhase(id, first){
       ${next ? `<button class="nx" data-id="${next.id}"><small>Étape suivante →</small><b>${next.court}</b></button>` : ""}</nav>
   </article>`;
   box.querySelectorAll(".ph-nav button").forEach(b => b.onclick = () => go(b.dataset.id));
+  box.querySelectorAll("[data-pieuvre]").forEach(el => WIDGETS.pieuvre(el, JSON.parse(el.dataset.pieuvre)));
   f.blocs.forEach((b, k) => { if (b.type === "widget" && WIDGETS[b.nom]) WIDGETS[b.nom](box.querySelector(`[data-k="${k}"]`)); });
   if (!first) { const top = document.getElementById("pbar").offsetTop; scrollTo({ top, behavior: "smooth" }); } else scrollTo(0, 0);
 }
@@ -129,6 +130,12 @@ function bloc(b){
     case "docs": return T("Documents") + `<div class="docs">${b.items.map(d => `<a class="doc" href="${d.lien || "#"}" ${d.lien ? 'target="_blank"' : ""}><i>${(d.lien.split(".").pop() || "PDF").toUpperCase().slice(0, 4) || "PDF"}</i>${d.nom}</a>`).join("")}</div>`;
     case "barres": { const mx = Math.max(...b.items.map(i => i.val), b.ref ? b.ref.val : 0) * 1.08;
       return T(b.titre) + `<div class="card bars">${b.items.map(i => `<div class="bar-row"><span class="bar-l">${i.label}</span><div class="bar-t">${b.ref ? `<i class="bar-ref" style="left:${b.ref.val / mx * 100}%"></i>` : ""}<div class="bar-f ${i.alerte ? "al" : ""}" style="width:${i.val / mx * 100}%"></div></div><b class="bar-v">${i.note || (String(i.val).replace(".", ",") + " " + (b.unite || ""))}</b></div>`).join("")}${b.ref ? `<p class="bar-leg"><i></i>${b.ref.label}</p>` : ""}</div>`; }
+    case "fast": return T(b.titre) + `<div class="card fast"><div class="fast-root">${b.racine}</div><div class="fast-br">${b.branches.map((x, i) => `<div class="fast-row"><div class="fast-f"><small>F${i + 1}</small>${x.f}</div><div class="fast-s">${x.s.map(y => `<div>${y}</div>`).join("")}</div></div>`).join("")}</div></div>`;
+    case "pieuvre": return T(b.titre) + `<div class="card pv" data-pieuvre='${JSON.stringify(b).replace(/'/g, "&#39;")}'></div>`;
+    case "plages": { const lg = v => Math.log(v), x = v => (lg(v) - lg(b.min)) / (lg(b.max) - lg(b.min)) * 100;
+      const ticks = []; for (let v = b.min; v <= b.max + 1e-9; v += .5) ticks.push(v);
+      return T(b.titre) + `<div class="card plg">${b.items.map(i => `<div class="plg-row ${i.focus ? "on" : ""}"><span>${i.label}</span><div class="plg-t">${ticks.map(v => `<i style="left:${x(v)}%"></i>`).join("")}<b style="left:${x(i.min)}%;width:${x(i.max) - x(i.min)}%"></b></div><em>${String(i.min).replace(".", ",")} – ${String(i.max).replace(".", ",")}</em></div>`).join("")}
+        <div class="plg-row plg-ax"><span></span><div class="plg-t">${ticks.map(v => `<u style="left:${x(v)}%">${String(v).replace(".", ",")}</u>`).join("")}</div><em>${b.unite} (log)</em></div></div>`; }
     case "bilan": return T(b.titre || "Bilan de l'étape") + `<div class="bilan"><div class="card ok"><h4>✓ Ce qui a fonctionné</h4><ul class="l">${b.reussites.map(x => `<li>${x}</li>`).join("")}</ul></div><div class="card ko"><h4>△ Difficultés & limites</h4><ul class="l">${b.difficultes.map(x => `<li>${x}</li>`).join("")}</ul></div></div>`;
     case "widget": return "";
     default: return "";
