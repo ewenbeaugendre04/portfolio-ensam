@@ -16,6 +16,7 @@ window.addEventListener("resize", () => setEcole(document.body.dataset.ecole));
 
 /* ---------- Routeur ---------- */
 function route(){
+  document.body.classList.toggle("in-projet", /^#\/\w+\/\w+\/\w+/.test(location.hash));
   const [e, s, p, ph] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   if (e && ECOLES[e]) setEcole(e);
   if (!e || !ECOLES[e]) { current = {}; return home(); }
@@ -115,8 +116,8 @@ function img(src, cap, wide){
 }
 function bloc(b){
   switch (b.type) {
-    case "texte": return T(b.titre) + `<div class="card txt">${b.html}</div>`;
-    case "texte-figure": return T(b.titre) + `<div class="tf ${b.inverse ? "inv" : ""}"><div class="txt">${b.html}</div>${img(b.src, b.legende)}</div>`;
+    case "texte": return T(b.titre) + `<div class="card txt ${b.fond ? "fond-" + b.fond : ""}">${b.html}</div>`;
+    case "texte-figure": return T(b.titre) + `<div class="tf ${b.inverse ? "inv" : ""}"><div class="txt ${b.fond ? "card fond-" + b.fond : ""}">${b.html}</div>${img(b.src, b.legende)}</div>`;
     case "chiffres": return T(b.titre) + `<div class="kpis">${b.items.map(k => `<div class="kpi"><b>${k.val}</b><span>${k.label}</span></div>`).join("")}</div>`;
     case "liste": return T(b.titre) + `<div class="card"><ul class="l">${b.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
     case "etapes": return T(b.titre) + `<div class="steps">${b.items.map(s => `<div class="card"><h4>${s.titre}</h4><p>${s.texte}</p></div>`).join("")}</div>`;

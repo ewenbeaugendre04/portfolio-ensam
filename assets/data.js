@@ -5,7 +5,8 @@
    (si src est vide, un emplacement réservé s'affiche).
 
    TYPES DE BLOCS disponibles dans "blocs" :
-   { type:"texte",    titre, html }
+   { type:"texte",    titre, html, fond }   fond (optionnel) : "teinte" | "couleur" | "sombre"
+   { type:"texte-figure" … fond } accepte aussi fond
    { type:"texte-figure", titre, html, src, legende, inverse:true/false }
    { type:"chiffres", items:[{val, label}] }
    { type:"liste",    titre, items:[...] }
@@ -65,7 +66,7 @@ const PROJETS = {
         intro: "Définir précisément le besoin : pour qui, pour quoi faire, et avec quels critères mesurables.",
         blocs: [
           { type: "chiffres", items: [{ val: "[X] ans", label: "Âge de l'utilisateur" }, { val: "[Y] kg", label: "Masse de l'enfant" }, { val: "270 N", label: "Charge de marche" }, { val: "×4", label: "Coefficient de sécurité" }] },
-          { type: "texte-figure", titre: "Analyse du besoin", html: "<p>[EXEMPLE] Bête à cornes : le pied rend service à l'enfant amputé en agissant sur le sol pour lui permettre de marcher, courir et sauter.</p>", src: "", legende: "Bête à cornes" },
+          { type: "texte-figure", fond: "teinte", titre: "Analyse du besoin", html: "<p>[EXEMPLE] Bête à cornes : le pied rend service à l'enfant amputé en agissant sur le sol pour lui permettre de marcher, courir et sauter.</p>", src: "", legende: "Bête à cornes" },
           { type: "texte-figure", titre: "Diagramme pieuvre", html: "<p>[EXEMPLE] Fonctions principales et contraintes : supporter la charge, restituer l'énergie, s'adapter à l'emboîture, être imprimable…</p>", src: "", legende: "Diagramme pieuvre", inverse: true },
           { type: "tableau", titre: "Critères chiffrés", entetes: ["Fonction", "Critère", "Niveau", "Flexibilité"], lignes: [
             ["Supporter l'enfant en marche", "Charge à 20° sur l'avant-pied", "270 N", "F0"],
@@ -81,7 +82,7 @@ const PROJETS = {
       { id: "eda", court: "État de l'art", titre: "État de l'art", statut: "fait",
         intro: "Recenser les pieds prothétiques existants pour situer notre solution.",
         blocs: [
-          { type: "texte", titre: "Panorama", html: "<p>[EXEMPLE] Les solutions vont du pied SACH, simple et peu coûteux, aux lames en carbone à restitution d'énergie. Peu de solutions imprimées en 3D ciblent l'enfant.</p>" },
+          { type: "texte", fond: "teinte", titre: "Panorama", html: "<p>[EXEMPLE] Les solutions vont du pied SACH, simple et peu coûteux, aux lames en carbone à restitution d'énergie. Peu de solutions imprimées en 3D ciblent l'enfant.</p>" },
           { type: "widget", nom: "map" },
           { type: "tableau", titre: "Comparatif détaillé", entetes: ["Solution", "Matériau", "Public", "Prix indicatif", "Points forts / faibles"], lignes: [["[…]", "[…]", "[…]", "[…]", "[…]"]] },
           { type: "citation", html: "[EXEMPLE] Positionnement : un pied à bas coût, imprimable localement et remplaçable au fil de la croissance de l'enfant." },
@@ -93,7 +94,7 @@ const PROJETS = {
         intro: "Choisir le matériau et le procédé, puis mesurer les propriétés réelles du PLA imprimé par flexion 3 points.",
         blocs: [
           { type: "widget", nom: "matrice" },
-          { type: "texte", titre: "Pourquoi le PLA en FDM ?", html: "<p>[EXEMPLE] Rigidité correcte, faible coût, très facile à imprimer. En contrepartie, il est fragile et anisotrope : sa tenue dépend de l'orientation des couches.</p>" },
+          { type: "texte", fond: "sombre", titre: "Pourquoi le PLA en FDM ?", html: "<p>[EXEMPLE] Rigidité correcte, faible coût, très facile à imprimer. En contrepartie, il est fragile et anisotrope : sa tenue dépend de l'orientation des couches.</p>" },
           { type: "etapes", titre: "Essai de flexion 3 points", items: [
             { titre: "Éprouvettes", texte: "[N] éprouvettes imprimées avec les paramètres du pied, orientations [à compléter]." },
             { titre: "Protocole", texte: "Entraxe [L] mm, vitesse [v] mm/min, machine [à compléter]." },
@@ -119,7 +120,7 @@ const PROJETS = {
       { id: "cao", court: "CAO & impression", titre: "Conception CAO & impression 3D", statut: "fait",
         intro: "Traduire le dimensionnement en géométrie, puis fabriquer le pied n°1.",
         blocs: [
-          { type: "texte-figure", titre: "Modèle CAO", html: "<p>[EXEMPLE] Réalisé sous [logiciel]. Points d'attention : rayons de raccordement, interface avec l'emboîture, orientation d'impression.</p>", src: "", legende: "Vue CAO du pied n°1" },
+          { type: "texte-figure", fond: "teinte", titre: "Modèle CAO", html: "<p>[EXEMPLE] Réalisé sous [logiciel]. Points d'attention : rayons de raccordement, interface avec l'emboîture, orientation d'impression.</p>", src: "", legende: "Vue CAO du pied n°1" },
           { type: "tableau", titre: "Paramètres d'impression", entetes: ["Paramètre", "Valeur"], lignes: [["Imprimante", "[…]"], ["Hauteur de couche", "[…] mm"], ["Remplissage", "[…] %"], ["Parois", "[…]"], ["Orientation", "[…]"], ["Durée", "[…] h"], ["Masse", "[…] g"]] },
           { type: "galerie", titre: "Fabrication", items: [{ src: "", legende: "Tranchage" }, { src: "", legende: "Impression" }, { src: "", legende: "Pied n°1" }] },
           { type: "docs", items: [{ nom: "Mise en plan", lien: "" }, { nom: "Fichier STL", lien: "" }] }
@@ -145,7 +146,7 @@ const PROJETS = {
           { type: "texte-figure", titre: "Montage", html: "<p>[EXEMPLE] Pied encastré, effort appliqué à l'avant-pied avec une inclinaison de 20°. Vitesse [à compléter].</p>", src: "", legende: "Banc d'essai" },
           { type: "widget", nom: "courbe" },
           { type: "chiffres", items: [{ val: "[…] mm", label: "Flèche à 270 N (cible 23)" }, { val: "[…] N", label: "Effort à rupture (cible 1080)" }, { val: "[…] N/mm", label: "Raideur" }] },
-          { type: "texte-figure", titre: "Pourquoi le pied a cassé", html: "<p>[EXEMPLE] Amorçage au niveau de […], délaminage entre couches et concentration de contraintes au raccordement.</p>", src: "", legende: "Faciès de rupture", inverse: true },
+          { type: "texte-figure", fond: "couleur", titre: "Pourquoi le pied a cassé", html: "<p>[EXEMPLE] Amorçage au niveau de […], délaminage entre couches et concentration de contraintes au raccordement.</p>", src: "", legende: "Faciès de rupture", inverse: true },
           { type: "bilan", reussites: ["[…]"], difficultes: ["[…]"] }
         ] },
 
@@ -160,7 +161,7 @@ const PROJETS = {
           { type: "figure", titre: "Recalage sur l'essai n°1", src: "", legende: "Courbe essai vs simulation" },
           { type: "widget", nom: "iterations" },
           { type: "galerie", titre: "Cartes de contraintes", items: [{ src: "", legende: "V0 — Von Mises" }, { src: "", legende: "V2 — Von Mises" }, { src: "", legende: "V3 — avec butée" }] },
-          { type: "texte-figure", titre: "La butée", html: "<p>[EXEMPLE] Ajoutée pour limiter la dorsiflexion comme une cheville naturelle. Contact à partir de […] mm de flèche, soit […]°. Le lien avec l'analyse de marche sera fait dès que les résultats MATLAB seront disponibles.</p>", src: "", legende: "Pied avec butée" },
+          { type: "texte-figure", fond: "teinte", titre: "La butée", html: "<p>[EXEMPLE] Ajoutée pour limiter la dorsiflexion comme une cheville naturelle. Contact à partir de […] mm de flèche, soit […]°. Le lien avec l'analyse de marche sera fait dès que les résultats MATLAB seront disponibles.</p>", src: "", legende: "Pied avec butée" },
           { type: "bilan", reussites: ["[…]"], difficultes: ["[…]"] }
         ] },
 
@@ -171,7 +172,7 @@ const PROJETS = {
           { type: "tableau", titre: "Métrologie", entetes: ["Cote", "CAO (mm)", "Mesurée (mm)", "Écart"], lignes: [["[…]", "[…]", "[…]", "[…]"]] },
           { type: "figure", titre: "Essai du pied n°2", src: "", legende: "Courbe force – déplacement" },
           { type: "tableau", titre: "Comparaison", entetes: ["", "Exigence", "MEF", "Pied n°1", "Pied n°2"], lignes: [["Flèche à 270 N", "23 mm", "[…]", "[…]", "[…]"], ["Effort max", "1080 N", "[…]", "[…]", "[…]"]] },
-          { type: "texte", titre: "Conclusion", html: "<p>[À VENIR]</p>" },
+          { type: "texte", fond: "sombre", titre: "Conclusion", html: "<p>[À VENIR]</p>" },
           { type: "liste", titre: "Perspectives", items: ["[…]"] },
           { type: "docs", items: [{ nom: "Présentation finale", lien: "" }] }
         ] }
