@@ -292,6 +292,23 @@ const PROJETS = {
         ] },
 
       /* ---------------------------------------------------------- 09 */
+      { id: "ecobilan", court: "Écobilan", titre: "Écobilan — impact environnemental du pied", statut: "a-venir",
+        intro: "Évaluer l'impact environnemental du pied sur tout son cycle de vie, de la matière première à la fin de vie, et repérer les leviers pour le réduire.",
+        blocs: [
+          { type: "texte", fond: "teinte", titre: "Pourquoi un écobilan ?", html: "<p>Un enfant qui grandit change de prothèse souvent : un pied conçu pour <b>6 mois</b> sera produit plusieurs fois. Son impact environnemental compte donc autant que son coût. Le cahier des charges prévoit déjà un <b>matériau recyclable</b> en fin de vie.</p>" },
+          { type: "etapes", titre: "Les phases du cycle de vie étudiées", items: [
+            { titre: "Matière", texte: "Production du filament PLA. [à compléter]" },
+            { titre: "Fabrication", texte: "Impression FDM : énergie consommée, rebuts et supports. [à compléter]" },
+            { titre: "Transport", texte: "[à compléter]" },
+            { titre: "Utilisation", texte: "Durée de vie visée de 6 mois, renouvellement avec la croissance. [à compléter]" },
+            { titre: "Fin de vie", texte: "Matériau recyclable (cf. cahier des charges). [à compléter]" }] },
+          { type: "tableau", titre: "Bilan par phase", entetes: ["Phase", "Énergie (MJ)", "CO₂ (kg éq.)", "Part du total"], lignes: [
+            ["Matière", "[…]", "[…]", "[…]"], ["Fabrication", "[…]", "[…]", "[…]"], ["Transport", "[…]", "[…]", "[…]"], ["Utilisation", "[…]", "[…]", "[…]"], ["Fin de vie", "[…]", "[…]", "[…]"]] },
+          { type: "texte", fond: "sombre", titre: "Leviers d'amélioration", html: "<p>[À VENIR] Ex. : remplissage et masse, durée d'impression, choix du filament, recyclage des pieds devenus trop petits.</p>" },
+          { type: "docs", items: [{ nom: "Écobilan", lien: "" }] }
+        ] },
+
+      /* ---------------------------------------------------------- 10 */
       { id: "pied2", court: "Pied n°2 & conclusion", titre: "Pied n°2 : métrologie, essai & conclusion", statut: "en-cours",
         intro: "Contrôler le pied optimisé, le tester, comparer aux simulations et conclure le projet.",
         blocs: [
