@@ -184,3 +184,18 @@ body.in-projet .switch{display:none}
 .bpt.on circle{stroke-width:3;r:13}
 .bpt:hover circle{stroke-width:2.4}
 .tbl td a{color:var(--c)}
+
+/* Barres */
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr 90px;gap:14px;align-items:center}
+.bar-l{font-size:.9rem}.bar-v{font:600 .9rem var(--mono);text-align:right}
+.bar-t{position:relative;height:22px;background:#f0eee9;border-radius:6px}
+.bar-f{height:100%;border-radius:6px;background:var(--c);transition:width 1s}
+.bar-f.al{background:#c0392b}
+.bar-ref{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--acc);z-index:1}
+.bar-leg{margin:4px 0 0;font:.75rem var(--mono);color:var(--mut);display:flex;align-items:center;gap:8px}
+.bar-leg i{width:18px;border-top:2px dashed var(--acc)}
+/* Image du projet dans le bandeau */
+.p-img{position:absolute!important;z-index:0!important;right:-10px;top:24px;width:min(34%,400px);opacity:.95;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));pointer-events:none}
+.p-hero h1,.p-hero>p{max-width:min(62%,20ch)}.p-hero>p{max-width:min(60%,58ch)}
+@media(max-width:820px){.bar-row{grid-template-columns:1fr 70px}.bar-l{grid-column:1/-1}.p-img{display:none}}

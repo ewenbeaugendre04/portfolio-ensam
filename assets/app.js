@@ -77,7 +77,7 @@ function projet(e, sid, pid, ph){
   app.innerHTML = `
   <section class="hero p-hero">
     <p class="crumb"><a href="#/">Accueil</a> / <a href="#/${e}">${E.court}</a> / <a href="#/${e}/${sem.id}">${sem.label}</a></p>
-    <p class="eyebrow">Projet · ${sem.periode}</p><h1>${P.titre}</h1><p>${P.sousTitre}</p>
+    ${P.image ? `<img class="p-img" src="${P.image}" alt="">` : ""}<p class="eyebrow">Projet · ${sem.periode}</p><h1>${P.titre}</h1><p>${P.sousTitre}</p>
     <div class="p-meta"><div>Binôme<b>${P.binome.join(" & ")}</b></div><div>Encadrement<b>${P.encadrants}</b></div>${P.specs.map(s => `<div>${s.label}<b>${s.val}</b></div>`).join("")}<div>Avancement<b>${avancement(P)} %</b></div></div>
   </section>
   <div class="pbar" id="pbar"><div class="pbar-in">
@@ -127,7 +127,9 @@ function bloc(b){
     case "equation": return `<div class="eq"><p class="eyebrow">${b.titre || "Équation"}</p><p class="f">${b.formule}</p>${b.legende ? `<p class="l">${b.legende}</p>` : ""}</div>`;
     case "citation": return `<div class="quote">${b.html}</div>`;
     case "docs": return T("Documents") + `<div class="docs">${b.items.map(d => `<a class="doc" href="${d.lien || "#"}" ${d.lien ? 'target="_blank"' : ""}><i>${(d.lien.split(".").pop() || "PDF").toUpperCase().slice(0, 4) || "PDF"}</i>${d.nom}</a>`).join("")}</div>`;
-    case "bilan": return T("Bilan de l'étape") + `<div class="bilan"><div class="card ok"><h4>✓ Ce qui a fonctionné</h4><ul class="l">${b.reussites.map(x => `<li>${x}</li>`).join("")}</ul></div><div class="card ko"><h4>△ Difficultés & limites</h4><ul class="l">${b.difficultes.map(x => `<li>${x}</li>`).join("")}</ul></div></div>`;
+    case "barres": { const mx = Math.max(...b.items.map(i => i.val), b.ref ? b.ref.val : 0) * 1.08;
+      return T(b.titre) + `<div class="card bars">${b.items.map(i => `<div class="bar-row"><span class="bar-l">${i.label}</span><div class="bar-t">${b.ref ? `<i class="bar-ref" style="left:${b.ref.val / mx * 100}%"></i>` : ""}<div class="bar-f ${i.alerte ? "al" : ""}" style="width:${i.val / mx * 100}%"></div></div><b class="bar-v">${i.note || (String(i.val).replace(".", ",") + " " + (b.unite || ""))}</b></div>`).join("")}${b.ref ? `<p class="bar-leg"><i></i>${b.ref.label}</p>` : ""}</div>`; }
+    case "bilan": return T(b.titre || "Bilan de l'étape") + `<div class="bilan"><div class="card ok"><h4>✓ Ce qui a fonctionné</h4><ul class="l">${b.reussites.map(x => `<li>${x}</li>`).join("")}</ul></div><div class="card ko"><h4>△ Difficultés & limites</h4><ul class="l">${b.difficultes.map(x => `<li>${x}</li>`).join("")}</ul></div></div>`;
     case "widget": return "";
     default: return "";
   }

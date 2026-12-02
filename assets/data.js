@@ -18,7 +18,8 @@
    { type:"citation", html }                                   (point clé mis en avant)
    { type:"widget",   nom:"map"|"matrice"|"rdm"|"courbe"|"iterations" }
    { type:"docs",     items:[{nom, lien}] }
-   { type:"bilan",    reussites:[...], difficultes:[...] }
+   { type:"bilan",    titre, reussites:[...], difficultes:[...] }
+   { type:"barres",   titre, unite, ref:{val,label}, items:[{label, val, alerte}] }
    ===================================================================== */
 
 const PROFIL = {
@@ -82,7 +83,8 @@ const BREVETS = [
 const PROJETS = {
   pied: {
     titre: "Pied prothétique pédiatrique",
-    sousTitre: "Lame imprimée en PLA pour enfant, du cahier des charges à l'essai sur banc",
+    sousTitre: "Un pied monobloc imprimé en 3D pour un enfant de 8 ans, du cahier des charges à l'essai sur banc",
+    image: "assets/img/cao-hero.png",
     binome: ["Benoît Maret", "Ewen Beaugendre"],
     encadrants: "N. Maranzana (tuteur)",
     resume: "Concevoir, dimensionner et valider un pied prothétique pour enfant fabriqué en impression 3D PLA. Il doit avoir une flèche de 23 mm sous 270 N appliqués à 20° sur l'avant-pied, et résister à 1080 N.",
@@ -94,20 +96,24 @@ const PROJETS = {
     ],
     phases: [
       /* ---------------------------------------------------------- 01 */
-      { id: "cdc", court: "Cahier des charges", titre: "Cahier des charges", statut: "fait",
-        intro: "Définir précisément le besoin : pour qui, pour quoi faire, et avec quels critères mesurables.",
+      { id: "cdc", court: "Cahier des charges", titre: "Besoin & cahier des charges", statut: "fait",
+        intro: "Un enfant qui grandit a besoin d'une prothèse abordable. Nous avons traduit ce besoin en fonctions hiérarchisées et en critères chiffrés.",
         blocs: [
-          { type: "chiffres", items: [{ val: "[X] ans", label: "Âge de l'utilisateur" }, { val: "[Y] kg", label: "Masse de l'enfant" }, { val: "270 N", label: "Charge de marche" }, { val: "×4", label: "Coefficient de sécurité" }] },
-          { type: "texte-figure", fond: "teinte", titre: "Analyse du besoin", html: "<p>[EXEMPLE] Bête à cornes : le pied rend service à l'enfant amputé en agissant sur le sol pour lui permettre de marcher, courir et sauter.</p>", src: "", legende: "Bête à cornes" },
-          { type: "texte-figure", titre: "Diagramme pieuvre", html: "<p>[EXEMPLE] Fonctions principales et contraintes : supporter la charge, restituer l'énergie, s'adapter à l'emboîture, être imprimable…</p>", src: "", legende: "Diagramme pieuvre", inverse: true },
-          { type: "tableau", titre: "Critères chiffrés", entetes: ["Fonction", "Critère", "Niveau", "Flexibilité"], lignes: [
-            ["Supporter l'enfant en marche", "Charge à 20° sur l'avant-pied", "270 N", "F0"],
-            ["Assurer le confort", "Flèche sous 270 N", "23 mm", "F1"],
-            ["Résister aux activités dynamiques", "Charge sans rupture", "1080 N", "F0"],
-            ["Reproduire la cheville", "Limitation de dorsiflexion", "[à définir] °", "F2"],
-            ["Être accessible", "Coût matière", "[à définir] €", "F2"]] },
-          { type: "docs", items: [{ nom: "Cahier des charges (PDF)", lien: "" }] },
-          { type: "bilan", reussites: ["[À compléter]"], difficultes: ["[À compléter]"] }
+          { type: "chiffres", items: [{ val: "8 ans", label: "Enfant amputé sous le genou" }, { val: "27 kg", label: "→ effort max. 1 080 N en plantiflexion" }, { val: "Pointure 35", label: "Pied de 220 mm à loger dans la chaussure" }, { val: "6 mois", label: "Durée de vie minimale visée" }] },
+          { type: "texte", fond: "teinte", titre: "Le constat", html: "<p>Les prothèses du marché sont chères et peu adaptées à un enfant en croissance, qui doit en changer souvent. L'impression 3D permet au contraire de produire vite, sur mesure et à bas coût.</p>" },
+          { type: "citation", html: "Comment concevoir un pied monobloc imprimé en 3D, à moins de 500 €, qui résiste à 1 080 N sans rompre pendant 6 mois ?" },
+          { type: "galerie", titre: "Analyse fonctionnelle interne et externe", items: [{ src: "assets/img/cdc-fast.jpg", legende: "Diagramme FAST — fonction « Marcher »" }, { src: "assets/img/cdc-pieuvre.jpg", legende: "Diagramme pieuvre" }] },
+          { type: "tableau", titre: "Caractérisation des fonctions", entetes: ["Fonction", "Critère", "Niveau", "Limite", "Classe"], lignes: [
+            ["<b>FP1</b> Se déplacer (course, saut)", "Résistance", "1 100 N", "1 080 N mini", "F0"],
+            ["<b>FC1</b> Être fabriqué en impression 3D", "Nombre de pièces", "1", "1 max", "F0"],
+            ["<b>FC2</b> Budget minimal", "Coût matière + procédé", "< 500 €", "500 € max", "F1"],
+            ["<b>FC3</b> Résister à l'environnement", "Intégrité / rigidité", "0 fissure, < 2 % de perte", "< 5 % de perte", "F0"],
+            ["<b>FC4</b> Durée d'utilisation", "Temps avant dégradation", "1 an", "6 mois mini", "F2"],
+            ["<b>FC5</b> Confort, sans douleur", "Flèche", "< 23 mm", "23,5 mm max", "F0"],
+            ["<b>FC6</b> Entrer dans la chaussure", "Longueur", "220 mm", "229 mm max", "F2"]] },
+          { type: "barres", titre: "Hiérarchisation des fonctions", unite: "%", items: [{ label: "FC3 Environnement", val: 26 }, { label: "FP1 Se déplacer", val: 23 }, { label: "FC5 Confort", val: 15 }, { label: "FC6 Dimensions", val: 15 }, { label: "FC1 Impression 3D", val: 13 }, { label: "FC4 Durée de vie", val: 8 }, { label: "FC2 Coût", val: 0, note: "[valeur à compléter]" }] },
+          { type: "texte", fond: "sombre", titre: "Ce qu'on en retient", html: "<p>FC3 et FP1 pèsent à elles deux environ 50 % : <b>la sécurité mécanique de l'enfant passe avant le coût</b>. Ce sont elles qui guident le dimensionnement : résister à 1 080 N avec un coefficient de 4, tout en gardant une flèche de 23 mm pour le confort.</p>" },
+          { type: "docs", items: [{ nom: "Soutenance bloc 1", lien: "assets/docs/soutenance-bloc1.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 02 */
@@ -126,50 +132,63 @@ const PROJETS = {
         ] },
 
       /* ---------------------------------------------------------- 03 */
-      { id: "mat", court: "Matériaux", titre: "Matériaux, procédé & caractérisation", statut: "fait",
-        intro: "Sélection méthodique des matériaux et des procédés avec CES EduPack (méthode d'Ashby), puis caractérisation du PLA imprimé par flexion 3 points.",
+      { id: "mat", court: "Matériaux", titre: "Matériau, procédé & caractérisation", statut: "fait",
+        intro: "Choisir le matériau et le procédé avec CES EduPack, puis mesurer les vraies propriétés du PLA imprimé par un essai de flexion 3 points (ISO 178).",
         blocs: [
-          { type: "texte", fond: "teinte", titre: "Démarche CES EduPack", html: "<p>Le choix suit la méthode d'Ashby : on traduit le cahier des charges en <b>indices de performance</b>, puis on filtre les matériaux sur des cartes de propriétés. Pour les critères 1 à 4, nous avons d'abord imposé une température de service minimale. L'axe des ordonnées porte l'indice de performance en résistance, avec une droite de pente 0,2. L'axe des abscisses traduit le comportement vibratoire : on maximise la première fréquence propre.</p><p class='mut' style='font-size:.9rem'>TP2 CES du 15/11/2026 — tutrice : Marquez Costa.</p>" },
-          { type: "etapes", titre: "Étapes de sélection", items: [
-            { titre: "Résistance / masse", texte: "Indice de résistance en traction, puis en compression, rapporté à la masse volumique. La traction est le cas le plus défavorable : 4 matériaux sur 100 passent." },
-            { titre: "Comportement vibratoire", texte: "Abscisse : (E/ρ)^½, pour maximiser la première fréquence propre." },
-            { titre: "Ténacité", texte: "Critère de ténacité : il ne réduit pas la liste dans notre cas." },
-            { titre: "Classement E/ρ", texte: "Les matériaux restants sont classés par rigidité spécifique. On garde les deux meilleurs." }] },
-          { type: "galerie", titre: "Cartes d'Ashby", items: [{ src: "assets/img/mat-ashby-traction.jpg", legende: "Résistance en traction / ρ vs (E/ρ)^½ — 4 matériaux retenus" }, { src: "assets/img/mat-ashby-compression.jpg", legende: "Résistance en compression / ρ — 14 matériaux retenus" }] },
-          { type: "chiffres", items: [{ val: "CFRP", label: "Composite carbone / époxy — retenu" }, { val: "Mg", label: "Alliage de magnésium — 2e candidat" }, { val: "VARTM", label: "Procédé primaire retenu" }] },
-          { type: "tableau", titre: "Choix du procédé pour le pied", entetes: ["Critère", "Résultat", "Procédé adapté"], lignes: [["Coût d'outillage", "Prototypage → faible", "VARTM"], ["Taille de série", "Prototypage → petite", "VARTM"], ["Type de forme", "Feuilles pliées / bombées", "VARTM / RTM"], ["Matériau", "Composite renforcé fibre de carbone", "VARTM / RTM"]] },
-          { type: "tableau", titre: "RTM vs infusion (VARTM)", entetes: ["", "RTM", "Infusion (VARTM)"], lignes: [["Procédé", "Moule fermé en plusieurs parties, injection de résine et durcissant par pompe, durcissement à température ambiante", "Un seul moule, injection de la résine par le vide, puis polymérisation selon la matrice"], ["Coût d'outillage", "Haut", "Faible"], ["Formes", "Feuilles, 3D, 3D creuses, prismes…", "Feuilles, tôles bombées"], ["Taille de série", "10³ à 10⁶", "10 à 500"]] },
-          { type: "citation", html: "Protocole issu de CES : composite fibre de carbone / matrice époxy, mis en forme par VARTM, puis usinage des trous de fixation." },
-          { type: "texte", fond: "sombre", titre: "Du choix « idéal » au PLA", html: "<p>[À COMPLÉTER] CES désigne le composite carbone comme la solution la plus performante, mais le projet retient une lame <b>imprimée en PLA</b>, dans la logique « mer bleue » de l'état de l'art : coût réduit, fabrication additive accessible, itérations rapides et pied facile à refaire au fil de la croissance de l'enfant. Contrepartie : le PLA est moins rigide, fragile et anisotrope, d'où la caractérisation ci-dessous.</p>" },
-          { type: "etapes", titre: "Essai de flexion 3 points", items: [
-            { titre: "Éprouvettes", texte: "[N] éprouvettes imprimées avec les paramètres du pied, orientations [à compléter]." },
-            { titre: "Protocole", texte: "Entraxe [L] mm, vitesse [v] mm/min, machine [à compléter]." },
-            { titre: "Dépouillement", texte: "E = L³·k / (4·b·h³) et σ = 3·F·L / (2·b·h²)." }] },
-          { type: "figure", titre: "Courbes des éprouvettes", src: "", legende: "Force – flèche des éprouvettes" },
-          { type: "chiffres", items: [{ val: "[…] GPa", label: "Module E mesuré" }, { val: "[…] MPa", label: "Contrainte à rupture" }, { val: "[…] %", label: "Dispersion" }] },
-          { type: "docs", items: [{ nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] }
+          { type: "etapes", titre: "CES EduPack : un indice de performance qui mène au PLA", items: [
+            { titre: "Limites", texte: "Contraintes d'utilisation : limite élastique > 60 MPa, module E entre 2 et 8 GPa." },
+            { titre: "Indice de performance", texte: "IP = σe / (E·ρ) : maximiser la flèche admissible tout en minimisant la masse." },
+            { titre: "Coût", texte: "Minimiser le prix : les composites sortent de la sélection." },
+            { titre: "Procédé", texte: "Compatible avec la forme et un faible coût d'outillage → extrusion de matière (FDM)." }] },
+          { type: "galerie", titre: "Sélection CES", items: [{ src: "assets/img/mat-ces-indice.jpg", legende: "σe vs ρ·E : polymères (bleu) et composites (rouge)" }, { src: "assets/img/mat-ces-prix.jpg", legende: "Prix des polymères retenus : PLA ≈ 2,2 à 2,7 €/kg" }] },
+          { type: "chiffres", items: [{ val: "PLA", label: "Lame imprimée en fabrication additive" }, { val: "FDM", label: "Extrusion de matière" }, { val: "≈ 2,5 €/kg", label: "Prix matière" }, { val: "≈ 519 €", label: "Imprimante de bureau (Bambu Lab P2S)" }] },
+          { type: "bilan", titre: "Procédé : impression FDM", reussites: ["Prototype rapide directement depuis la CAO", "Géométrie personnalisable : le pied suit la croissance", "Coût accessible"], difficultes: ["Limite élastique faible des polymères", "Porosités et anisotropie (cf. essai ISO 178)", "Ra de 0,2 à 0,4 mm : post-traitement possible"] },
+          { type: "texte-figure", fond: "teinte", titre: "Pourquoi un essai de flexion ?", html: "<p>Lors de la marche, la lame se comporte comme une poutre encastrée côté jambe et chargée à son extrémité : sa raideur en flexion fixe la raideur du pied et la restitution d'énergie.</p><p>En flexion, la contrainte est nulle sur la fibre neutre et maximale sur les fibres extrêmes. On imprime donc le pied <b>« creux »</b> : des parois épaisses et un remplissage faible, sans perdre beaucoup de raideur. Mais une pièce imprimée est anisotrope et son comportement dépend du remplissage et des parois : il faut le mesurer.</p>", src: "assets/img/mat-cura-coupe-pied.jpg", legende: "Coupe du pied dans Cura : parois de 4 mm (5 lignes), remplissage 20 %" },
+          { type: "texte-figure", titre: "Protocole — ISO 178 simplifiée", html: "<p>Éprouvettes 80 × 10 × 4 mm (b = 15 mm pour h = 8 mm), portée L = 64 mm, rayons du poinçon et des appuis de 5 mm. Vitesse de traverse de 5 mm/min, enregistrement continu de F = f(s) jusqu'à la rupture. Au moins 5 éprouvettes par configuration, à 20 °C.</p><p>Les courbes brutes sont transformées en σf = 3FL / 2bh² et εf = 6sh / L².</p>", src: "assets/img/mat-montage-flexion.jpg", legende: "Essai de flexion 3 points sur éprouvette PLA", inverse: true },
+          { type: "galerie", titre: "Trois sens d'impression testés", items: [{ src: "assets/img/mat-orientation-XY.jpg", legende: "XY — à plat" }, { src: "assets/img/mat-orientation-YZ.jpg", legende: "YZ — sur la tranche" }, { src: "assets/img/mat-orientation-Z.jpg", legende: "Z — debout" }] },
+          { type: "barres", titre: "Résistance en flexion par orientation", unite: "MPa", ref: { val: 103, label: "Fiche Ultimaker PLA : 103 MPa" }, items: [{ label: "XY", val: 83.2 }, { label: "YZ", val: 93.5 }, { label: "Z", val: 69.4, alerte: true }] },
+          { type: "tableau", titre: "Résultats vs fiche fournisseur (Ultimaker PLA)", entetes: ["", "XY", "YZ", "Z", "Référence"], lignes: [
+            ["σmax (MPa)", "83,2 <span class='mut'>(−19,2 %)</span>", "93,5 <span class='mut'>(−9,2 %)</span>", "69,4 <span class='mut'>(−32,6 %)</span>", "103"],
+            ["εfB (%)", "5,1 <span class='mut'>(−1,9 %)</span>", "6,2 <span class='mut'>(+19,2 %)</span>", "3,2 <span class='mut'>(−38,5 %)</span>", "5,2"],
+            ["Ef (MPa)", "2 875 <span class='mut'>(−8,7 %)</span>", "2 970 <span class='mut'>(−5,7 %)</span>", "2 570 <span class='mut'>(−18,4 %)</span>", "3 150"]] },
+          { type: "citation", html: "Le PLA imprimé est nettement anisotrope : le sens Z perd un tiers de sa résistance. → Imprimer le pied à plat (couches dans le plan de flexion) et concentrer la matière en périphérie." },
+          { type: "texte-figure", fond: "sombre", titre: "Pleine ou creuse ?", html: "<p>Éprouvettes creuses : remplissage Grid 10 %, 5 parois (≈ 2 mm), peaux de 2,4 mm (16 couches). Rigidité et résistance baissent <b>beaucoup moins que la masse</b> : à masse égale, la poutre creuse est plus performante. En contrepartie, elle est nettement moins ductile.</p><p>Les peaux reprennent la traction et la compression, les parois le cisaillement, et le remplissage maintient l'écartement des peaux. Toute la charge passe par une coque mince : la peau comprimée, mal soutenue, peut être poinçonnée sous l'appui central.</p>", src: "assets/img/mat-eprouvette-creuse.jpg", legende: "Éprouvette creuse dans Cura (10 %, couches de 0,15 mm)" },
+          { type: "texte", fond: "teinte", titre: "Vers un modèle de dimensionnement", html: "<p>Nous proposons un moment quadratique équivalent pour la section creuse, fonction de la largeur b, de la hauteur h, de l'épaisseur des parois e, du taux de remplissage ρ et de l'efficacité du motif k (≈ 0,3 pour un Grid à ±45°). Appliqué à notre éprouvette (L = 128, e = 2,4, b = 15, h = 8, k = 0,3, ρ = 0,1), ce <b>modèle I_eq</b> sera réutilisé pour dimensionner le pied. [Équation à ajouter]</p>" },
+          { type: "docs", items: [{ nom: "TP flexion 3 points", lien: "assets/docs/tp-flexion-3-points.pdf" }, { nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 04 */
       { id: "rdm", court: "RDM", titre: "Dimensionnement RDM — modèle poutre", statut: "fait",
-        intro: "Premier dimensionnement à la main : la lame est modélisée comme une poutre encastrée.",
+        intro: "Choisir une architecture monobloc, puis fixer à la main ses trois épaisseurs avec un modèle poutre d'Euler-Bernoulli.",
         blocs: [
-          { type: "texte-figure", titre: "Modélisation", html: "<p>[EXEMPLE] Poutre encastrée côté cheville, effort F à l'avant-pied incliné de 20°. Hypothèses : petites déformations, matériau élastique linéaire isotrope.</p>", src: "", legende: "Schéma du modèle poutre" },
-          { type: "equation", titre: "Flèche en bout de poutre", formule: "f = F·cos(20°)·L³ / (3·E·I)", legende: "avec I = b·h³ / 12" },
-          { type: "equation", titre: "Contrainte maximale", formule: "σmax = 6·F·cos(20°)·L / (b·h²)", legende: "à l'encastrement" },
-          { type: "widget", nom: "rdm" },
-          { type: "figure", titre: "Note de calcul", src: "", legende: "Scan de la note de calcul manuscrite" },
-          { type: "bilan", reussites: ["[…]"], difficultes: ["Limites du modèle poutre : géométrie courbe, matériau anisotrope…"] }
+          { type: "galerie", titre: "Modèles monoblocs envisagés", items: [{ src: "assets/img/rdm-modele1.jpg", legende: "Non calculé — épaisseur verticale limitée" }, { src: "assets/img/rdm-modele2.jpg", legende: "Calculé — difficile avec une section variable, ne résiste pas sans" }, { src: "assets/img/rdm-modele3.jpg", legende: "Calculé — très rigide en dorsiflexion" }, { src: "assets/img/rdm-modele4.jpg", legende: "✓ Retenu — calcul réalisable, bon compromis résistance / confort" }] },
+          { type: "texte-figure", fond: "teinte", titre: "Trois inconnues : e, a et c", html: "<p>On calcule d'abord le <b>bras vertical</b> (épaisseur e), puis la <b>lame</b> à section décroissante, du coude (a) jusqu'au bout (c), en contrainte puis en flèche. La flèche totale est la somme de celle du bras et de celle de la lame.</p>", src: "assets/img/rdm-parametres.jpg", legende: "Paramètres de la version à calculer" },
+          { type: "galerie", titre: "Étapes de calcul", items: [{ src: "assets/img/rdm-croquis1.jpg", legende: "① σmax → e · ② flèche du bras" }, { src: "assets/img/rdm-croquis2.jpg", legende: "③ σmax → a · ④ on déduit c avec v_h = 23 − v_v" }] },
+          { type: "liste", titre: "Hypothèses", items: ["Poutre d'Euler-Bernoulli, section rectangulaire pleine, b = 42 mm", "Encastrement sous la plaque (partie haute non prise en compte)", "F = 270 N en bout de lame, inclinée de α = 20° (plantiflexion)", "PLA : E = 2 894 MPa, Rpe = 101 MPa", "L = 220 mm, H = L/2 = 110 mm"] },
+          { type: "equation", titre: "Critère de résistance (FP1 / FC3)", formule: "σmax ≤ Rpe / 4 = 25,25 MPa", legende: "en tout point de la pièce" },
+          { type: "equation", titre: "Critère de confort (FC5)", formule: "f_bras + f_lame = 23 mm", legende: "flèche totale sous 270 N" },
+          { type: "tableau", titre: "Deux itérations pour valider résistance et flèche", entetes: ["", "Itération 1", "Itération 2"], lignes: [["Longueur de lame Lh", "140 mm", "<b>150 mm</b>"], ["Épaisseur du bras e", "19 mm", "<b>17 mm</b>"], ["Épaisseur au coude a", "15 mm", "<b>17 mm</b>"], ["Épaisseur en bout de lame c", "4,34 mm", "<b>6,51 mm</b>"], ["Flèche bras + lame", "7,28 + 15,72 = 23 mm", "11,87 + 11,13 = 23 mm"], ["σmax dans la lame", "<span style='color:#b03a2e;font-weight:700'>27,42 MPa > Rpe/4</span>", "<span style='color:#23683f;font-weight:700'>19,88 MPa < Rpe/4</span>"]] },
+          { type: "barres", titre: "Contraintes max. vs Rpe/4", unite: "MPa", ref: { val: 25.25, label: "Rpe/4 = 25,25 MPa" }, items: [{ label: "It. 1 — lame (x = 57 mm)", val: 27.4, alerte: true }, { label: "It. 2 — encastrement", val: 23.1 }, { label: "It. 2 — coude", val: 18.8 }, { label: "It. 2 — lame (x = 83 mm)", val: 19.9 }] },
+          { type: "citation", html: "Pourquoi itérer ? La section variable déplace la contrainte max. hors de l'encastrement (x = 83 mm). On allonge donc la lame et on épaissit le coude." },
+          { type: "bilan", titre: "Les limites du modèle poutre", reussites: ["Dimensions validées en résistance et en flèche dès la 2e itération", "Calcul simple, réalisable à la main"], difficultes: ["Modèle 1D en petites déformations : or 23 mm de flèche sur 150 mm, et 42 mm de largeur", "Matériau supposé isotrope et plein, alors que la pièce imprimée est anisotrope et partiellement remplie", "Un seul effort statique : ni chocs (course, saut), ni fatigue sur 6 mois", "Talon : lame arrière calculée mais flèche inadaptée"] }
         ] },
 
       /* ---------------------------------------------------------- 05 */
-      { id: "cao", court: "CAO & impression", titre: "Conception CAO & impression 3D", statut: "fait",
-        intro: "Traduire le dimensionnement en géométrie, puis fabriquer le pied n°1.",
+      { id: "cao", court: "CAO & impression", titre: "Conception CAO & impression", statut: "fait",
+        intro: "Du calcul à l'architecture : une pièce unique imprimée sans support, qui intègre les cotes issues du dimensionnement.",
         blocs: [
-          { type: "texte-figure", fond: "teinte", titre: "Modèle CAO", html: "<p>[EXEMPLE] Réalisé sous [logiciel]. Points d'attention : rayons de raccordement, interface avec l'emboîture, orientation d'impression.</p>", src: "", legende: "Vue CAO du pied n°1" },
-          { type: "tableau", titre: "Paramètres d'impression", entetes: ["Paramètre", "Valeur"], lignes: [["Imprimante", "[…]"], ["Hauteur de couche", "[…] mm"], ["Remplissage", "[…] %"], ["Parois", "[…]"], ["Orientation", "[…]"], ["Durée", "[…] h"], ["Masse", "[…] g"]] },
-          { type: "galerie", titre: "Fabrication", items: [{ src: "", legende: "Tranchage" }, { src: "", legende: "Impression" }, { src: "", legende: "Pied n°1" }] },
-          { type: "docs", items: [{ nom: "Mise en plan", lien: "" }, { nom: "Fichier STL", lien: "" }] }
+          { type: "figure", titre: "Architecture monobloc", src: "assets/img/cao-architecture.jpg", legende: "Pied monobloc : plaque de liaison, bras incliné, lame à section décroissante" },
+          { type: "etapes", titre: "Chaque zone a sa fonction", items: [
+            { titre: "Plaque de liaison", texte: "Se lier à l'emboîture : 4 vis M5, entraxe 30 mm." },
+            { titre: "Bras incliné (épaisseur e)", texte: "Transmettre l'effort au sol et participer à la flèche." },
+            { titre: "Lame à section décroissante (a → c)", texte: "Emmagasiner puis restituer l'énergie, reproduire le déroulé du pas." },
+            { titre: "Monobloc, sans support", texte: "Une seule pièce imprimée (FC1), sans assemblage ni articulation." }] },
+          { type: "texte", fond: "teinte", titre: "Lien avec le FAST", html: "<p>Fonction « Marcher » : en <b>plantiflexion</b>, le pied doit stabiliser, emmagasiner l'énergie et amortir ; en <b>dorsiflexion</b>, il doit restituer l'énergie.</p>" },
+          { type: "chiffres", items: [{ val: "220 mm", label: "Longueur" }, { val: "110 mm", label: "Hauteur" }, { val: "42 mm", label: "Largeur" }, { val: "0,15 kg", label: "PLA avec les paramètres choisis (0,31 kg si plein)" }] },
+          { type: "galerie", titre: "Modèle CAO", items: [{ src: "assets/img/cao-iso.jpg", legende: "Vue isométrique" }, { src: "assets/img/cao-dessus.jpg", legende: "Vue de dessus et tableau des pointures" }] },
+          { type: "liste", titre: "Cotes relevées sur le modèle", items: ["Lame : 17 mm au coude, 6,5 mm en bout", "Bras et plaque : 17 mm", "Plaque percée pour la liaison à l'emboîture", "Talon ajouté pour l'attaque du pas (flèche < 1 mm)", "Modèle poutre 1D symétrique dans le plan XY → il n'entre pas dans une pointure 35"] },
+          { type: "texte-figure", fond: "sombre", titre: "Préparation de l'impression", html: "<p>Le pied est tranché dans Cura, imprimé à plat pour garder les couches dans le plan de flexion (cf. essai ISO 178). La matière est concentrée en périphérie : parois de 4 mm et remplissage de 20 %.</p><p>[À compléter : imprimante, durée, photos du pied n°1]</p>", src: "assets/img/cao-cura.jpg", legende: "Tranchage dans Cura" },
+          { type: "galerie", titre: "Fabrication du pied n°1", items: [{ src: "", legende: "Impression" }, { src: "", legende: "Pied n°1 imprimé" }] }
         ] },
 
       /* ---------------------------------------------------------- 06 */
@@ -204,6 +223,7 @@ const PROJETS = {
             { titre: "Géométrie & matériau", texte: "Import CAO, E issu de la flexion 3 points." },
             { titre: "Maillage", texte: "[type d'éléments], taille [..] mm, étude de convergence." },
             { titre: "Conditions aux limites", texte: "Encastrement, effort à 20°, [contact pour la butée]." }] },
+          { type: "galerie", titre: "Premières simulations — vérification de la flèche", items: [{ src: "assets/img/mef-premiere-fleche1.jpg", legende: "Modèle complet — déplacement" }, { src: "assets/img/mef-premiere-fleche2.jpg", legende: "Modèle poutre — déplacement" }] },
           { type: "figure", titre: "Recalage sur l'essai n°1", src: "", legende: "Courbe essai vs simulation" },
           { type: "widget", nom: "iterations" },
           { type: "galerie", titre: "Cartes de contraintes", items: [{ src: "", legende: "V0 — Von Mises" }, { src: "", legende: "V2 — Von Mises" }, { src: "", legende: "V3 — avec butée" }] },
