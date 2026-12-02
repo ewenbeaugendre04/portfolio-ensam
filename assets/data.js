@@ -207,7 +207,7 @@ const PROJETS = {
       { id: "cao", court: "CAO & impression", titre: "Conception CAO & impression", statut: "fait",
         intro: "Du calcul à l'architecture : une pièce unique imprimée sans support, qui intègre les cotes issues du dimensionnement.",
         blocs: [
-          { type: "stl3d", titre: "Le pied en 3D et ses vues", src: "assets/models/pied.stl", legende: "Modèle STL — PGE 1A TD2", vues: [{ label: "Iso", src: "assets/img/cao-stl-iso.png" }, { label: "Côté", src: "assets/img/cao-stl-cote.png" }, { label: "Dessus", src: "assets/img/cao-stl-dessus.png" }, { label: "Face", src: "assets/img/cao-stl-face.png" }] },
+          { type: "stl3d", titre: "Le pied en 3D et ses vues", src: "assets/models/pied.stl", legende: "Modèle STL — PGE 1A TD2", vues: [{ label: "Iso", src: "assets/img/cao-stl-iso.png" }, { label: "Côté", src: "assets/img/cao-stl-cote.png" }, { label: "Dessus", src: "assets/img/cao-stl-dessus.png" }] },
           { type: "texte", fond: "teinte", titre: "Architecture monobloc", html: "<p>Une seule pièce, imprimée sans support : une <b>plaque de liaison</b> vissée sous l'emboîture, un <b>bras incliné</b> qui transmet l'effort et participe à la flèche, et une <b>lame à section décroissante</b> qui emmagasine puis restitue l'énergie.</p>" },
           { type: "etapes", titre: "Chaque zone a sa fonction", items: [
             { titre: "Plaque de liaison", texte: "Se lier à l'emboîture : 4 vis M5, entraxe 30 mm." },
