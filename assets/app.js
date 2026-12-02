@@ -136,7 +136,8 @@ function bloc(b){
     case "videos": return T(b.titre) + `<div class="gal vids">${b.items.map(v => `<figure class="ph-img" style="margin:0">${v.src ? `<video src="${v.src}" ${v.poster ? `poster="${v.poster}"` : ""} controls playsinline muted preload="metadata"></video>` : `<div class="slot">[ ${v.legende || "Vidéo"} ]<br>vidéo à venir</div>`}${v.legende ? `<figcaption>${v.legende}</figcaption>` : ""}</figure>`).join("")}</div>`;
     case "galerie": return T(b.titre) + `<div class="gal">${b.items.map(g => img(g.src, g.legende)).join("")}</div>`;
     case "tableau": return T(b.titre) + `<div class="tbl"><table><tr>${b.entetes.map(h => `<th>${h}</th>`).join("")}</tr>${b.lignes.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
-    case "equation": return `<div class="eq"><p class="eyebrow">${b.titre || "Équation"}</p><p class="f">${b.formule}</p>${b.legende ? `<p class="l">${b.legende}</p>` : ""}</div>`;
+    case "equation": { const L = v => [].concat(v || []);
+      return `<div class="eq"><p class="eyebrow">${b.titre || "Équation"}</p><div class="f">${L(b.formule).map(x => `<span>${x}</span>`).join("")}</div>${b.legende ? `<div class="l">${L(b.legende).map(x => `<span>${x}</span>`).join("")}</div>` : ""}</div>`; }
     case "citation": return `<div class="quote">${b.html}</div>`;
     case "docs": return T("Documents") + `<div class="docs">${b.items.map(d => `<a class="doc" href="${d.lien || "#"}" ${d.lien ? 'target="_blank"' : ""}><i>${(d.lien.split(".").pop() || "PDF").toUpperCase().slice(0, 4) || "PDF"}</i>${d.nom}</a>`).join("")}</div>`;
     case "barres": { const mx = Math.max(...b.items.map(i => i.val), b.ref ? b.ref.val : 0) * 1.08;
