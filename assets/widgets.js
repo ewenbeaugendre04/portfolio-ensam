@@ -106,3 +106,47 @@ const WIDGETS = {
     el.querySelector(".card").appendChild(svg);
   }
 };
+
+WIDGETS.brevets = function(el){
+  const C = cssv("--c");
+  el.innerHTML = `<p class="blk-t">Mapping interactif des brevets</p>
+    <div class="chips"><button class="chip on" data-f="tous">Les 28 brevets</button><button class="chip" data-f="bleue">Mer bleue (coût faible + impression 3D)</button><button class="chip" data-f="rouge">Mer rouge (zone centrale)</button></div>
+    <div class="map"><div class="card m-svg"></div><div class="card m-info b-info"><p class="mut mono" style="font-size:.8rem">Survolez ou touchez un numéro pour afficher le brevet et son dessin.</p></div></div>`;
+  const W = 620, H = 520, m = 46, sx = v => m + (v + 3.4) / 6.8 * (W - 2 * m), sy = v => H - m - (v + 3.4) / 6.8 * (H - 2 * m);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" });
+  S("rect", { x: sx(1.5), y: sy(3.4), width: sx(3.4) - sx(1.5), height: sy(1.5) - sy(3.4), rx: 14, fill: "#1f7fbf", opacity: .1 }, svg);
+  S("text", { x: sx(3.3), y: sy(1.5) - 8, "text-anchor": "end", style: "font:600 10px var(--mono);fill:#1f6fa8;letter-spacing:.12em" }, svg, "MER BLEUE");
+  S("ellipse", { cx: sx(1.3), cy: sy(1.1), rx: (sx(2.6) - sx(0)) / 2, ry: (sy(-.4) - sy(2.6)) / 2, fill: "#c0392b", opacity: .08 }, svg);
+  S("text", { x: sx(.1), y: sy(-.55), style: "font:600 10px var(--mono);fill:#b03a2e;letter-spacing:.12em" }, svg, "MER ROUGE");
+  for (let v = -3; v <= 3; v++) { S("line", { x1: sx(v), x2: sx(v), y1: sy(-3.4), y2: sy(3.4), stroke: "#eeece6" }, svg); S("line", { x1: sx(-3.4), x2: sx(3.4), y1: sy(v), y2: sy(v), stroke: "#eeece6" }, svg);
+    S("text", { x: sx(v), y: sy(0) + 15, "text-anchor": "middle", style: "font:9px var(--mono);fill:#9a988f" }, svg, v || ""); S("text", { x: sx(0) - 7, y: sy(v) + 3, "text-anchor": "end", style: "font:9px var(--mono);fill:#9a988f" }, svg, v || ""); }
+  S("line", { x1: sx(-3.4), x2: sx(3.4), y1: sy(0), y2: sy(0), stroke: "#1f4e79", "stroke-width": 1.6 }, svg);
+  S("line", { x1: sx(0), x2: sx(0), y1: sy(-3.4), y2: sy(3.4), stroke: "#b5532a", "stroke-width": 1.6 }, svg);
+  S("text", { x: sx(3.4), y: sy(0) - 8, "text-anchor": "end", style: "font:600 10px var(--mono);fill:#1f4e79" }, svg, "PEU COÛTEUX →");
+  S("text", { x: sx(-3.4), y: sy(0) - 8, style: "font:600 10px var(--mono);fill:#1f4e79" }, svg, "← TRÈS COÛTEUX");
+  S("text", { x: sx(0) + 8, y: sy(3.4) + 12, style: "font:600 10px var(--mono);fill:#b5532a" }, svg, "↑ COMPATIBLE IMPRESSION 3D");
+  S("text", { x: sx(0) + 8, y: sy(-3.4) - 4, style: "font:600 10px var(--mono);fill:#b5532a" }, svg, "↓ PEU COMPATIBLE");
+  // décalage des points superposés
+  const groups = {}; BREVETS.forEach(b => (groups[b.x + "," + b.y] ||= []).push(b));
+  const pos = {}; Object.values(groups).forEach(g => g.forEach((b, i) => { const a = i / g.length * 2 * Math.PI, r = g.length > 1 ? 13 : 0; pos[b.n] = [sx(b.x) + r * Math.cos(a), sy(b.y) + r * Math.sin(a)]; }));
+  const info = el.querySelector(".b-info");
+  const zone = b => b.x >= 2 && b.y >= 2 ? "bleue" : (b.x >= 0 && b.x <= 2.5 && b.y >= -0.5 && b.y <= 2.5 ? "rouge" : "autre");
+  let sel = null;
+  const show = (b, g) => { if (sel) sel.classList.remove("on"); sel = g; g.classList.add("on");
+    info.innerHTML = `<img src="assets/img/brevets/b${b.n}.jpg" alt="Dessin du brevet ${b.num}" style="width:100%;max-height:220px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:14px">
+      <p class="eyebrow" style="color:${C}">Brevet n°${b.n} · ${b.date.slice(-4)}</p><h3 style="margin:6px 0 6px;font-size:1.15rem">${b.titre}</h3>
+      <p class="mono mut" style="font-size:.76rem;margin:0 0 10px">${b.dep}</p>
+      <p style="margin:0 0 12px;font-size:.9rem">Coût <b>${b.x > 0 ? "+" : ""}${b.x}</b> · Compatibilité 3D <b>${b.y > 0 ? "+" : ""}${b.y}</b></p>
+      <a class="doc" href="${b.lien}" target="_blank" rel="noopener" style="display:inline-flex"><i>LIEN</i>${b.num}</a>`; };
+  const gs = BREVETS.map(b => {
+    const [x, y] = pos[b.n], ours = b.n === 3, g = S("g", { class: "bpt", style: "cursor:pointer" }, svg);
+    S("circle", { cx: x, cy: y, r: 11, fill: ours ? C : "#fff", stroke: ours ? C : "#15161a", "stroke-width": 1.4 }, g);
+    S("text", { x, y: y + 3.5, "text-anchor": "middle", style: `font:600 9.5px var(--mono);fill:${ours ? "#fff" : "#15161a"};pointer-events:none` }, g, b.n);
+    g.addEventListener("mouseenter", () => show(b, g)); g.addEventListener("click", () => show(b, g));
+    return { b, g };
+  });
+  el.querySelector(".m-svg").appendChild(svg);
+  show(BREVETS.find(b => b.n === 3), gs.find(o => o.b.n === 3).g);
+  el.querySelectorAll(".chip").forEach(c => c.onclick = () => { el.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+    gs.forEach(o => o.g.style.opacity = c.dataset.f === "tous" || zone(o.b) === c.dataset.f ? 1 : .15); });
+};

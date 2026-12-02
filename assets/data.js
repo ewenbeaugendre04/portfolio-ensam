@@ -47,12 +47,44 @@ const ECOLES = {
   }
 };
 
+/* État de l'art : 28 brevets. x = coût (-3 très coûteux → 3 peu coûteux), y = compatibilité impression 3D polymère (-3 → 3) */
+const BREVETS = [
+  {"n": 2, "titre": "Mécanisme de pompe", "num": "WO2025230944", "date": "29/04/2025", "lien": "https://data.inpi.fr/brevets/WO2025230944", "dep": "Össur Iceland EHF", "x": -3, "y": -3},
+  {"n": 3, "titre": "Pied prothétique", "num": "FR3086860B1", "date": "10/04/2020", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR3086860B1", "dep": "École Nationale Supérieure d'Arts et Métiers", "x": 3, "y": 3},
+  {"n": 4, "titre": "Plaque de pied prothétique bionique (surveillance de mouvement auto-alimentée)", "num": "WO2025217798", "date": "16/04/2024", "lien": "https://data.inpi.fr/brevets/WO2025217798", "dep": "Shenzhen Inst. of Adv. Tech. CAS", "x": -3, "y": -3},
+  {"n": 5, "titre": "Pied prothétique", "num": "FR2902994A1", "date": "25/03/2009", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR2902994A1", "dep": "Tourneux Samuel", "x": 2, "y": 1},
+  {"n": 6, "titre": "Pied prothétique avec plante flottante d'avant-pied", "num": "WO2012005856", "date": "08/06/2011", "lien": "https://data.inpi.fr/brevets/WO2012005856", "dep": "Freedom Innovations LLC", "x": 0, "y": -1},
+  {"n": 7, "titre": "Pied prothétique étanche et procédé de fabrication", "num": "WO2026125292A1", "date": "12/06/2026", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR3169315A1", "dep": "Aqualeg", "x": 2, "y": 2},
+  {"n": 8, "titre": "Ensemble pied-cheville prothétique réglable en composite", "num": "FR2658717A1", "date": "30/08/1991", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR2658717A1", "dep": "ADCRO Section Ceraval", "x": 1, "y": -1},
+  {"n": 9, "titre": "Nouvelle structure de pied prothétique", "num": "FR2640499A1", "date": "22/06/1990", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR2640499A1", "dep": "Palfray Michel", "x": 2, "y": 2},
+  {"n": 10, "titre": "Pied prothétique", "num": "EP3244841", "date": "14/01/2016", "lien": "https://data.inpi.fr/brevets/EP3244841", "dep": "Ability Dynamics LLC", "x": 2, "y": 2},
+  {"n": 11, "titre": "Pied prothétique", "num": "EP3315099", "date": "28/10/2016", "lien": "https://data.inpi.fr/brevets/EP3315099", "dep": "Roadrunnerfoot Eng. S.R.L.", "x": 1, "y": 1},
+  {"n": 12, "titre": "Structure de pied prothétique à restitution d'énergie", "num": "FR2698538A1", "date": "03/06/1994", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR2698538A1", "dep": "Proteor SA", "x": 3, "y": 2},
+  {"n": 13, "titre": "Pied prothétique à cheville réglable et procédé", "num": "WO2005041819", "date": "21/10/2004", "lien": "https://data.inpi.fr/brevets/WO2005041819", "dep": "Applied Composite Technology", "x": 1, "y": 2},
+  {"n": 14, "titre": "Pied prothétique à éléments de ressort espacés", "num": "EP3787551", "date": "02/11/2018", "lien": "https://data.inpi.fr/brevets/EP3787551", "dep": "Otto Bock HealthCare LP", "x": 0, "y": 0},
+  {"n": 15, "titre": "Pied prothétique et prothèse pour l'extrémité inférieure", "num": "EP3487456A1", "date": "29/05/2019", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP3487456A1", "dep": "Radspieler Andreas", "x": 0, "y": 1},
+  {"n": 16, "titre": "Structure réactive de pied prothétique", "num": "FR2734151A1", "date": "22/11/1996", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DFR2734151A1", "dep": "Corima", "x": 2, "y": 1},
+  {"n": 17, "titre": "Support de montage reliant un membre prothétique à un pied", "num": "EP4213771A1", "date": "26/07/2023", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP4213771A1", "dep": "Proteor USA LLC", "x": 2, "y": 3},
+  {"n": 18, "titre": "Prothèse de pied à talon réglable et plantiflexion", "num": "FR2999073", "date": "12/12/2012", "lien": "https://data.inpi.fr/brevets/FR2999073", "dep": "Proteor", "x": -1, "y": -3},
+  {"n": 19, "titre": "Pied prothétique à élément d'accompagnement et d'amortissement", "num": "EP4590243A1", "date": "30/07/2025", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP4590243A1", "dep": "Proteor", "x": -3, "y": -2},
+  {"n": 20, "titre": "Pied prothétique à rigidité médiane/latérale variable", "num": "WO2008091662", "date": "23/01/2008", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DWO2008091662A1", "dep": "Freedom Innovations LLC", "x": 2, "y": -1},
+  {"n": 21, "titre": "Pied prothétique intégré comprenant un adaptateur", "num": "WO2023053138", "date": "29/09/2022", "lien": "https://data.inpi.fr/brevets/WO2023053138", "dep": "Gosakan Dr Haripriya Sumana", "x": 3, "y": 3},
+  {"n": 22, "titre": "Pied prothétique bifurqué à usages multiples", "num": "WO2012009319", "date": "12/07/2011", "lien": "https://data.inpi.fr/brevets/WO2012009319", "dep": "Freedom Innovations LLC", "x": 2, "y": 0},
+  {"n": 23, "titre": "Système sous vide pour pied prothétique", "num": "WO2019040837", "date": "24/08/2018", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DWO2019040837A1", "dep": "Ability Dynamics LLC", "x": 1.5, "y": 1},
+  {"n": 24, "titre": "Prothèse de pied intégrée avec arc transversal", "num": "EP4245271", "date": "15/03/2023", "lien": "https://data.inpi.fr/brevets/EP4245271", "dep": "Jilin University", "x": 1, "y": 3},
+  {"n": 25, "titre": "Pied artificiel", "num": "EP3793488A1", "date": "24/03/2021", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DEP3793488A1", "dep": "Mecuris GmbH", "x": 1, "y": 1},
+  {"n": 26, "titre": "Pied artificiel", "num": "CH83211A", "date": "01/12/1919", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DCH83211A", "dep": "Bocksberger Oscar", "x": -1, "y": -1},
+  {"n": 27, "titre": "Pied prothétique", "num": "WO2020012319A1", "date": "16/01/2020", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DWO2020012319A1", "dep": "Comité International de la Croix-Rouge (CICR)", "x": 1, "y": 3},
+  {"n": 28, "titre": "Additive manufacturing produced prosthetic foot", "num": "US2016106555A1", "date": "21/04/2016", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DUS2016106555A1", "dep": "Ohio Willow Wood Co", "x": 2, "y": 3},
+  {"n": 29, "titre": "Method for design and manufacture of compliant prosthetic foot", "num": "US12090067B2", "date": "17/09/2029", "lien": "https://worldwide.espacenet.com/patent/search?q=pn%3DUS12090067B2", "dep": "Massachusetts Institute of Technology", "x": 3, "y": 2}
+];
+
 const PROJETS = {
   pied: {
     titre: "Pied prothétique pédiatrique",
     sousTitre: "Lame imprimée en PLA pour enfant, du cahier des charges à l'essai sur banc",
-    binome: ["Ewen Beaugendre", "Prénom NOM"],
-    encadrants: "[Nom des enseignants]",
+    binome: ["Benoît Maret", "Ewen Beaugendre"],
+    encadrants: "N. Maranzana (tuteur)",
     resume: "Concevoir, dimensionner et valider un pied prothétique pour enfant fabriqué en impression 3D PLA. Il doit avoir une flèche de 23 mm sous 270 N appliqués à 20° sur l'avant-pied, et résister à 1080 N.",
     specs: [
       { val: "20°", label: "Angle de chargement" },
@@ -79,29 +111,43 @@ const PROJETS = {
         ] },
 
       /* ---------------------------------------------------------- 02 */
-      { id: "eda", court: "État de l'art", titre: "État de l'art", statut: "fait",
-        intro: "Recenser les pieds prothétiques existants pour situer notre solution.",
+      { id: "eda", court: "État de l'art", titre: "État de l'art — brevets & mapping", statut: "fait",
+        intro: "Recenser les brevets de pieds prothétiques, les positionner sur une carte coût / compatibilité impression 3D, et repérer où notre solution peut se différencier.",
         blocs: [
-          { type: "texte", fond: "teinte", titre: "Panorama", html: "<p>[EXEMPLE] Les solutions vont du pied SACH, simple et peu coûteux, aux lames en carbone à restitution d'énergie. Peu de solutions imprimées en 3D ciblent l'enfant.</p>" },
-          { type: "widget", nom: "map" },
-          { type: "tableau", titre: "Comparatif détaillé", entetes: ["Solution", "Matériau", "Public", "Prix indicatif", "Points forts / faibles"], lignes: [["[…]", "[…]", "[…]", "[…]", "[…]"]] },
-          { type: "citation", html: "[EXEMPLE] Positionnement : un pied à bas coût, imprimable localement et remplaçable au fil de la croissance de l'enfant." },
-          { type: "docs", items: [{ nom: "Bibliographie", lien: "" }] }
+          { type: "chiffres", items: [{ val: "28", label: "Brevets analysés" }, { val: "1919 → 2026", label: "Période couverte" }, { val: "2", label: "Critères de positionnement" }, { val: "INPI · Espacenet", label: "Bases consultées" }] },
+          { type: "texte", fond: "teinte", titre: "Objectif", html: "<p>Étudier les brevets liés aux pieds prothétiques pour comprendre les technologies développées dans ce domaine et leur environnement concurrentiel. Nous avons d'abord recensé au moins une vingtaine de brevets pertinents, puis nous les avons analysés et organisés sous forme de cartographie (mapping). Celle-ci permet de comparer les innovations, de faire ressortir les tendances et les regroupements technologiques.</p><p class='mut' style='font-size:.9rem'>Rendu du 28/09/2026 — tuteur : N. Maranzana.</p>" },
+          { type: "widget", nom: "brevets" },
+          { type: "texte", titre: "Analyse du mapping", html: "<p>Le mapping situe chaque brevet selon deux critères : le <b>coût</b> (axe horizontal) et la <b>compatibilité avec l'impression 3D polymère</b> (axe vertical). La plupart des brevets se concentrent dans une zone centrale, avec un coût et une compatibilité intermédiaires. Cette concentration traduit une forte concurrence : c'est une <b>« mer rouge »</b>, où il est difficile de se différencier.</p><p>À l'inverse, le quart supérieur droit est beaucoup moins occupé. Il combine un coût faible et une bonne compatibilité avec l'impression 3D. Le brevet n°3 (Arts et Métiers) s'y place clairement, et les n°21 et 5 s'en approchent.</p>" },
+          { type: "citation", html: "Notre ambition : se placer dans la zone supérieure droite, la « mer bleue » encore peu exploitée, avec une solution à coût réduit et bien adaptée à l'impression 3D polymère, tout en restant distinctive par rapport aux brevets existants." },
+          { type: "texte", fond: "sombre", titre: "Limite de l'exercice", html: "<p>Le mapping n'illustre que les deux critères retenus. Être en haut à droite ne signifie pas qu'une solution est meilleure techniquement ou commercialement : cela indique surtout un positionnement stratégique intéressant au regard de ces critères.</p>" },
+          { type: "figure", titre: "Mapping d'origine", src: "assets/img/eda-mapping.jpg", legende: "Mapping des brevets de pieds prothétiques — Maret B. & Beaugendre E." },
+          { type: "tableau", titre: "Liste des brevets", entetes: ["N°", "Titre", "Brevet", "Dépôt", "Déposant"], lignes: BREVETS.map(b => [b.n, b.titre, `<a href="${b.lien}" target="_blank" rel="noopener">${b.num}</a>`, b.date, b.dep]) },
+          { type: "docs", items: [{ nom: "Rendu état de l'art — brevets & mapping", lien: "assets/docs/etat-art-brevets-mapping.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 03 */
       { id: "mat", court: "Matériaux", titre: "Matériaux, procédé & caractérisation", statut: "fait",
-        intro: "Choisir le matériau et le procédé, puis mesurer les propriétés réelles du PLA imprimé par flexion 3 points.",
+        intro: "Sélection méthodique des matériaux et des procédés avec CES EduPack (méthode d'Ashby), puis caractérisation du PLA imprimé par flexion 3 points.",
         blocs: [
-          { type: "widget", nom: "matrice" },
-          { type: "texte", fond: "sombre", titre: "Pourquoi le PLA en FDM ?", html: "<p>[EXEMPLE] Rigidité correcte, faible coût, très facile à imprimer. En contrepartie, il est fragile et anisotrope : sa tenue dépend de l'orientation des couches.</p>" },
+          { type: "texte", fond: "teinte", titre: "Démarche CES EduPack", html: "<p>Le choix suit la méthode d'Ashby : on traduit le cahier des charges en <b>indices de performance</b>, puis on filtre les matériaux sur des cartes de propriétés. Pour les critères 1 à 4, nous avons d'abord imposé une température de service minimale. L'axe des ordonnées porte l'indice de performance en résistance, avec une droite de pente 0,2. L'axe des abscisses traduit le comportement vibratoire : on maximise la première fréquence propre.</p><p class='mut' style='font-size:.9rem'>TP2 CES du 15/11/2026 — tutrice : Marquez Costa.</p>" },
+          { type: "etapes", titre: "Étapes de sélection", items: [
+            { titre: "Résistance / masse", texte: "Indice de résistance en traction, puis en compression, rapporté à la masse volumique. La traction est le cas le plus défavorable : 4 matériaux sur 100 passent." },
+            { titre: "Comportement vibratoire", texte: "Abscisse : (E/ρ)^½, pour maximiser la première fréquence propre." },
+            { titre: "Ténacité", texte: "Critère de ténacité : il ne réduit pas la liste dans notre cas." },
+            { titre: "Classement E/ρ", texte: "Les matériaux restants sont classés par rigidité spécifique. On garde les deux meilleurs." }] },
+          { type: "galerie", titre: "Cartes d'Ashby", items: [{ src: "assets/img/mat-ashby-traction.jpg", legende: "Résistance en traction / ρ vs (E/ρ)^½ — 4 matériaux retenus" }, { src: "assets/img/mat-ashby-compression.jpg", legende: "Résistance en compression / ρ — 14 matériaux retenus" }] },
+          { type: "chiffres", items: [{ val: "CFRP", label: "Composite carbone / époxy — retenu" }, { val: "Mg", label: "Alliage de magnésium — 2e candidat" }, { val: "VARTM", label: "Procédé primaire retenu" }] },
+          { type: "tableau", titre: "Choix du procédé pour le pied", entetes: ["Critère", "Résultat", "Procédé adapté"], lignes: [["Coût d'outillage", "Prototypage → faible", "VARTM"], ["Taille de série", "Prototypage → petite", "VARTM"], ["Type de forme", "Feuilles pliées / bombées", "VARTM / RTM"], ["Matériau", "Composite renforcé fibre de carbone", "VARTM / RTM"]] },
+          { type: "tableau", titre: "RTM vs infusion (VARTM)", entetes: ["", "RTM", "Infusion (VARTM)"], lignes: [["Procédé", "Moule fermé en plusieurs parties, injection de résine et durcissant par pompe, durcissement à température ambiante", "Un seul moule, injection de la résine par le vide, puis polymérisation selon la matrice"], ["Coût d'outillage", "Haut", "Faible"], ["Formes", "Feuilles, 3D, 3D creuses, prismes…", "Feuilles, tôles bombées"], ["Taille de série", "10³ à 10⁶", "10 à 500"]] },
+          { type: "citation", html: "Protocole issu de CES : composite fibre de carbone / matrice époxy, mis en forme par VARTM, puis usinage des trous de fixation." },
+          { type: "texte", fond: "sombre", titre: "Du choix « idéal » au PLA", html: "<p>[À COMPLÉTER] CES désigne le composite carbone comme la solution la plus performante, mais le projet retient une lame <b>imprimée en PLA</b>, dans la logique « mer bleue » de l'état de l'art : coût réduit, fabrication additive accessible, itérations rapides et pied facile à refaire au fil de la croissance de l'enfant. Contrepartie : le PLA est moins rigide, fragile et anisotrope, d'où la caractérisation ci-dessous.</p>" },
           { type: "etapes", titre: "Essai de flexion 3 points", items: [
             { titre: "Éprouvettes", texte: "[N] éprouvettes imprimées avec les paramètres du pied, orientations [à compléter]." },
             { titre: "Protocole", texte: "Entraxe [L] mm, vitesse [v] mm/min, machine [à compléter]." },
             { titre: "Dépouillement", texte: "E = L³·k / (4·b·h³) et σ = 3·F·L / (2·b·h²)." }] },
           { type: "figure", titre: "Courbes des éprouvettes", src: "", legende: "Force – flèche des éprouvettes" },
           { type: "chiffres", items: [{ val: "[…] GPa", label: "Module E mesuré" }, { val: "[…] MPa", label: "Contrainte à rupture" }, { val: "[…] %", label: "Dispersion" }] },
-          { type: "bilan", reussites: ["[…]"], difficultes: ["[…]"] }
+          { type: "docs", items: [{ nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 04 */
@@ -181,16 +227,6 @@ const PROJETS = {
 };
 
 /* ---- Données des widgets ---- */
-/* État de l'art : x = coût (1→5), y = restitution d'énergie (1→5) — INDICATIF */
-const ETAT_ART = [
-  { nom: "Pied SACH", techno: "Mousse / bois", x: 1.2, y: 1.2, public: "Adulte & enfant", note: "Talon amortissant, sans articulation. Référence à bas coût." },
-  { nom: "Pied articulé", techno: "Mécanique", x: 2.0, y: 1.8, public: "Adulte", note: "Flexion plantaire par articulation et butées." },
-  { nom: "Niagara Foot", techno: "Polymère injecté", x: 1.6, y: 3.0, public: "Adulte", note: "Pied monobloc en polymère, pensé pour les pays à faibles ressources." },
-  { nom: "Lame carbone", techno: "Composite carbone", x: 4.6, y: 4.7, public: "Adulte, sportif", note: "Forte restitution d'énergie, coût élevé." },
-  { nom: "Carbone pédiatrique", techno: "Composite carbone", x: 4.2, y: 4.0, public: "Enfant", note: "Gammes enfant des grands fabricants, à renouveler avec la croissance." },
-  { nom: "Pieds 3D open-source", techno: "Impression FDM", x: 1.4, y: 2.4, public: "Variable", note: "Projets académiques et associatifs, peu validés en essais." },
-  { nom: "Notre pied", techno: "Impression FDM", x: 1.3, y: 3.3, public: "Enfant", note: "Lame PLA dimensionnée + butée, coût minimal, adaptable à la croissance.", nous: true }
-];
 const MATRICE = {
   criteres: [{ nom: "Rigidité", poids: 3 }, { nom: "Résistance", poids: 3 }, { nom: "Coût", poids: 2 }, { nom: "Imprimabilité", poids: 2 }, { nom: "Dispo. école", poids: 1 }],
   materiaux: [{ nom: "PLA", notes: [4, 3, 5, 5, 5] }, { nom: "PETG", notes: [3, 3, 4, 4, 4] }, { nom: "Nylon (PA)", notes: [2, 4, 3, 2, 2] }, { nom: "ABS", notes: [3, 3, 4, 3, 3] }]

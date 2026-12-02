@@ -181,3 +181,6 @@ tr.best td{background:var(--tint);font-weight:700}
 .tf .txt.card{padding:32px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
 /* Page projet : sélecteur masqué */
 body.in-projet .switch{display:none}
+.bpt.on circle{stroke-width:3;r:13}
+.bpt:hover circle{stroke-width:2.4}
+.tbl td a{color:var(--c)}
