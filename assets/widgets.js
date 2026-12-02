@@ -109,46 +109,41 @@ const WIDGETS = {
 
 WIDGETS.brevets = function(el){
   const C = cssv("--c");
-  el.innerHTML = `<p class="blk-t">Mapping interactif des brevets</p>
-    <div class="chips"><button class="chip on" data-f="tous">Les 28 brevets</button><button class="chip" data-f="bleue">Mer bleue (coût faible + impression 3D)</button><button class="chip" data-f="rouge">Mer rouge (zone centrale)</button></div>
-    <div class="map"><div class="card m-svg"></div><div class="card m-info b-info"><p class="mut mono" style="font-size:.8rem">Survolez ou touchez un numéro pour afficher le brevet et son dessin.</p></div></div>`;
-  const W = 620, H = 520, m = 46, sx = v => m + (v + 3.4) / 6.8 * (W - 2 * m), sy = v => H - m - (v + 3.4) / 6.8 * (H - 2 * m);
-  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" });
-  S("rect", { x: sx(1.5), y: sy(3.4), width: sx(3.4) - sx(1.5), height: sy(1.5) - sy(3.4), rx: 14, fill: "#1f7fbf", opacity: .1 }, svg);
-  S("text", { x: sx(3.3), y: sy(1.5) - 8, "text-anchor": "end", style: "font:600 10px var(--mono);fill:#1f6fa8;letter-spacing:.12em" }, svg, "MER BLEUE");
-  S("ellipse", { cx: sx(1.3), cy: sy(1.1), rx: (sx(2.6) - sx(0)) / 2, ry: (sy(-.4) - sy(2.6)) / 2, fill: "#c0392b", opacity: .08 }, svg);
-  S("text", { x: sx(.1), y: sy(-.55), style: "font:600 10px var(--mono);fill:#b03a2e;letter-spacing:.12em" }, svg, "MER ROUGE");
-  for (let v = -3; v <= 3; v++) { S("line", { x1: sx(v), x2: sx(v), y1: sy(-3.4), y2: sy(3.4), stroke: "#eeece6" }, svg); S("line", { x1: sx(-3.4), x2: sx(3.4), y1: sy(v), y2: sy(v), stroke: "#eeece6" }, svg);
-    S("text", { x: sx(v), y: sy(0) + 15, "text-anchor": "middle", style: "font:9px var(--mono);fill:#9a988f" }, svg, v || ""); S("text", { x: sx(0) - 7, y: sy(v) + 3, "text-anchor": "end", style: "font:9px var(--mono);fill:#9a988f" }, svg, v || ""); }
-  S("line", { x1: sx(-3.4), x2: sx(3.4), y1: sy(0), y2: sy(0), stroke: "#1f4e79", "stroke-width": 1.6 }, svg);
-  S("line", { x1: sx(0), x2: sx(0), y1: sy(-3.4), y2: sy(3.4), stroke: "#b5532a", "stroke-width": 1.6 }, svg);
-  S("text", { x: sx(3.4), y: sy(0) - 8, "text-anchor": "end", style: "font:600 10px var(--mono);fill:#1f4e79" }, svg, "PEU COÛTEUX →");
-  S("text", { x: sx(-3.4), y: sy(0) - 8, style: "font:600 10px var(--mono);fill:#1f4e79" }, svg, "← TRÈS COÛTEUX");
-  S("text", { x: sx(0) + 8, y: sy(3.4) + 12, style: "font:600 10px var(--mono);fill:#b5532a" }, svg, "↑ COMPATIBLE IMPRESSION 3D");
-  S("text", { x: sx(0) + 8, y: sy(-3.4) - 4, style: "font:600 10px var(--mono);fill:#b5532a" }, svg, "↓ PEU COMPATIBLE");
-  // décalage des points superposés
-  const groups = {}; BREVETS.forEach(b => (groups[b.x + "," + b.y] ||= []).push(b));
-  const pos = {}; Object.values(groups).forEach(g => g.forEach((b, i) => { const a = i / g.length * 2 * Math.PI, r = g.length > 1 ? 13 : 0; pos[b.n] = [sx(b.x) + r * Math.cos(a), sy(b.y) + r * Math.sin(a)]; }));
-  const info = el.querySelector(".b-info");
   const zone = b => b.x >= 2 && b.y >= 2 ? "bleue" : (b.x >= 0 && b.x <= 2.5 && b.y >= -0.5 && b.y <= 2.5 ? "rouge" : "autre");
-  let sel = null;
-  const show = (b, g) => { if (sel) sel.classList.remove("on"); sel = g; g.classList.add("on");
-    info.innerHTML = `<img src="assets/img/brevets/b${b.n}.jpg" alt="Dessin du brevet ${b.num}" style="width:100%;max-height:220px;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:14px">
-      <p class="eyebrow" style="color:${C}">Brevet n°${b.n} · ${b.date.slice(-4)}</p><h3 style="margin:6px 0 6px;font-size:1.15rem">${b.titre}</h3>
-      <p class="mono mut" style="font-size:.76rem;margin:0 0 10px">${b.dep}</p>
-      <p style="margin:0 0 12px;font-size:.9rem">Coût <b>${b.x > 0 ? "+" : ""}${b.x}</b> · Compatibilité 3D <b>${b.y > 0 ? "+" : ""}${b.y}</b></p>
-      <a class="doc" href="${b.lien}" target="_blank" rel="noopener" style="display:inline-flex"><i>LIEN</i>${b.num}</a>`; };
-  const gs = BREVETS.map(b => {
-    const [x, y] = pos[b.n], ours = b.n === 3, g = S("g", { class: "bpt", style: "cursor:pointer" }, svg);
-    S("circle", { cx: x, cy: y, r: 11, fill: ours ? C : "#fff", stroke: ours ? C : "#15161a", "stroke-width": 1.4 }, g);
-    S("text", { x, y: y + 3.5, "text-anchor": "middle", style: `font:600 9.5px var(--mono);fill:${ours ? "#fff" : "#15161a"};pointer-events:none` }, g, b.n);
-    g.addEventListener("mouseenter", () => show(b, g)); g.addEventListener("click", () => show(b, g));
-    return { b, g };
-  });
-  el.querySelector(".m-svg").appendChild(svg);
-  show(BREVETS.find(b => b.n === 3), gs.find(o => o.b.n === 3).g);
-  el.querySelectorAll(".chip").forEach(c => c.onclick = () => { el.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
-    gs.forEach(o => o.g.style.opacity = c.dataset.f === "tous" || zone(o.b) === c.dataset.f ? 1 : .15); });
+  el.innerHTML = `<p class="blk-t">Mapping interactif des brevets</p>
+    <div class="chips"><button class="chip on" data-f="tous">Les 28 brevets</button><button class="chip" data-f="bleue">Mer bleue</button><button class="chip" data-f="rouge">Mer rouge</button>
+      <button class="chip bm-mode" data-m="img" style="margin-left:auto">Dessins</button><button class="chip bm-mode" data-m="num">Numéros</button></div>
+    <div class="bm-wrap"><div class="bm card"><div class="bm-plane"></div></div><div class="card bm-info"></div></div>
+    <p class="mut mono" style="font-size:.75rem;margin:10px 0 0">Survolez un dessin pour l'agrandir, cliquez pour la fiche complète. Axes : coût (−3 très coûteux → +3 peu coûteux) · compatibilité impression 3D polymère (−3 → +3).</p>`;
+  const plane = el.querySelector(".bm-plane"), info = el.querySelector(".bm-info");
+  const X = v => (v + 3.5) / 7 * 100, Y = v => (3.5 - v) / 7 * 100;
+  let h = `<div class="bm-zone bleue" style="left:${X(1.5)}%;top:${Y(3.5)}%;width:${X(3.5) - X(1.5)}%;height:${Y(1.5) - Y(3.5)}%"><span>MER BLEUE</span></div>
+    <div class="bm-zone rouge" style="left:${X(-.2)}%;top:${Y(2.6)}%;width:${X(2.6) - X(-.2)}%;height:${Y(-.6) - Y(2.6)}%"><span>MER ROUGE</span></div>
+    <div class="bm-ax h" style="top:${Y(0)}%"></div><div class="bm-ax v" style="left:${X(0)}%"></div>`;
+  for (let v = -3; v <= 3; v++) if (v) h += `<i class="bm-t" style="left:${X(v)}%;top:${Y(0)}%">${v > 0 ? "+" + v : v}</i><i class="bm-t" style="left:${X(0)}%;top:${Y(v)}%">${v > 0 ? "+" + v : v}</i>`;
+  h += `<b class="bm-l" style="right:6px;top:calc(${Y(0)}% - 22px)">PEU COÛTEUX →</b><b class="bm-l" style="left:6px;top:calc(${Y(0)}% - 22px)">← TRÈS COÛTEUX</b>
+    <b class="bm-l o" style="left:calc(${X(0)}% + 8px);top:6px">↑ COMPATIBLE IMPRESSION 3D</b><b class="bm-l o" style="left:calc(${X(0)}% + 8px);bottom:6px">↓ PEU COMPATIBLE</b>`;
+  // positions puis écartement des cartes qui se chevauchent (distance mini en % de largeur)
+  const P = {}; BREVETS.forEach((b, k) => P[b.n] = [X(b.x) + Math.cos(k * 2.4) * .6, Y(b.y) * .8 + Math.sin(k * 2.4) * .6]);
+  const D = 6.4;
+  for (let it = 0; it < 200; it++) BREVETS.forEach(a => BREVETS.forEach(b => { if (a.n >= b.n) return;
+    const p = P[a.n], q = P[b.n], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || .01;
+    if (d < D) { const m = (D - d) / 2 / d; p[0] -= dx * m; p[1] -= dy * m; q[0] += dx * m; q[1] += dy * m; } }));
+  const off = {}; BREVETS.forEach(b => off[b.n] = [P[b.n][0] - X(b.x), P[b.n][1] / .8 - Y(b.y)]);
+  for (let v = -3; v <= 3; v++) h += `<span class="bm-g v" style="left:${X(v)}%"></span><span class="bm-g h" style="top:${Y(v)}%"></span>`;
+  BREVETS.forEach(b => { h += `<button class="bm-c ${b.n === 3 ? "ref" : ""}" data-n="${b.n}" style="left:calc(${X(b.x) + off[b.n][0]}%);top:calc(${Y(b.y) + off[b.n][1]}%)" aria-label="Brevet ${b.n} : ${b.titre}"><img src="assets/img/brevets/b${b.n}.jpg" alt="" loading="lazy"><em>${b.n}</em></button>`; });
+  plane.innerHTML = h;
+  const show = b => { plane.querySelectorAll(".bm-c").forEach(c => c.classList.toggle("sel", +c.dataset.n === b.n));
+    info.innerHTML = `<img src="assets/img/brevets/b${b.n}.jpg" alt="Dessin du brevet ${b.num}"><p class="eyebrow" style="color:${C}">Brevet n°${b.n} · ${b.date.slice(-4)}</p>
+      <h3>${b.titre}</h3><p class="mono mut" style="font-size:.76rem;margin:0 0 12px">${b.dep}</p>
+      <div class="bm-sc"><span>Coût<b>${b.x > 0 ? "+" : ""}${b.x}</b></span><span>Impression 3D<b>${b.y > 0 ? "+" : ""}${b.y}</b></span><span>Zone<b>${{ bleue: "Mer bleue", rouge: "Mer rouge", autre: "—" }[zone(b)]}</b></span></div>
+      <a class="doc" href="${b.lien}" target="_blank" rel="noopener"><i>LIEN</i>${b.num}</a>`; };
+  plane.querySelectorAll(".bm-c").forEach(c => { const b = BREVETS.find(x => x.n === +c.dataset.n); c.onclick = () => show(b); c.onmouseenter = () => show(b); });
+  show(BREVETS.find(b => b.n === 3));
+  el.querySelectorAll(".chip[data-f]").forEach(c => c.onclick = () => { el.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x === c));
+    plane.querySelectorAll(".bm-c").forEach(k => { const b = BREVETS.find(x => x.n === +k.dataset.n); k.classList.toggle("dim", !(c.dataset.f === "tous" || zone(b) === c.dataset.f)); }); });
+  const setMode = m => { plane.classList.toggle("num", m === "num"); el.querySelectorAll(".bm-mode").forEach(x => x.classList.toggle("on", x.dataset.m === m)); };
+  el.querySelectorAll(".bm-mode").forEach(c => c.onclick = () => setMode(c.dataset.m)); setMode(innerWidth < 700 ? "num" : "img");
 };
 
 WIDGETS.pieuvre = function(el, d){

@@ -107,7 +107,8 @@ function showPhase(id, first){
   box.querySelectorAll(".ph-nav button").forEach(b => b.onclick = () => go(b.dataset.id));
   box.querySelectorAll("[data-pieuvre]").forEach(el => WIDGETS.pieuvre(el, JSON.parse(el.dataset.pieuvre)));
   f.blocs.forEach((b, k) => { if (b.type === "widget" && WIDGETS[b.nom]) WIDGETS[b.nom](box.querySelector(`[data-k="${k}"]`)); });
-  if (!first) { const top = document.getElementById("pbar").offsetTop; scrollTo({ top, behavior: "smooth" }); } else scrollTo(0, 0);
+  if (!first) { const bar = document.getElementById("pbar"), top = box.getBoundingClientRect().top + scrollY - bar.offsetHeight;
+    document.documentElement.style.scrollBehavior = "auto"; scrollTo({ top, behavior: "instant" }); document.documentElement.style.scrollBehavior = ""; } else scrollTo(0, 0);
 }
 
 /* ---------- Rendu des blocs ---------- */
