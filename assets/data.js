@@ -13,6 +13,7 @@
    { type:"etapes",   titre, items:[{titre, texte}] }          (démarche numérotée)
    { type:"figure",   titre, src, legende }
    { type:"galerie",  titre, items:[{src, legende}] }
+   { type:"videos",   titre, items:[{src:"assets/video/x.mp4", poster, legende}] }  (src vide = emplacement réservé)
    { type:"tableau",  titre, entetes:[...], lignes:[[...]] }
    { type:"equation", titre, formule, legende }
    { type:"citation", html }                                   (point clé mis en avant)
@@ -259,6 +260,7 @@ const PROJETS = {
         intro: "Charge imposée sur l'avant-pied à 20° pour vérifier la flèche et la résistance, puis analyse de la rupture.",
         blocs: [
           { type: "texte-figure", titre: "Montage", html: "<p>Le pied, équipé de son adaptateur pyramidal, est monté tête en bas sur la machine d'essai Instron : le pylône est fixé sur un support incliné et le plateau de la traverse vient appuyer sur l'avant-pied. L'effort reproduit ainsi le chargement incliné du cahier des charges. Vitesse [à compléter].</p>", src: "assets/img/essai1-montage.jpg", legende: "Pied n°1 sur la machine Instron" },
+          { type: "videos", titre: "L'essai en vidéo", items: [{ src: "", poster: "assets/img/essai1-montage.jpg", legende: "Essai du pied n°1 — vidéo 1" }, { src: "", poster: "assets/img/essai1-rupture.jpg", legende: "Essai du pied n°1 — vidéo 2" }] },
           { type: "widget", nom: "courbe" },
           { type: "chiffres", items: [{ val: "[…] mm", label: "Flèche à 270 N (cible 23)" }, { val: "[…] N", label: "Effort à rupture (cible 1080)" }, { val: "[…] N/mm", label: "Raideur" }] },
           { type: "texte-figure", fond: "couleur", titre: "Pourquoi le pied a cassé", html: "<p>Le pied a rompu <b>au coude</b>, au raccordement entre le bras incliné et la lame, là où la géométrie change brutalement de direction.</p><p>La cassure met à nu la structure interne : parois périphériques pleines et remplissage en grille. Le faciès, en escalier, semble suivre les couches d'impression, ce qui laisse penser à une décohésion entre couches. [Effort à rupture à compléter]</p>", src: "assets/img/essai1-rupture.jpg", legende: "Pied n°1 rompu au coude", inverse: true },

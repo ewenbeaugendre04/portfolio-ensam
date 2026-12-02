@@ -133,6 +133,7 @@ function bloc(b){
     case "liste": return T(b.titre) + `<div class="card"><ul class="l">${b.items.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
     case "etapes": return T(b.titre) + `<div class="steps">${b.items.map(s => `<div class="card"><h4>${s.titre}</h4><p>${s.texte}</p></div>`).join("")}</div>`;
     case "figure": return T(b.titre) + img(b.src, b.legende, true);
+    case "videos": return T(b.titre) + `<div class="gal vids">${b.items.map(v => `<figure class="ph-img" style="margin:0">${v.src ? `<video src="${v.src}" ${v.poster ? `poster="${v.poster}"` : ""} controls playsinline muted preload="metadata"></video>` : `<div class="slot">[ ${v.legende || "Vidéo"} ]<br>vidéo à venir</div>`}${v.legende ? `<figcaption>${v.legende}</figcaption>` : ""}</figure>`).join("")}</div>`;
     case "galerie": return T(b.titre) + `<div class="gal">${b.items.map(g => img(g.src, g.legende)).join("")}</div>`;
     case "tableau": return T(b.titre) + `<div class="tbl"><table><tr>${b.entetes.map(h => `<th>${h}</th>`).join("")}</tr>${b.lignes.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
     case "equation": return `<div class="eq"><p class="eyebrow">${b.titre || "Équation"}</p><p class="f">${b.formule}</p>${b.legende ? `<p class="l">${b.legende}</p>` : ""}</div>`;
