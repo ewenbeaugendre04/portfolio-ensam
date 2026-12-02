@@ -23,3 +23,4 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | IMG_0660.mov, IMG_0662.mov | 1HX30pSFk3HtKZ7bgEY_39zXMiC0BBZi1, 1mPvurTEnfsxDg55Q4h1iG97GcfUZeFAp | essai1 — NON intégrées (vidéos de 10,5 et 57 Mo > 10 Mo) | 02/12/2026 |
 | IMG_0876.HEIC, IMG_0877.HEIC | 1WGSllXXFeJEzgfN9zmMtVU6tXBA5b2i2, 1jafex7E2LQbdJkSw1sNrO40rLUFQXqm8 | pied2 (métrologie MMT) | 02/12/2026 |
 | IMG_0275.HEIC, IMG_0276.HEIC, IMG_0279.HEIC, IMG_0881.jpg | 1EB1vE6H8vkARrHALHlzdqgnQqEy25Wgy, 1HbUjy1KPanXhw9zqJwGDBvTsstYcxSv-, 1e2Dq8vWjkZzwuiDx1IuAJLHm7RgoAegM, 1tF0l3pV7Sfhi9F7WjqmSTcZdw4OI-Vu- | mat (éprouvettes, flexion Instron) | 02/12/2026 |
+| MARET_BEAUGENDRE_1.csv | 1jhNIUsA6xLLu5qlzoR3I-9c4o07uMs_E | essai1 (courbe F–déplacement réelle : 3 cycles à 270 N, flèche 28,2 mm, raideur ≈ 10 N/mm, énergie restituée 86–92 %) ; pied2 (colonne Pied n°1) | 02/12/2026 |

@@ -67,28 +67,34 @@ const WIDGETS = {
 
   courbe(el){
     const D = ESSAI1, C = cssv("--c");
-    el.innerHTML = `<p class="blk-t">Courbe force – déplacement</p>${D.exemple ? `<p class="ex">Données d'exemple (data.js → ESSAI1)</p>` : ""}<div class="card"></div>`;
+    const cyc = D.cycles || [D.points], all = cyc.flat();
+    el.innerHTML = `<p class="blk-t">${D.titre || "Courbe force – déplacement"}</p>${D.exemple ? `<p class="ex">Données d'exemple (data.js → ESSAI1)</p>` : ""}<div class="card"></div>${D.note ? `<p class="mut" style="font-size:.85rem;margin-top:8px">${D.note}</p>` : ""}`;
     const W = 680, H = 360, m = { l: 52, r: 20, t: 20, b: 42 };
-    const xmax = Math.max(35, ...D.points.map(p => p[0])), ymax = Math.max(400, ...D.points.map(p => p[1])) * 1.05;
+    const xmax = Math.ceil(Math.max(30, ...all.map(p => p[0])) / 5) * 5, ymax = Math.max(300, ...all.map(p => p[1])) * 1.08;
     const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
-    const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
+    const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg", role: "img", "aria-label": "Courbe force – déplacement de l'essai du pied n°1" }), ax = S("g", { class: "ax" }, svg);
     for (let x = 0; x <= xmax; x += 5) { S("line", { x1: sx(x), x2: sx(x), y1: sy(0), y2: m.t, stroke: "#efede8" }, ax); S("text", { x: sx(x), y: H - m.b + 16, "text-anchor": "middle" }, ax, x); }
-    for (let y = 0; y <= ymax; y += 100) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+    for (let y = 0; y <= ymax; y += 50) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
     S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Déplacement (mm)"); S("text", { x: 10, y: m.t }, ax, "F (N)");
     S("path", { d: `M${sx(23)},${sy(0)} V${sy(270)} H${m.l}`, stroke: "#2f8a5a", "stroke-dasharray": "4 3", fill: "none" }, svg);
     S("circle", { cx: sx(23), cy: sy(270), r: 6, fill: "none", stroke: "#2f8a5a", "stroke-width": 2 }, svg);
-    S("text", { x: sx(23) + 10, y: sy(270) + 18, style: "font:10px var(--mono);fill:#2f8a5a" }, svg, "cible 23 mm @ 270 N");
+    S("text", { x: sx(4), y: sy(270) - 8, style: "font:10px var(--mono);fill:#2f8a5a" }, svg, "cible 23 mm @ 270 N");
     S("text", { x: W - m.r - 4, y: m.t + 12, "text-anchor": "end", style: `font:10px var(--mono);fill:${C}` }, svg, ymax > 1080 ? "" : "↑ 1080 N (sécurité) hors échelle");
-    const path = S("path", { d: "M" + D.points.map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: C, "stroke-width": 2.4, "stroke-linejoin": "round" }, svg);
+    const ops = [1, .55, .3], paths = cyc.map((pts, k) => S("path", { d: "M" + pts.map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: C, "stroke-opacity": ops[k] ?? .3, "stroke-width": k ? 1.8 : 2.4, "stroke-linejoin": "round" }, svg));
+    if (D.mesure) { S("circle", { cx: sx(D.mesure.d), cy: sy(D.mesure.F), r: 5, fill: C }, svg);
+      S("text", { x: sx(D.mesure.d) - 4, y: sy(D.mesure.F) - 14, "text-anchor": "end", style: `font:600 11px var(--mono);fill:${C}` }, svg, `${String(D.mesure.d).replace(".", ",")} mm @ ${D.mesure.F} N`); }
+    if (D.legende) D.legende.forEach((l, k) => { const y = sy(0) - 14 - (D.legende.length - 1 - k) * 16, x = W - m.r - 250;
+      S("line", { x1: x, x2: x + 22, y1: y - 4, y2: y - 4, stroke: C, "stroke-opacity": ops[k] ?? .3, "stroke-width": k ? 1.8 : 2.4 }, svg);
+      S("text", { x: x + 30, y, style: "font:10px var(--mono)", fill: "currentColor" }, svg, l); });
     if (D.rupture) S("text", { x: sx(D.rupture.d), y: sy(D.rupture.F) - 12, "text-anchor": "middle", style: `font:600 11px var(--mono);fill:${C}` }, svg, `✕ rupture ${D.rupture.F} N`);
     const cur = S("circle", { r: 4.5, fill: C, opacity: 0 }, svg);
-    svg.onmousemove = e => { const b = svg.getBoundingClientRect(), d = ((e.clientX - b.left) / b.width * W - m.l) / (W - m.l - m.r) * xmax;
-      let best = D.points[0]; D.points.forEach(p => { if (Math.abs(p[0] - d) < Math.abs(best[0] - d)) best = p; });
+    svg.onmousemove = e => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * W, py = (e.clientY - b.top) / b.height * H;
+      let best = all[0], bd = Infinity; all.forEach(p => { const dd = (sx(p[0]) - px) ** 2 + (sy(p[1]) - py) ** 2; if (dd < bd) { bd = dd; best = p; } });
       cur.setAttribute("cx", sx(best[0])); cur.setAttribute("cy", sy(best[1])); cur.setAttribute("opacity", 1); showTip(e, `d = ${best[0]} mm<br>F = ${best[1]} N`); };
     svg.onmouseleave = () => { hideTip(); cur.setAttribute("opacity", 0); };
     el.querySelector(".card").appendChild(svg);
-    const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len; path.style.transition = "stroke-dashoffset 1.6s ease";
-    requestAnimationFrame(() => requestAnimationFrame(() => path.style.strokeDashoffset = 0));
+    paths.forEach((path, k) => { const len = path.getTotalLength(); path.style.strokeDasharray = len; path.style.strokeDashoffset = len; path.style.transition = `stroke-dashoffset 1.4s ease ${k * .5}s`;
+      requestAnimationFrame(() => requestAnimationFrame(() => path.style.strokeDashoffset = 0)); });
   },
 
   iterations(el){
