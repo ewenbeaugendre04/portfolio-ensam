@@ -142,5 +142,11 @@ function bloc(b){
   }
 }
 
+/* Agrandir les images au clic */
+const lb = document.createElement("div"); lb.className = "lb"; lb.innerHTML = "<img alt=''><p></p>"; document.body.appendChild(lb);
+lb.onclick = () => lb.classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+app.addEventListener("click", e => { const im = e.target.closest(".ph-img img"); if (!im) return;
+  lb.querySelector("img").src = im.src; lb.querySelector("p").textContent = im.alt; lb.classList.add("on"); });
 route();
 document.fonts.ready.then(() => { setEcole(document.body.dataset.ecole); setTimeout(() => document.body.classList.remove("noanim"), 50); });
