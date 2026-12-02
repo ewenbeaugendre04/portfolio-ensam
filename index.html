@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pied prothétique pédiatrique — Portfolio de projet</title>
+<meta name="description" content="Suivi du projet de pied prothétique pédiatrique imprimé en PLA — Arts et Métiers">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark">⌀</span> PIED·PROTH</a>
+  <nav>
+    <a href="#chaine">Chaîne projet</a>
+    <a href="#etapes">Étapes</a>
+    <a href="#equipe">Binôme</a>
+  </nav>
+  <div class="sem-switch" id="semSwitch"></div>
+</header>
+
+<main id="top">
+  <!-- HERO façon cartouche de plan -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker mono">PROJET S1 · SEPT → DÉC 2026 · ARTS ET MÉTIERS</p>
+      <h1>Pied prothétique<br><em>pédiatrique</em> imprimé en PLA</h1>
+      <p class="lead">De la feuille blanche à l'essai sur banc : le suivi complet de notre démarche d'ingénierie, du cahier des charges au dimensionnement par éléments finis.</p>
+      <div class="progress-wrap">
+        <div class="progress-label mono"><span>Avancement</span><span id="progressPct">0 %</span></div>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+    </div>
+    <div class="cartouche">
+      <div class="cart-row cart-title">CARTOUCHE — EXIGENCES</div>
+      <div class="cart-grid" id="specs"></div>
+      <div class="cart-row mono small">Matériau : PLA · Procédé : FDM · Éch. 1:1</div>
+    </div>
+  </section>
+
+  <!-- CHAÎNE / TIMELINE -->
+  <section id="chaine" class="block">
+    <div class="block-head">
+      <span class="sec-num mono">A</span>
+      <h2>Chaîne du projet</h2>
+      <p class="muted">Cliquez sur une étape pour y accéder. Les flèches pointillées montrent les boucles de rétroaction entre essais et dimensionnement.</p>
+    </div>
+    <div class="legend mono small">
+      <span><i class="dot fait"></i>Fait</span><span><i class="dot en-cours"></i>En cours</span><span><i class="dot a-venir"></i>À venir</span>
+    </div>
+    <div class="chain" id="chain"></div>
+  </section>
+
+  <!-- ÉTAPES -->
+  <section id="etapes" class="block">
+    <div class="block-head">
+      <span class="sec-num mono">B</span>
+      <h2>Étapes détaillées</h2>
+    </div>
+    <div id="steps"></div>
+  </section>
+
+  <!-- ÉQUIPE -->
+  <section id="equipe" class="block">
+    <div class="block-head">
+      <span class="sec-num mono">C</span>
+      <h2>Le binôme</h2>
+    </div>
+    <div class="team" id="team"></div>
+  </section>
+</main>
+
+<footer class="footer mono small">
+  <span>Portfolio de projet — Arts et Métiers · 2026–2027</span>
+  <span>Dernière mise à jour : <span id="maj">—</span></span>
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
