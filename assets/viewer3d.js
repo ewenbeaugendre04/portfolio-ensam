@@ -1,9 +1,8 @@
 /* Visionneuse 3D du pied (three.js chargé depuis un CDN uniquement quand le bloc est affiché) */
-const CDN = "https://cdn.jsdelivr.net/npm/three@0.160.0/";
 export async function mount(el, src){
-  const THREE = await import(CDN + "build/three.module.min.js");
-  const { STLLoader } = await import(CDN + "examples/jsm/loaders/STLLoader.js");
-  const { OrbitControls } = await import(CDN + "examples/jsm/controls/OrbitControls.js");
+  const THREE = await import("three");
+  const { STLLoader } = await import("three/addons/loaders/STLLoader.js");
+  const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
   const stage = el.querySelector(".v3d-stage"), W = () => stage.clientWidth, H = () => stage.clientHeight;
   const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W(), H()); stage.appendChild(r.domElement);
   const s = new THREE.Scene();
@@ -17,11 +16,12 @@ export async function mount(el, src){
   s.add(new THREE.LineSegments(new THREE.EdgesGeometry(g, 30), new THREE.LineBasicMaterial({ color: 0x5a3a52, transparent: true, opacity: .5 })));
   const V = { iso: [260, -235, 170], dessus: [0, -1, 520], cote: [520, 0, 0], face: [0, -520, 0] };
   let anim = null;
-  const go = k => { const to = new THREE.Vector3(...V[k]), from = cam.position.clone(); let t = 0; ctl.autoRotate = k === "iso";
+  const go0 = k => { const to = new THREE.Vector3(...V[k]), from = cam.position.clone(); let t = 0; ctl.autoRotate = k === "iso";
     anim = () => { t = Math.min(1, t + .06); const e = 1 - Math.pow(1 - t, 3); cam.position.lerpVectors(from, to, e); if (t >= 1) anim = null; };
-    el.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === k)); };
+    };
   cam.position.set(...V.iso);
-  el.querySelectorAll("[data-v]").forEach(b => b.onclick = () => go(b.dataset.v));
+  const go = k => { el.dataset.mode = "3d"; go0(k); };
+  el.goto3d = go;
   stage.addEventListener("pointerdown", () => { ctl.autoRotate = false; anim = null; });
   new ResizeObserver(() => { r.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); }).observe(stage);
   el.classList.add("ready");

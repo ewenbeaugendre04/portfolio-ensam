@@ -107,7 +107,13 @@ function showPhase(id, first){
       ${next ? `<button class="nx" data-id="${next.id}"><small>Étape suivante →</small><b>${next.court}</b></button>` : ""}</nav>
   </article>`;
   box.querySelectorAll(".ph-nav button").forEach(b => b.onclick = () => go(b.dataset.id));
-  box.querySelectorAll("[data-stl]").forEach(el => import("./viewer3d.js").then(m => m.mount(el, el.dataset.stl)).catch(() => {}));
+  box.querySelectorAll("[data-stl]").forEach(el => {
+    const chips = el.querySelectorAll(".v3d-bar .chip"), on = b => chips.forEach(c => c.classList.toggle("on", c === b));
+    el.querySelectorAll(".v3d-bar [data-i]").forEach(b => b.onclick = () => { el.dataset.mode = "img"; on(b); el.querySelectorAll(".v3d-img").forEach(im => im.classList.toggle("on", im.dataset.i === b.dataset.i)); });
+    const b3 = el.querySelector("[data-3d]"); let started = false;
+    b3.onclick = () => { on(b3); el.dataset.mode = "3d";
+      if (!started) { started = true; import("./viewer3d.js?v=1796241058").then(m => m.mount(el, el.dataset.stl)).catch(() => { el.querySelector(".v3d-msg").textContent = "La 3D n'a pas pu se charger sur cet appareil — les vues restent disponibles."; }); } };
+  });
   box.querySelectorAll("[data-pieuvre]").forEach(el => WIDGETS.pieuvre(el, JSON.parse(el.dataset.pieuvre)));
   f.blocs.forEach((b, k) => { if (b.type === "widget" && WIDGETS[b.nom]) WIDGETS[b.nom](box.querySelector(`[data-k="${k}"]`)); });
   if (!first) { const bar = document.getElementById("pbar"), top = box.getBoundingClientRect().top + scrollY - bar.offsetHeight;
@@ -134,8 +140,9 @@ function bloc(b){
     case "docs": return T("Documents") + `<div class="docs">${b.items.map(d => `<a class="doc" href="${d.lien || "#"}" ${d.lien ? 'target="_blank"' : ""}><i>${(d.lien.split(".").pop() || "PDF").toUpperCase().slice(0, 4) || "PDF"}</i>${d.nom}</a>`).join("")}</div>`;
     case "barres": { const mx = Math.max(...b.items.map(i => i.val), b.ref ? b.ref.val : 0) * 1.08;
       return T(b.titre) + `<div class="card bars">${b.items.map(i => `<div class="bar-row"><span class="bar-l">${i.label}</span><div class="bar-t">${b.ref ? `<i class="bar-ref" style="left:${b.ref.val / mx * 100}%"></i>` : ""}<div class="bar-f ${i.alerte ? "al" : ""}" style="width:${i.val / mx * 100}%"></div></div><b class="bar-v">${i.note || (String(i.val).replace(".", ",") + " " + (b.unite || ""))}</b></div>`).join("")}${b.ref ? `<p class="bar-leg"><i></i>${b.ref.label}</p>` : ""}</div>`; }
-    case "stl3d": return T(b.titre) + `<div class="card v3d" data-stl="${b.src}"><div class="v3d-stage"><img class="v3d-ph" src="assets/img/cao-stl-iso.png" alt=""></div>
-      <div class="v3d-bar">${[["iso", "3D"], ["dessus", "Dessus"], ["cote", "Côté"], ["face", "Face"]].map(([k, l], i) => `<button class="chip ${i ? "" : "on"}" data-v="${k}">${l}</button>`).join("")}<span class="mut mono">${b.legende || ""}</span></div></div>`;
+    case "stl3d": { const V = b.vues || [];
+      return T(b.titre) + `<div class="card v3d" data-stl="${b.src}" data-mode="img"><div class="v3d-stage">${V.map((x, k) => `<img class="v3d-img ${k ? "" : "on"}" data-i="${k}" src="${x.src}" alt="${x.label}">`).join("")}<p class="v3d-msg mut mono">Chargement de la 3D…</p></div>
+      <div class="v3d-bar"><button class="chip" data-3d>3D interactive</button>${V.map((x, k) => `<button class="chip ${k ? "" : "on"}" data-i="${k}">${x.label}</button>`).join("")}<span class="mut mono">${b.legende || ""}</span></div></div>`; }
     case "fast": return T(b.titre) + `<div class="card fast"><div class="fast-root">${b.racine}</div><div class="fast-br">${b.branches.map((x, i) => `<div class="fast-row"><div class="fast-f"><small>F${i + 1}</small>${x.f}</div><div class="fast-s">${x.s.map(y => `<div>${y}</div>`).join("")}</div></div>`).join("")}</div></div>`;
     case "pieuvre": return T(b.titre) + `<div class="card pv" data-pieuvre='${JSON.stringify(b).replace(/'/g, "&#39;")}'></div>`;
     case "plages": { const lg = v => Math.log(v), x = v => (lg(v) - lg(b.min)) / (lg(b.max) - lg(b.min)) * 100;
