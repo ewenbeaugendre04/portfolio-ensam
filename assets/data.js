@@ -84,7 +84,7 @@ const BREVETS = [
 const PROJETS = {
   pied: {
     titre: "Pied prothétique pédiatrique",
-    sousTitre: "Un pied monobloc imprimé en 3D pour un enfant de 8 ans, du cahier des charges à l'essai sur banc",
+    sousTitre: "Un pied monobloc imprimé en 3D pour un enfant amputé de 8 ans, du cahier des charges à l'essai sur banc",
     image: "assets/img/cao-hero.png",
     binome: ["Benoît Maret", "Ewen Beaugendre"],
     encadrants: "Xavier Bonnet · Pierre-Yves Rohan",
@@ -98,11 +98,11 @@ const PROJETS = {
     phases: [
       /* ---------------------------------------------------------- 01 */
       { id: "cdc", court: "Cahier des charges", titre: "Besoin & cahier des charges", statut: "fait",
-        intro: "Un enfant qui grandit a besoin d'une prothèse abordable. Nous avons traduit ce besoin en fonctions hiérarchisées et en critères chiffrés.",
+        intro: "Un enfant amputé sous le genou, qui grandit, a besoin d'une prothèse abordable. Nous avons traduit ce besoin en fonctions hiérarchisées et en critères chiffrés.",
         blocs: [
           { type: "chiffres", items: [{ val: "8 ans", label: "Enfant amputé sous le genou" }, { val: "27 kg", label: "→ effort max. 1 080 N en plantiflexion" }, { val: "Pointure 35", label: "Pied de 220 mm à loger dans la chaussure" }, { val: "6 mois", label: "Durée de vie minimale visée" }] },
-          { type: "texte", fond: "teinte", titre: "Le constat", html: "<p>Les prothèses du marché sont chères et peu adaptées à un enfant en croissance, qui doit en changer souvent. L'impression 3D permet au contraire de produire vite, sur mesure et à bas coût.</p>" },
-          { type: "citation", html: "Comment concevoir un pied monobloc imprimé en 3D, à moins de 500 €, qui résiste à 1 080 N sans rompre pendant 6 mois ?" },
+          { type: "texte", fond: "teinte", titre: "Le constat", html: "<p>L'utilisateur est un <b>enfant de 8 ans amputé sous le genou</b> (amputation transtibiale). Les prothèses du marché sont chères et peu adaptées à un enfant en croissance, qui doit en changer souvent. L'impression 3D permet au contraire de produire vite, sur mesure et à bas coût.</p>" },
+          { type: "citation", html: "Comment concevoir, pour un enfant amputé, un pied monobloc imprimé en 3D, à moins de 500 €, qui résiste à 1 080 N sans rompre pendant 6 mois ?" },
           { type: "pieuvre", titre: "Analyse fonctionnelle externe — diagramme pieuvre", centre: "Pied prothétique", fp: { id: "FP1", label: "Se déplacer (course, saut)", a: "Enfant amputé", b: "Sol" }, fc: [
             { id: "FC1", label: "Fabrication", detail: "Être fabriqué en impression 3D — 1 pièce" },
             { id: "FC2", label: "Coût", detail: "Coût matière + procédé < 500 €" },
