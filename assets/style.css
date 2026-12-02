@@ -268,8 +268,8 @@ body.in-projet .switch{display:none}
 /* Visionneuse 3D + vues */
 .v3d{padding:0;overflow:hidden}
 .v3d-stage{position:relative;height:460px;background:radial-gradient(circle at 50% 40%,#fff,#f1eef0)}
-.v3d-stage canvas{position:absolute;inset:0;display:none;cursor:grab}
-.v3d[data-mode="3d"] canvas{display:block}
+.v3d-stage canvas{position:absolute;inset:0;display:none!important;cursor:grab}
+.v3d[data-mode="3d"] canvas{display:block!important}
 .v3d-img{position:absolute;inset:0;margin:auto;max-width:86%;max-height:86%;object-fit:contain;display:none}
 .v3d[data-mode="img"] .v3d-img.on{display:block}
 .v3d-msg{position:absolute;inset:0;display:none;place-items:center;font-size:.8rem;text-align:center;padding:20px}

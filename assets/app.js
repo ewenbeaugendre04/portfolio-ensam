@@ -112,7 +112,7 @@ function showPhase(id, first){
     el.querySelectorAll(".v3d-bar [data-i]").forEach(b => b.onclick = () => { el.dataset.mode = "img"; on(b); el.querySelectorAll(".v3d-img").forEach(im => im.classList.toggle("on", im.dataset.i === b.dataset.i)); });
     const b3 = el.querySelector("[data-3d]"); let started = false;
     b3.onclick = () => { on(b3); el.dataset.mode = "3d";
-      if (!started) { started = true; import("./viewer3d.js?v=1796241058").then(m => m.mount(el, el.dataset.stl)).catch(() => { el.querySelector(".v3d-msg").textContent = "La 3D n'a pas pu se charger sur cet appareil — les vues restent disponibles."; }); } };
+      if (!started) { started = true; import("./viewer3d.js?v=1796241708").then(m => m.mount(el, el.dataset.stl)).catch(() => { el.querySelector(".v3d-msg").textContent = "La 3D n'a pas pu se charger sur cet appareil — les vues restent disponibles."; }); } };
   });
   box.querySelectorAll("[data-pieuvre]").forEach(el => WIDGETS.pieuvre(el, JSON.parse(el.dataset.pieuvre)));
   f.blocs.forEach((b, k) => { if (b.type === "widget" && WIDGETS[b.nom]) WIDGETS[b.nom](box.querySelector(`[data-k="${k}"]`)); });
