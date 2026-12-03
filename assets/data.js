@@ -205,6 +205,12 @@ const PROJETS = {
             ["Effort atteint (N)", "443", "≥ 328 <span class='mut'>(données coupées à 10 mm)</span>", "—"],
             ["Remplissage", "100 %", "10 % Grid · 5 parois (≈ 2 mm) · peaux 2,4 mm", ""]] },
           { type: "citation", html: "Avec 10 % de remplissage, la raideur ne baisse que de 15 % : la matière retirée au cœur, près de la fibre neutre, travaillait peu." },
+          { type: "texte", fond: "couleur", titre: "Quel module pour la simulation Abaqus ?", html: "<p>Les modules Ef sont mesurés sur des éprouvettes <b>pleines</b>. Or le pied est imprimé creux : parois périphériques et remplissage partiel. Nous avons estimé à <b>10 %</b> l'écart de raideur entre une éprouvette pleine et une éprouvette remplie à 10 %, et nous appliquons cet abattement au module de chaque sens d'impression.</p><p>Pour Abaqus, nous retenons <b>2 670 MPa</b> : le module du sens <b>YZ (sur la tranche)</b>, 2 970 MPa, diminué de 10 %.</p>" },
+          { type: "equation", titre: "Module équivalent d'une pièce creuse", formule: "E_eq = 0,9 × Ef (éprouvette pleine)", legende: "écart plein / creux estimé à 10 %" },
+          { type: "tableau", titre: "Module équivalent par sens d'impression", entetes: ["Sens d'impression", "Ef mesuré, plein (MPa)", "E_eq, creux (MPa)"], lignes: [
+            ["XY — à plat", "2 875", "≈ 2 590"],
+            ["<b>YZ — sur la tranche</b>", "<b>2 970</b>", "<b>≈ 2 670</b> <span class='mut'>(retenu pour Abaqus)</span>"],
+            ["XZ — debout", "2 570", "≈ 2 310"]] },
           { type: "texte", fond: "teinte", titre: "Vers un modèle de dimensionnement", html: "<p>Nous proposons un moment quadratique équivalent pour la section creuse, fonction de la largeur b, de la hauteur h, de l'épaisseur des parois e, du taux de remplissage ρ et de l'efficacité du motif k (≈ 0,3 pour un Grid à ±45°). Appliqué à notre éprouvette (L = 128, e = 2,4, b = 15, h = 8, k = 0,3, ρ = 0,1), ce <b>modèle I_eq</b> sera réutilisé pour dimensionner le pied. [Équation à ajouter]</p>" },
           { type: "docs", items: [{ nom: "TP flexion 3 points", lien: "assets/docs/tp-flexion-3-points.pdf" }, { nom: "TP1 CES — lame & emboîture", lien: "assets/docs/tp1-ces-lame-emboiture.pdf" }, { nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] }
         ] },
@@ -298,7 +304,7 @@ const PROJETS = {
         intro: "Un modèle éléments finis plus fin, recalé sur l'essai n°1, pour optimiser la géométrie et intégrer une butée de cheville.",
         blocs: [
           { type: "etapes", titre: "Mise en données", items: [
-            { titre: "Géométrie & matériau", texte: "Import CAO, E issu de la flexion 3 points." },
+            { titre: "Géométrie & matériau", texte: "Import CAO ; E = 2 670 MPa : module du sens YZ (sur la tranche) mesuré en flexion 3 points, diminué de 10 % pour le remplissage." },
             { titre: "Maillage", texte: "[type d'éléments], taille [..] mm, étude de convergence." },
             { titre: "Conditions aux limites", texte: "Encastrement, effort à 20°, [contact pour la butée]." }] },
           { type: "galerie", titre: "Premières simulations — vérification de la flèche", items: [{ src: "assets/img/mef-premiere-fleche1.jpg", legende: "Modèle complet — déplacement" }, { src: "assets/img/mef-premiere-fleche2.jpg", legende: "Modèle poutre — déplacement" }] },
