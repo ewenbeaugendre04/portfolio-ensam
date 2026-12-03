@@ -126,7 +126,7 @@ WIDGETS.brevets = function(el){
     <div class="chips"><button class="chip on" data-f="tous">Les 28 brevets</button><button class="chip" data-f="bleue">Mer bleue</button><button class="chip" data-f="rouge">Mer rouge</button>
       <button class="chip bm-mode" data-m="img" style="margin-left:auto">Dessins</button><button class="chip bm-mode" data-m="num">Numéros</button></div>
     <div class="bm-wrap"><div class="bm card"><div class="bm-plane"></div></div><div class="card bm-info"></div></div>
-    <p class="mut mono" style="font-size:.75rem;margin:10px 0 0">Survolez un dessin pour l'agrandir, cliquez pour la fiche complète. Axes : coût (−3 très coûteux → +3 peu coûteux) · compatibilité impression 3D polymère, PLA (−3 → +3). Mapping revu le 03/12/2026 : lames carbone = coûteuses et peu compatibles.</p>`;
+    <p class="mut mono" style="font-size:.75rem;margin:10px 0 0">Survolez un dessin pour l'agrandir, cliquez pour la fiche complète. Axes : coût (−3 très coûteux → +3 peu coûteux) · compatibilité impression 3D polymère, PLA (−3 → +3). Nouvelle estimation du 03/12/2026, d\'après le matériau des lames.</p>`;
   const plane = el.querySelector(".bm-plane"), info = el.querySelector(".bm-info");
   const X = v => (v + 3.5) / 7 * 100, Y = v => (3.5 - v) / 7 * 100;
   let h = `<div class="bm-zone rouge" style="left:${X(-2.9)}%;top:${Y(1.4)}%;width:${X(1.2) - X(-2.9)}%;height:${Y(-2.6) - Y(1.4)}%"><span>MER ROUGE</span></div>
@@ -159,7 +159,7 @@ WIDGETS.brevets = function(el){
       ${b.mat ? `<p style="font-size:.85rem;margin:0 0 6px"><b>Lame / principe :</b> ${b.mat}</p>` : ""}${b.x0 != null && (b.x0 !== b.x || b.y0 !== b.y) ? `<p class="mono mut" style="font-size:.72rem;margin:0 0 12px">1re version : coût ${b.x0 > 0 ? "+" : ""}${b.x0} · impression 3D ${b.y0 > 0 ? "+" : ""}${b.y0}</p>` : ""}
       <a class="doc" href="${b.lien}" target="_blank" rel="noopener"><i>LIEN</i>${b.num}</a>`; };
   plane.querySelectorAll(".bm-c").forEach(c => { const b = BREVETS.find(x => x.n === +c.dataset.n); c.onclick = () => show(b); c.onmouseenter = () => show(b); });
-  show(BREVETS.find(b => b.n === 3));
+  show(BREVETS.find(b => b.n === 3)); plane.querySelector('.bm-c[data-n="3"]').classList.remove("sel"); // fiche du n°3 affichée, sans zoom : la mer bleue reste lisible
   el.querySelectorAll(".chip[data-f]").forEach(c => c.onclick = () => { el.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x === c));
     plane.querySelectorAll(".bm-c").forEach(k => { const b = BREVETS.find(x => x.n === +k.dataset.n); const z = zone(b); k.classList.toggle("dim", !(c.dataset.f === "tous" || z === c.dataset.f || (c.dataset.f === "bleue" && z === "bord"))); }); });
   const setMode = m => { plane.classList.toggle("num", m === "num"); el.querySelectorAll(".bm-mode").forEach(x => x.classList.toggle("on", x.dataset.m === m)); };
