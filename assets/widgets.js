@@ -79,14 +79,18 @@ const WIDGETS = {
     S("path", { d: `M${sx(23)},${sy(0)} V${sy(270)} H${m.l}`, stroke: "#2f8a5a", "stroke-dasharray": "4 3", fill: "none" }, svg);
     S("circle", { cx: sx(23), cy: sy(270), r: 6, fill: "none", stroke: "#2f8a5a", "stroke-width": 2 }, svg);
     S("text", { x: sx(4), y: sy(270) - 8, style: "font:10px var(--mono);fill:#2f8a5a" }, svg, "cible 23 mm @ 270 N");
-    S("text", { x: W - m.r - 4, y: m.t + 12, "text-anchor": "end", style: `font:10px var(--mono);fill:${C}` }, svg, ymax > 1080 ? "" : "↑ 1080 N (sécurité) hors échelle");
+    S("text", { x: m.l + 10, y: m.t + 12, style: `font:10px var(--mono);fill:${C}` }, svg, ymax > 1080 ? "" : "↑ 1080 N (sécurité) hors échelle");
     const ops = [1, .55, .3], paths = cyc.map((pts, k) => S("path", { d: "M" + pts.map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: C, "stroke-opacity": ops[k] ?? .3, "stroke-width": k ? 1.8 : 2.4, "stroke-linejoin": "round" }, svg));
     if (D.mesure) { S("circle", { cx: sx(D.mesure.d), cy: sy(D.mesure.F), r: 5, fill: C }, svg);
       S("text", { x: sx(D.mesure.d) - 4, y: sy(D.mesure.F) - 14, "text-anchor": "end", style: `font:600 11px var(--mono);fill:${C}` }, svg, `${String(D.mesure.d).replace(".", ",")} mm @ ${D.mesure.F} N`); }
     if (D.legende) D.legende.forEach((l, k) => { const y = sy(0) - 14 - (D.legende.length - 1 - k) * 16, x = W - m.r - 250;
       S("line", { x1: x, x2: x + 22, y1: y - 4, y2: y - 4, stroke: C, "stroke-opacity": ops[k] ?? .3, "stroke-width": k ? 1.8 : 2.4 }, svg);
       S("text", { x: x + 30, y, style: "font:10px var(--mono)", fill: "currentColor" }, svg, l); });
-    if (D.rupture) S("text", { x: sx(D.rupture.d), y: sy(D.rupture.F) - 12, "text-anchor": "middle", style: `font:600 11px var(--mono);fill:${C}` }, svg, `✕ rupture ${D.rupture.F} N`);
+    if (D.rupture) { const R = D.rupture;
+      if (R.apres) S("path", { d: `M${sx(R.d)},${sy(R.F)} L${sx(R.apres.d)},${sy(R.apres.F)}`, stroke: C, "stroke-width": 1.6, "stroke-dasharray": "3 3", fill: "none" }, svg);
+      S("text", { x: sx(R.d), y: sy(R.F) + 4, "text-anchor": "middle", style: `font:700 13px var(--mono);fill:${C}` }, svg, "✕");
+      if (R.apres) S("circle", { cx: sx(R.apres.d), cy: sy(R.apres.F), r: 3.5, fill: "none", stroke: C, "stroke-width": 1.6 }, svg);
+      S("text", { x: W - m.r, y: sy(R.F) - 32, "text-anchor": "end", style: `font:600 11px var(--mono);fill:${C}` }, svg, R.label || `✕ rupture ${R.F} N`); }
     const cur = S("circle", { r: 4.5, fill: C, opacity: 0 }, svg);
     svg.onmousemove = e => { const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) / b.width * W, py = (e.clientY - b.top) / b.height * H;
       let best = all[0], bd = Infinity; all.forEach(p => { const dd = (sx(p[0]) - px) ** 2 + (sy(p[1]) - py) ** 2; if (dd < bd) { bd = dd; best = p; } });
