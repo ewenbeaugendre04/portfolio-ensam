@@ -103,7 +103,7 @@ const PROJETS = {
         blocs: [
           { type: "chiffres", items: [{ val: "8 ans", label: "Enfant amputé sous le genou" }, { val: "27 kg", label: "→ effort max. 1 080 N en plantiflexion" }, { val: "Pointure 35", label: "Pied de 220 mm à loger dans la chaussure" }, { val: "6 mois", label: "Durée de vie minimale visée" }] },
           { type: "texte", fond: "teinte", titre: "Le constat", html: "<p>L'utilisateur est un <b>enfant de 8 ans amputé sous le genou</b> (amputation transtibiale). Les prothèses du marché sont chères et peu adaptées à un enfant en croissance, qui doit en changer souvent. L'impression 3D permet au contraire de produire vite, sur mesure et à bas coût.</p>" },
-          { type: "citation", html: "Comment concevoir, pour un enfant amputé, un pied monobloc imprimé en 3D, à moins de 500 €, qui résiste à 1 080 N sans rompre pendant 6 mois ?" },
+          { type: "citation", html: "Comment concevoir, pour un enfant amputé, un pied monobloc imprimé en 3D, au coût à la pièce le plus faible possible, qui résiste à 1 080 N sans rompre pendant 6 mois ?" },
           { type: "fast", titre: "Fonctions primaires — ce que le pied doit faire à chaque phase du pas", racine: "Marcher", branches: [
             { f: "Plantiflexion", s: ["Stabiliser", "Emmagasiner l'énergie, amortir le poids"] },
             { f: "Dorsiflexion", s: ["Restituer l'énergie", "Accrocher le sol en fin de mouvement"] }] },
@@ -122,7 +122,7 @@ const PROJETS = {
             ["Fin de vie", "Recyclage", "Matériau recyclable", "—"]] },
           { type: "pieuvre", titre: "Analyse fonctionnelle externe — diagramme pieuvre", centre: "Pied prothétique", fp: { id: "FP1", label: "Se déplacer (course, saut)", a: "Enfant amputé", b: "Sol" }, fc: [
             { id: "FC1", label: "Fabrication", detail: "Être fabriqué en impression 3D — 1 pièce" },
-            { id: "FC2", label: "Coût", detail: "Coût matière + procédé < 500 €" },
+            { id: "FC2", label: "Coût", detail: "Prototypage < 500 € ; en usage normal, coût à la pièce le plus faible possible" },
             { id: "FC3", label: "Environnement", detail: "Résister à l'environnement — 0 fissure" },
             { id: "FC4", label: "Durée de vie", detail: "6 mois minimum avant dégradation" },
             { id: "FC5", label: "Confort", detail: "Flèche < 23 mm, sans douleur" },
@@ -137,7 +137,7 @@ const PROJETS = {
           { type: "tableau", titre: "Caractérisation des fonctions", entetes: ["Fonction", "Critère", "Niveau", "Limite", "Classe"], lignes: [
             ["<b>FP1</b> Se déplacer (course, saut)", "Résistance", "1 100 N", "1 080 N mini", "F0"],
             ["<b>FC1</b> Être fabriqué en impression 3D", "Nombre de pièces", "1", "1 max", "F0"],
-            ["<b>FC2</b> Budget minimal", "Coût matière + procédé", "< 500 €", "500 € max", "F1"],
+            ["<b>FC2</b> Budget minimal", "Coût à la pièce (matière + procédé)", "Le plus faible possible", "Prototypage : 500 € max", "F1"],
             ["<b>FC3</b> Résister à l'environnement", "Intégrité / rigidité", "0 fissure, < 2 % de perte", "< 5 % de perte", "F0"],
             ["<b>FC4</b> Durée d'utilisation", "Temps avant dégradation", "1 an", "6 mois mini", "F2"],
             ["<b>FC5</b> Confort, sans douleur", "Flèche", "< 23 mm", "23,5 mm max", "F0"],
