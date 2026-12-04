@@ -26,8 +26,8 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | MARET_BEAUGENDRE_1.csv | 1jhNIUsA6xLLu5qlzoR3I-9c4o07uMs_E | essai1 (courbe F–déplacement réelle : 3 cycles à 270 N, flèche 28,2 mm, raideur ≈ 10 N/mm, énergie restituée 86–92 %) ; pied2 (colonne Pied n°1) | 02/12/2026 |
 | IMG_0664.mov (pièce jointe, pas sur le Drive) | — | essai1 (vidéo Instron de la rupture : 270,4 N à 29,46 mm puis 126,9 N, lu sur l'écran ; repère de rupture sur la courbe) → assets/video/essai1-rupture.mp4 | 03/12/2026 |
 | IMG_0660.mov (pièce jointe ; aussi sur le Drive) | 1HX30pSFk3HtKZ7bgEY_39zXMiC0BBZi1 | essai1 (vidéo : pied chaussé, chargé avec 2 disques de 15 kg = 30 kg) → assets/video/essai1-chaussure.mp4 | 03/12/2026 |
-| TP AQM - Comment fonctionne le code MATLAB.docx | 1AFunDOt9XKSC8xLM6rNw1nWYqRwNkP71 | marche (démarche, scripts, équations, limites ; PDF aqm-code-matlab.pdf) | 04/12/2026 |
+| TP AQM - Comment fonctionne le code MATLAB.docx | 1AFunDOt9XKSC8xLM6rNw1nWYqRwNkP71 | lu, NON affiché à la demande d'Ewen (rien du TP MATLAB sur le site) | 04/12/2026 |
 | TP AQM - Améliorer la 3D du pied v1 (Ros) pour se rapprocher des courbes à 72 kg.docx | 1Q5aT-5DAN7QvTPwXKN7BHZ04JHFFwzql | marche (constat chiffré, décalage, corrections, objectifs ; PDF aqm-essai-ros-corrections.pdf) ; mef (angles pour la butée) | 04/12/2026 |
 | Courbes angle-moment.xlsx | 1t_uBDy6TZwoXtRr9ih9xuVxhT9uRC0dd | marche (courbes moment–angle natives en SVG : pied nu, prothèse, Ros brut, Ros × 2,4) | 04/12/2026 |
 | IMG_0227.MOV, IMG_0228.MOV | 1EwBw_xSiNiPQGhtvjpVaf2-RIHU-g94A, 1wMnG7SHphfsnT7swTD28hwR3Io5TDMRq | marche (vidéos Vicon Nexus et marche avec prothèses → assets/video/marche-vicon.mp4, marche-prothese.mp4) | 04/12/2026 |
-| TP1_FAE_Matlab_MARET BEAUGENDRE.docx | 1VoEEtNkUUJopZ2JHhRM2tjk8JtqqXQDw | mef (treillis MATLAB vs Abaqus : comparaison, chiffres ; PDF tp1-fae-treillis-matlab-abaqus.pdf) | 04/12/2026 |
+| TP1_FAE_Matlab_MARET BEAUGENDRE.docx | 1VoEEtNkUUJopZ2JHhRM2tjk8JtqqXQDw | lu, NON affiché à la demande d'Ewen (rien du TP MATLAB sur le site) | 04/12/2026 |
