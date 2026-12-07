@@ -190,3 +190,33 @@ WIDGETS.pieuvre = function(el, d){
   S("text", { x: cx, y: cy + 5, "text-anchor": "middle", style: "font:700 14px var(--sans);fill:#fff" }, c, d.centre);
   el.appendChild(svg); el.appendChild(info);
 };
+
+WIDGETS.cone = function(el, cfg){
+  const D = MEF_COURBES, C = cssv("--c"), pal = ["#3b6ea5", C, "#c27c14"];
+  const xmax = 32, ymax = 400, W = 720, H = 380, m = { l: 52, r: 16, t: 28, b: 44 };
+  const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" });
+  S("defs", {}, svg).innerHTML = `<clipPath id="clip${cfg.ref}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath>`;
+  const ax = S("g", { class: "ax" }, svg);
+  for (let x = 0; x <= xmax; x += 4) { S("line", { x1: sx(x), x2: sx(x), y1: sy(0), y2: m.t, stroke: "#efede8" }, ax); S("text", { x: sx(x), y: H - m.b + 16, "text-anchor": "middle" }, ax, x); }
+  for (let y = 0; y <= ymax; y += 50) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+  S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Déplacement imposé (mm)"); S("text", { x: 8, y: 12 }, ax, "Effort (N)");
+  const g = S("g", { "clip-path": `url(#clip${cfg.ref})` }, svg);
+  const interp = (c, u) => { for (let i = 1; i < c.length; i++) if (c[i][0] >= u) { const a = c[i - 1], b = c[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / ((b[0] - a[0]) || 1); } return null; };
+  if (!cfg.sansCone) { const us = []; for (let u = 0; u <= xmax; u += .25) us.push(u);
+    const lo = [], hi = []; us.forEach(u => { const v = cfg.courbes.map(([k]) => interp(D[k], u)).filter(x => x != null); if (v.length === cfg.courbes.length) { lo.push([u, Math.min(...v)]); hi.push([u, Math.max(...v)]); } });
+    S("path", { d: "M" + hi.map(p => sx(p[0]) + "," + sy(p[1])).join(" L") + " L" + lo.reverse().map(p => sx(p[0]) + "," + sy(p[1])).join(" L") + "Z", fill: C, opacity: .12 }, g); }
+  S("line", { x1: m.l, x2: W - m.r, y1: sy(270), y2: sy(270), stroke: "#9a988f", "stroke-dasharray": "4 4" }, g);
+  S("text", { x: W - m.r - 4, y: sy(270) - 6, "text-anchor": "end", style: "font:10px var(--mono);fill:#77756f" }, svg, "270 N");
+  const lines = [];
+  cfg.courbes.forEach(([k, lab], i) => { const pth = S("path", { d: "M" + D[k].map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: pal[i], "stroke-width": k === cfg.ref ? 2.6 : 1.8, "stroke-dasharray": k === cfg.ref ? "" : "6 4" }, g); lines.push([lab, pal[i], k === cfg.ref ? "" : "6 4", pth]); });
+  if (!cfg.sansExp) { const pe = S("path", { d: "M" + D.exp.map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: "#15161a", "stroke-width": 2.6 }, g); lines.unshift(["Essai pied n°1", "#15161a", "", pe]); }
+  const cur = S("g", { opacity: 0 }, svg), vl = S("line", { y1: m.t, y2: sy(0), stroke: "#15161a", "stroke-width": .8, "stroke-dasharray": "2 3" }, cur);
+  svg.onmousemove = e => { const b = svg.getBoundingClientRect(), u = Math.max(0, Math.min(xmax, ((e.clientX - b.left) / b.width * W - m.l) / (W - m.l - m.r) * xmax));
+    vl.setAttribute("x1", sx(u)); vl.setAttribute("x2", sx(u)); cur.setAttribute("opacity", 1);
+    const rows = [...(cfg.sansExp ? [] : [["Essai", "exp"]]), ...cfg.courbes.map(([k, l]) => [l, k])].map(([l, k]) => { const f = interp(D[k], u); return f == null ? "" : `${l} : ${f.toFixed(0)} N`; }).filter(Boolean);
+    showTip(e, `<b>${u.toFixed(1)} mm</b><br>` + rows.join("<br>")); };
+  svg.onmouseleave = () => { hideTip(); cur.setAttribute("opacity", 0); };
+  el.innerHTML = `<p class="blk-t">${cfg.titre}</p><div class="card cone"></div><div class="cone-leg">${lines.map(([l, c, d]) => `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${c}" stroke-width="2.4" ${d ? `stroke-dasharray="${d}"` : ""}/></svg>${l}</span>`).join("")}${cfg.sansCone ? "" : `<span><i class="cone-sw"></i>Cône de tolérance</span>`}</div>`;
+  el.querySelector(".cone").appendChild(svg);
+};

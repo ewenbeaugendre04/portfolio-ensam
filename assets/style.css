@@ -283,3 +283,7 @@ body.in-projet .switch{display:none}
 .vids{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .vids video{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#111}
 @media(max-width:600px){.bm-zone.bleue span{display:none}.bm-l{white-space:nowrap;font-size:.52rem}}
+
+.cone-leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font:.76rem var(--mono);color:var(--mut)}
+.cone-leg span{display:flex;align-items:center;gap:8px}
+.cone-sw{width:22px;height:12px;border-radius:3px;background:var(--c);opacity:.18}
