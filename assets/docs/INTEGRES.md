@@ -32,3 +32,5 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | IMG_0227.MOV, IMG_0228.MOV | 1EwBw_xSiNiPQGhtvjpVaf2-RIHU-g94A, 1wMnG7SHphfsnT7swTD28hwR3Io5TDMRq | marche (vidéos Vicon Nexus et marche avec prothèses → assets/video/marche-vicon.mp4, marche-prothese.mp4) | 04/12/2026 |
 | TP1_FAE_Matlab_MARET BEAUGENDRE.docx | 1VoEEtNkUUJopZ2JHhRM2tjk8JtqqXQDw | lu, NON affiché à la demande d'Ewen (rien du TP MATLAB sur le site) | 04/12/2026 |
 | Courbes abaqus.xlsx (dossier Abaqus simu) | 1aEFC1PMmkhGQsC5IloLjxxrrGmpEBvB9 | mef (cônes inclinaison et frottement, convergence du maillage, contraintes ancien / nouveau pied) — lu en texte (11 Mo) | 07/12/2026 |
+| Courbes abaqus.xlsx (version allégée, 5,6 Mo) | 1xpbqGR-N40Q8VG6yJPMxfl0w0aLuKgbp | mef (captures Abaqus ancien / nouveau pied, maillage normal / très fin) | 07/12/2026 |
+| ancien pied.xlsx | 1ognTl74S9FGClw6WoFaL6WImA1TOwnTj | mef (anciennes simulations linéaires : Von Mises mailles 11 / 5 mm) | 07/12/2026 |
