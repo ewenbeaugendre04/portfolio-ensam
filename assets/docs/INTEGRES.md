@@ -34,3 +34,7 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | Courbes abaqus.xlsx (dossier Abaqus simu) | 1aEFC1PMmkhGQsC5IloLjxxrrGmpEBvB9 | mef (cônes inclinaison et frottement, convergence du maillage, contraintes ancien / nouveau pied) — lu en texte (11 Mo) | 07/12/2026 |
 | Courbes abaqus.xlsx (version allégée, 5,6 Mo) | 1xpbqGR-N40Q8VG6yJPMxfl0w0aLuKgbp | mef (captures Abaqus ancien / nouveau pied, maillage normal / très fin) | 07/12/2026 |
 | ancien pied.xlsx | 1ognTl74S9FGClw6WoFaL6WImA1TOwnTj | mef (anciennes simulations linéaires : Von Mises mailles 11 / 5 mm) | 07/12/2026 |
+| Convergence.txt | 12gMEeNT13RtVsnLnzeIIUD-rS94N9VSO | mef (convergence S22 dans la lame, 3 maillages) | 08/12/2026 |
+| Courbes abaqus.xlsx (version du 08/12) | 1EfGZrNfyY2iYoWxvrTUm6oOpzgrNsFo2 | pied2 (simulation UF_V2_c « Modèle 14 ») | 08/12/2026 |
+| courbes_moment_angle_cheville_matlab.csv | 1fZ2g9WSqY7a5b5tcAcHz5AqW2fx2MUG6 | marche (ROS bloc 2, mise à l'échelle × 3,74) | 08/12/2026 |
+| courbes_moment_angle_cheville.png / Courbes angle-moment.xlsx | 1fAUy_nh0N_ruZS36wZp_c6g9tMNScgYo / 1pwLFXzEYc9AHHU65Fl7aXpv54mSruYCr | marche (vérification) | 08/12/2026 |

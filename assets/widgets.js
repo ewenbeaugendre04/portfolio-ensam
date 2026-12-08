@@ -74,7 +74,7 @@ const WIDGETS = {
     const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
     const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg", role: "img", "aria-label": "Courbe force – déplacement de l'essai du pied n°1" }), ax = S("g", { class: "ax" }, svg);
     for (let x = 0; x <= xmax; x += 5) { S("line", { x1: sx(x), x2: sx(x), y1: sy(0), y2: m.t, stroke: "#efede8" }, ax); S("text", { x: sx(x), y: H - m.b + 16, "text-anchor": "middle" }, ax, x); }
-    for (let y = 0; y <= ymax; y += 50) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+    for (let y = 0; y <= ymax; y += (ymax > 500 ? 100 : 50)) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
     S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Déplacement (mm)"); S("text", { x: 10, y: m.t }, ax, "F (N)");
     S("path", { d: `M${sx(23)},${sy(0)} V${sy(270)} H${m.l}`, stroke: "#2f8a5a", "stroke-dasharray": "4 3", fill: "none" }, svg);
     S("circle", { cx: sx(23), cy: sy(270), r: 6, fill: "none", stroke: "#2f8a5a", "stroke-width": 2 }, svg);
@@ -193,13 +193,13 @@ WIDGETS.pieuvre = function(el, d){
 
 WIDGETS.cone = function(el, cfg){
   const D = MEF_COURBES, C = cssv("--c"), pal = ["#3b6ea5", C, "#c27c14"];
-  const xmax = 32, ymax = 400, W = 720, H = 380, m = { l: 52, r: 16, t: 28, b: 44 };
+  const xmax = cfg.xmax || 32, ymax = cfg.ymax || 400, W = 720, H = 380, m = { l: 52, r: 16, t: 28, b: 44 };
   const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" });
   S("defs", {}, svg).innerHTML = `<clipPath id="clip${cfg.ref}"><rect x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath>`;
   const ax = S("g", { class: "ax" }, svg);
   for (let x = 0; x <= xmax; x += 4) { S("line", { x1: sx(x), x2: sx(x), y1: sy(0), y2: m.t, stroke: "#efede8" }, ax); S("text", { x: sx(x), y: H - m.b + 16, "text-anchor": "middle" }, ax, x); }
-  for (let y = 0; y <= ymax; y += 50) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+  for (let y = 0; y <= ymax; y += (ymax > 500 ? 100 : 50)) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
   S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Déplacement imposé (mm)"); S("text", { x: 8, y: 12 }, ax, "Effort (N)");
   const g = S("g", { "clip-path": `url(#clip${cfg.ref})` }, svg);
   const interp = (c, u) => { for (let i = 1; i < c.length; i++) if (c[i][0] >= u) { const a = c[i - 1], b = c[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / ((b[0] - a[0]) || 1); } return null; };
@@ -219,4 +219,38 @@ WIDGETS.cone = function(el, cfg){
   svg.onmouseleave = () => { hideTip(); cur.setAttribute("opacity", 0); };
   el.innerHTML = `<p class="blk-t">${cfg.titre}</p><div class="card cone"></div><div class="cone-leg">${lines.map(([l, c, d]) => `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${c}" stroke-width="2.4" ${d ? `stroke-dasharray="${d}"` : ""}/></svg>${l}</span>`).join("")}${cfg.sansCone ? "" : `<span><i class="cone-sw"></i>Cône de tolérance</span>`}</div>`;
   el.querySelector(".cone").appendChild(svg);
+};
+
+WIDGETS.momentAngle = function(el){
+  const D = MA_COURBES, C = cssv("--c");
+  const L = [["nu", "72 kg pied nu", "#2f7fbf"], ["pro", "72 kg avec prothèse", "#d08a1f"], ["b1", "Pied v1 — ROS bloc 1 (× 3,74)", "#9a988f"], ["b2", "Pied v2 — ROS bloc 2 (× 3,74)", C]];
+  const W = 720, H = 400, m = { l: 56, r: 16, t: 16, b: 44 }, x0 = -12, x1 = 18, y0 = -120, y1 = 30;
+  const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
+  for (let x = x0; x <= x1; x += 3) { S("line", { x1: sx(x), x2: sx(x), y1: sy(y0), y2: sy(y1), stroke: x ? "#efede8" : "#9a988f" }, ax); S("text", { x: sx(x), y: H - m.b + 16, "text-anchor": "middle" }, ax, x); }
+  for (let y = y0; y <= y1; y += 20) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: y ? "#efede8" : "#9a988f" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+  S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Angle de cheville (°)  [+ flexion plantaire / − flexion dorsale]"); S("text", { x: 8, y: 12 }, ax, "Moment (N·m)");
+  L.forEach(([k, , c]) => S("path", { d: "M" + D[k].map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: c, "stroke-width": k === "b2" ? 3 : 2, opacity: k === "b1" ? .8 : 1, "stroke-dasharray": k === "b1" ? "6 4" : "" }, svg));
+  el.innerHTML = `<p class="blk-t">Moment – angle de la cheville pendant l'appui</p><div class="card"></div><div class="cone-leg">${L.map(([, l, c], i) => `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${c}" stroke-width="2.6" ${i === 2 ? 'stroke-dasharray="6 4"' : ""}/></svg>${l}</span>`).join("")}</div>`;
+  el.querySelector(".card").appendChild(svg);
+};
+WIDGETS.convergence = function(el){
+  const C = cssv("--c"), N = [16500, 33900, 76200], mx = [39.3, 44.7, 46.2], p95 = [24.6, 27.8, 30.3];
+  const W = 720, H = 320, m = { l: 56, r: 24, t: 20, b: 48 }, lx = v => Math.log10(v), X0 = lx(12000), X1 = lx(100000);
+  const sx = v => m.l + (lx(v) - X0) / (X1 - X0) * (W - m.l - m.r), sy = v => H - m.b - (v - 15) / (55 - 15) * (H - m.t - m.b);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
+  [15000, 20000, 30000, 50000, 75000, 100000].forEach(v => { S("line", { x1: sx(v), x2: sx(v), y1: sy(15), y2: sy(55), stroke: "#efede8" }, ax); S("text", { x: sx(v), y: H - m.b + 16, "text-anchor": "middle" }, ax, (v / 1000) + " k"); });
+  for (let y = 15; y <= 55; y += 10) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+  S("text", { x: W - m.r, y: H - 8, "text-anchor": "end" }, ax, "Nombre de nœuds (échelle log)"); S("text", { x: 8, y: 12 }, ax, "S22 dans la lame (MPa)");
+  // bande ±5 % autour du maillage fin
+  S("rect", { x: m.l, y: sy(46.2 * 1.05), width: W - m.l - m.r, height: sy(46.2 * .95) - sy(46.2 * 1.05), fill: C, opacity: .1 }, svg);
+  S("text", { x: m.l + 6, y: sy(46.2 * 1.05) - 5, style: `font:10px var(--mono);fill:${C}` }, svg, "± 5 % du maillage fin");
+  S("rect", { x: sx(33900) - 30, y: m.t, width: 60, height: sy(15) - m.t, fill: "#2f8a5a", opacity: .07 }, svg);
+  S("text", { x: sx(33900), y: m.t + 10, "text-anchor": "middle", style: "font:600 10px var(--mono);fill:#23683f" }, svg, "RETENU");
+  [[mx, C, "S22 max. lame"], [p95, "#9a988f", "S22 P95 lame"]].forEach(([v, c]) => {
+    S("path", { d: "M" + N.map((n, i) => sx(n) + "," + sy(v[i])).join(" L"), fill: "none", stroke: c, "stroke-width": 2.4 }, svg);
+    N.forEach((n, i) => { S("circle", { cx: sx(n), cy: sy(v[i]), r: 5, fill: "#fff", stroke: c, "stroke-width": 2.4 }, svg); S("text", { x: sx(n), y: sy(v[i]) - 10, "text-anchor": "middle", style: `font:600 11px var(--mono);fill:${c}` }, svg, String(v[i]).replace(".", ",")); });
+  });
+  el.innerHTML = `<p class="blk-t">Convergence de S22 dans la lame (ramenée à 1 080 N)</p><div class="card"></div><div class="cone-leg"><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${C}" stroke-width="2.6"/></svg>S22 max. dans la lame</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#9a988f" stroke-width="2.6"/></svg>S22 95ᵉ centile</span><span><i class="cone-sw"></i>± 5 % du maillage fin</span></div>`;
+  el.querySelector(".card").appendChild(svg);
 };
