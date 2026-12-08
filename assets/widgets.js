@@ -254,3 +254,17 @@ WIDGETS.convergence = function(el){
   el.innerHTML = `<p class="blk-t">Convergence de S22 dans la lame (ramenée à 1 080 N)</p><div class="card"></div><div class="cone-leg"><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${C}" stroke-width="2.6"/></svg>S22 max. dans la lame</span><span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="#9a988f" stroke-width="2.6"/></svg>S22 95ᵉ centile</span><span><i class="cone-sw"></i>± 5 % du maillage fin</span></div>`;
   el.querySelector(".card").appendChild(svg);
 };
+
+WIDGETS.flexion = function(el){
+  const D = FLEX_COURBES, C = cssv("--c");
+  const L = [["xy1", "XY 1 — à plat", "#3b6ea5", ""], ["xy2", "XY 2", "#3b6ea5", "5 4"], ["yz1", "YZ 1 — sur la tranche", C, ""], ["yz2", "YZ 2", C, "5 4"], ["z1", "XZ — debout", "#c27c14", ""], ["xy10", "XY creuse 10 % (export tronqué)", "#2f8a5a", "2 3"]];
+  const W = 720, H = 380, m = { l: 52, r: 16, t: 24, b: 44 }, xmax = 18, ymax = 550;
+  const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
+  for (let x = 0; x <= xmax; x += 2) { S("line", { x1: sx(x), x2: sx(x), y1: sy(0), y2: m.t, stroke: "#efede8" }, ax); S("text", { x: sx(x), y: H - m.b + 16, "text-anchor": "middle" }, ax, x); }
+  for (let y = 0; y <= ymax; y += 100) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: "#efede8" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
+  S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Flèche (mm)"); S("text", { x: 8, y: 12 }, ax, "Effort (N)");
+  L.forEach(([k, , c, d]) => S("path", { d: "M" + D[k].map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: c, "stroke-width": 2.2, "stroke-dasharray": d }, svg));
+  el.innerHTML = `<p class="blk-t">Courbes effort – flèche des éprouvettes (essais bruts)</p><div class="card"></div><div class="cone-leg">${L.map(([, l, c, d]) => `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${c}" stroke-width="2.4" ${d ? `stroke-dasharray="${d}"` : ""}/></svg>${l}</span>`).join("")}</div>`;
+  el.querySelector(".card").appendChild(svg);
+};
