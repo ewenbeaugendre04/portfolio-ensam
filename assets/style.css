@@ -287,3 +287,4 @@ body.in-projet .switch{display:none}
 .cone-leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font:.76rem var(--mono);color:var(--mut)}
 .cone-leg span{display:flex;align-items:center;gap:8px}
 .cone-sw{width:22px;height:12px;border-radius:3px;background:var(--c);opacity:.18}
+.vids video{max-height:560px;width:100%;object-fit:contain;background:#111}
