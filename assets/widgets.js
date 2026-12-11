@@ -221,9 +221,10 @@ WIDGETS.cone = function(el, cfg){
   el.querySelector(".cone").appendChild(svg);
 };
 
-WIDGETS.momentAngle = function(el){
+WIDGETS.momentAngle = function(el, cfg){
   const D = MA_COURBES, C = cssv("--c");
-  const L = [["nu", "72 kg pied nu", "#2f7fbf"], ["pro", "72 kg avec prothèse", "#d08a1f"], ["b1", "Pied v1 — roll over shape bloc 1 (× 3,74)", "#9a988f"], ["b2", "Pied v2 — roll over shape bloc 2 (× 3,74)", C]];
+  let L = [["nu", "72 kg pied nu", "#2f7fbf"], ["pro", "72 kg avec prothèse", "#d08a1f"], ["b1", "Pied v1 — roll over shape bloc 1 (× 3,74)", "#9a988f"], ["b2", "Pied v2 — roll over shape bloc 2 (× 3,74)", C]];
+  if (cfg && cfg.sans) L = L.filter(l => !cfg.sans.includes(l[0]));
   const W = 720, H = 400, m = { l: 56, r: 16, t: 16, b: 44 }, x0 = -12, x1 = 18, y0 = -120, y1 = 30;
   const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
@@ -231,7 +232,7 @@ WIDGETS.momentAngle = function(el){
   for (let y = y0; y <= y1; y += 20) { S("line", { x1: m.l, x2: W - m.r, y1: sy(y), y2: sy(y), stroke: y ? "#efede8" : "#9a988f" }, ax); S("text", { x: m.l - 8, y: sy(y) + 3, "text-anchor": "end" }, ax, y); }
   S("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, "Angle de cheville (°)  [+ flexion plantaire / − flexion dorsale]"); S("text", { x: 8, y: 12 }, ax, "Moment (N·m)");
   L.forEach(([k, , c]) => S("path", { d: "M" + D[k].map(p => sx(p[0]) + "," + sy(p[1])).join(" L"), fill: "none", stroke: c, "stroke-width": k === "b2" ? 3 : 2, opacity: k === "b1" ? .8 : 1, "stroke-dasharray": k === "b1" ? "6 4" : "" }, svg));
-  el.innerHTML = `<p class="blk-t">Moment – angle de la cheville pendant l'appui</p><div class="card"></div><div class="cone-leg">${L.map(([, l, c], i) => `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${c}" stroke-width="2.6" ${i === 2 ? 'stroke-dasharray="6 4"' : ""}/></svg>${l}</span>`).join("")}</div>`;
+  el.innerHTML = `<p class="blk-t">Moment – angle de la cheville pendant l'appui</p><div class="card"></div><div class="cone-leg">${L.map(([, l, c], i) => `<span><svg width="26" height="10"><line x1="0" y1="5" x2="26" y2="5" stroke="${c}" stroke-width="2.6" ${L[i][0] === "b1" ? 'stroke-dasharray="6 4"' : ""}/></svg>${l}</span>`).join("")}</div>`;
   el.querySelector(".card").appendChild(svg);
 };
 WIDGETS.convergence = function(el){
