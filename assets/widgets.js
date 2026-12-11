@@ -223,7 +223,7 @@ WIDGETS.cone = function(el, cfg){
 
 WIDGETS.momentAngle = function(el){
   const D = MA_COURBES, C = cssv("--c");
-  const L = [["nu", "72 kg pied nu", "#2f7fbf"], ["pro", "72 kg avec prothèse", "#d08a1f"], ["b1", "Pied v1 — ROS bloc 1 (× 3,74)", "#9a988f"], ["b2", "Pied v2 — ROS bloc 2 (× 3,74)", C]];
+  const L = [["nu", "72 kg pied nu", "#2f7fbf"], ["pro", "72 kg avec prothèse", "#d08a1f"], ["b1", "Pied v1 — roll over shape bloc 1 (× 3,74)", "#9a988f"], ["b2", "Pied v2 — roll over shape bloc 2 (× 3,74)", C]];
   const W = 720, H = 400, m = { l: 56, r: 16, t: 16, b: 44 }, x0 = -12, x1 = 18, y0 = -120, y1 = 30;
   const sx = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), sy = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
