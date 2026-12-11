@@ -46,3 +46,4 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | calcul_quad3.py (joint) | — | mef (script téléchargeable) | 11/12/2026 |
 | acv.html (version web du classeur ACV) | — | ecobilan | 11/12/2026 |
 | STL_Pied_final.stl, Pied_prothétique TD2.stl, ScreenRecording 11/12 (joints) | — | cao (STL pied 1 et 2), mef (VM/S11/S22/S33 pied n°2) | 11/12/2026 |
+| TP_Flexion_3_points_-_creuses.xlsx (joint) | — | mat (éprouvettes creuses 10 % complètes) | 11/12/2026 |
