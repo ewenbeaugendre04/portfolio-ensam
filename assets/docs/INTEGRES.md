@@ -41,3 +41,4 @@ Utilisé par la tâche « Portfolio — intégrer les nouveaux docs du Drive » 
 | IMG_0920.mov (joint dans la conversation) | — | pied2 (vidéo ROS bloc 2 → essai2-ros.mp4) | 08/12/2026 |
 | IMG_0923 / IMG_0595 / IMG_0594 (joints) | — | pied2 (montage Instron, photos du pied n°2) | 08/12/2026 |
 | Courbes abaqus.xlsx (14 h 14, feuilles Final / Final Expe) | 1aigSAARZQCo0UvIZDi2WGpjAYNyuvQJz | pied2 (essai Instron pied n°2 + simulation finale) | 08/12/2026 |
+| Soutenance Bloc 2 (pptx joint) | — | cdc, marche, mat, essai1, mef, ecobilan, pied2 | 11/12/2026 |

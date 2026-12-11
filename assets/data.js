@@ -145,7 +145,9 @@ const PROJETS = {
           { type: "barres", titre: "Hiérarchisation des fonctions", unite: "%", items: [{ label: "FC3 Environnement", val: 26 }, { label: "FP1 Se déplacer", val: 23 }, { label: "FC5 Confort", val: 15 }, { label: "FC6 Dimensions", val: 15 }, { label: "FC1 Impression 3D", val: 13 }, { label: "FC4 Durée de vie", val: 8 }, { label: "FC2 Coût", val: 0 }] },
           { type: "texte", fond: "sombre", titre: "Ce qu'on en retient", html: "<p>FC3 et FP1 pèsent à elles deux environ 50 % : <b>la sécurité mécanique de l'enfant passe avant le coût</b>. Ce sont elles qui guident le dimensionnement : résister à 1 080 N avec un coefficient de 4, tout en gardant une flèche de 23 mm pour le confort.</p>" },
           { type: "docs", items: [{ nom: "Rendu cahier des charges fonctionnel (30/09/2026)", lien: "assets/docs/cahier-des-charges.pdf" }, { nom: "Soutenance bloc 1", lien: "assets/docs/soutenance-bloc1.pdf" }] },
-          { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Besoin : enfant de 8 ans amputé, 27 kg, pointure 35. Critères dimensionnants : <b>1 080 N sans rupture</b> (FP1) et <b>23 mm sous 270 N</b> (FC5), pied <b>monobloc imprimé</b> (FC1). FC3 et FP1 pèsent ≈ 50 % : la tenue mécanique prime sur le coût.</p>" }
+          { type: "texte", fond: "teinte", titre: "Flèche cible révisée après l'analyse de marche", html: "<p>Les 23 mm de FC5 ont été vérifiés a posteriori sur la marche : la flèche à l'avant-pied correspond à une rotation de cheville θ, avec un bras de levier <b>d ≈ 165 mm</b> (cheville → point d'appui).</p>" },
+          { type: "equation", titre: "Flèche cible déduite de la marche", formule: "f = d · tan θ = 165 · tan 7,7° = 22,3 mm", legende: "θ = 7,7° : flexion dorsale max. du pied nu. Référence : le pied sain, pas la prothèse. 22,3 mm ≈ 23 mm : FC5 confirmée" },
+          { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Besoin : enfant de 8 ans amputé, 27 kg, pointure 35. Critères dimensionnants : <b>1 080 N sans rupture</b> (FP1, 270 N × 4) et <b>23 mm sous 270 N</b> (FC5), confirmés par la marche (22,3 mm pour 7,7° de flexion dorsale), pied <b>monobloc imprimé</b> (FC1). FC3 + FP1 ≈ 50 % : la tenue mécanique prime sur le coût.</p>" }
         ] },
 
       /* ---------------------------------------------------------- 02 */
@@ -252,6 +254,7 @@ const PROJETS = {
             ["XZ — debout", "2 570", "≈ 2 310"]] },
           { type: "texte", fond: "teinte", titre: "Vers un modèle de dimensionnement", html: "<p>Nous proposons un moment quadratique équivalent pour la section creuse, fonction de la largeur b, de la hauteur h, de l'épaisseur des parois e, du taux de remplissage ρ et de l'efficacité du motif k (≈ 0,3 pour un Grid à ±45°). Appliqué à notre éprouvette (L = 128, e = 2,4, b = 15, h = 8, k = 0,3, ρ = 0,1), ce <b>modèle I_eq</b> sera réutilisé pour dimensionner le pied. [Équation à ajouter]</p>" },
           { type: "docs", items: [{ nom: "TP flexion 3 points", lien: "assets/docs/tp-flexion-3-points.pdf" }, { nom: "TP1 CES — lame & emboîture", lien: "assets/docs/tp1-ces-lame-emboiture.pdf" }, { nom: "TP2 CES — choix des matériaux", lien: "assets/docs/tp-ces-choix-materiaux.pdf" }] },
+          { type: "equation", titre: "Module retenu pour la simulation", formule: "3 150 (fiche) → 2 970 (YZ plein, mesuré) → × 0,9 (pied creux) = 2 670 MPa", legende: "× 0,9 : éprouvette creuse 10 % −15 % de raideur mesurée → pied à 20 % : −10 % estimé. Le pied n°1 avait été dimensionné à 2 894 MPa (isotrope, plein) : flèche sous-estimée de ≈ 8 %" },
           { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>PLA en FDM retenu (coût, imprimabilité). Le PLA imprimé est anisotrope : <b>69,4 MPa en XZ</b> contre 93,5 en YZ. Conséquences : impression à plat, matière en périphérie, E = 2 670 MPa et admissible 46 MPa pour la MEF.</p>" }
         ] },
 
@@ -304,7 +307,13 @@ const PROJETS = {
           { type: "texte", fond: "couleur", titre: "Limite : deux références opposées", html: "<p>La marche demande une lame plus souple ; l'essai n°1 (28,2 mm à 270 N contre 23 mm, FC5) un pied plus raide. La référence reste une prothèse adulte, ramenée à l'enfant par la charge et la pointure : elle guide le réglage mais ne valide pas à elle seule le cahier des charges enfant. Compromis possible : raidir l'attaque et ajouter la butée sans assouplir la lame au-delà de FC5.</p>" },
           { type: "liste", titre: "Hypothèses", items: ["Cheville au milieu des malléoles : 1 cm d'erreur ≈ 8 N·m à 800 N", "Marqueurs cutanés (marche) ou sur la chaussure (ROS) : une partie du décalage angulaire peut en venir", "Un cycle par essai en marche, cycles moyennés pour ROS ; raideurs par zone : régression linéaire sur la montée en charge. Mise à l'échelle ROS : × 72/30 (charge) × rapport des pointures (bras de levier) = × 3,74"] },
           { type: "bilan", reussites: ["Courbes moment – angle pied nu, prothèse et pied v1 obtenues et comparées", "Raideur moyenne du pied v1 proche de la prothèse"], difficultes: ["Attaque trop souple, lame trop raide en flexion dorsale", "Pas de butée en fin de course"] },
-          { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Le pied n°2 corrige l'attaque (6,4 contre 7,5 N·m/° pour la prothèse) mais reste trop raide en flexion dorsale (10,3 contre 4,4) et décalé de ≈ 8° vers la flexion dorsale. Prochaine itération : assouplir la lame et ajouter la butée.</p>" }
+          { type: "texte", fond: "couleur", titre: "Référence retenue : le pied nu", html: "<p>Pour un enfant, la cible est le comportement d'une cheville saine, pas celui d'une prothèse adulte. Les deux pieds sont donc jugés par rapport au <b>pied nu</b>.</p>" },
+          { type: "tableau", titre: "Pieds n°1 et n°2 face au pied nu", entetes: ["", "Pied nu", "Pied n°1", "Pied n°2"], lignes: [
+            ["Raideur en flexion dorsale (N·m/°)", "12,6", "9,1 <span class='mut'>(−28 %)</span>", "<b>10,3</b> <span class='mut'>(−18 %)</span>"],
+            ["Flexion dorsale max.", "−7,7°", "−6,7°", "<b>−8,2° ✓</b>"],
+            ["Arrêt en fin de course", "oui", "non (pas de butée)", "<b>oui (butée)</b>"]] },
+          { type: "equation", titre: "Lien marche ↔ banc", formule: "f = d · tan θ  (d ≈ 165 mm)", legende: "Pied nu : 7,7° → 22,3 mm (cible FC5) · Pied n°1 : 28,2 mm au banc ≈ 9,7° → trop souple · Pied n°2 : 23,9 mm ≈ 8,2° = amplitude ROS mesurée ✓" },
+          { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Référence : le pied nu. Le pied n°1 est trop souple en flexion dorsale (−28 %) et n'a pas de butée. Le pied n°2 réduit l'écart à −18 % et sa butée arrête la rotation à −8,2° (pied nu −7,7°). Le banc le confirme : 23,9 mm = 165 · tan 8,2°.</p>" }
         ] },
 
 
@@ -329,6 +338,8 @@ const PROJETS = {
           { type: "citation", html: "Ordre de grandeur : la flèche varie en 1/E. Avec le module équivalent de l'éprouvette creuse (≈ 2 440 MPa) au lieu de 2 894 MPa, les 23 mm calculés deviennent environ 27 mm, proches des 28,2 mm mesurés. L'éprouvette n'est remplie qu'à 10 % : c'est une estimation, pas un recalage." },
           { type: "liste", titre: "Ce qu'il faut changer pour le pied n°2", items: ["Calculer avec un moment quadratique équivalent I_eq pour 20 % de remplissage et le module mesuré", "Évaluer la concentration de contrainte au coude par éléments finis, faute d'abaque pour une poutre en L, et adoucir le raccordement", "Dimensionner avec la résistance du sens XZ (debout) là où les couches sont sollicitées, ou changer l'orientation d'impression", "Passer à un modèle éléments finis, recalé sur cet essai, pour les grands déplacements"] },
           { type: "bilan", reussites: ["Deux cycles complets à 270 N avant la rupture", "Comportement quasi linéaire et réversible : 86 à 92 % de l'énergie restituée"], difficultes: ["Flèche de 28,2 mm à 270 N : la cible de 23 mm (FC5) n'est pas respectée", "Environ 2 mm de déplacement résiduel après décharge", "Rupture au coude à 270,4 N, 4 fois sous les 1 080 N visés (FP1)", "Décollement des couches à l'interface peau / remplissage 20 % : la peau y travaille comme dans le sens XZ (debout), le plus faible (cf. TP flexion 3 points)"] },
+          { type: "liste", titre: "Comment les couches travaillent dans le pied n°1", items: ["<b>Lame</b> : fibres parallèles à la flexion ≈ sens YZ (93,5 MPa)", "<b>Bras</b> : compression parallèle aux couches", "<b>Arrière du talon / coude</b> : effort perpendiculaire aux couches ≈ sens XZ (69,4 MPa) → <b>rupture</b>", "<b>Remplissage</b> : grille ±45°, 20 %", "<b>Peaux et parois</b> : 4 mm pleines"] },
+          { type: "texte", fond: "teinte", titre: "Écart à la cible révisée", html: "<p>Avec la cible déduite de la marche (22,3 mm, étape 01), le pied n°1 est <b>23 % trop souple</b> (28,2 mm) : sa flexion équivaut à ≈ 9,7° de rotation de cheville au lieu de 7,7°.</p>" },
           { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Flèche de <b>28,2 mm sous 270 N</b> (cible 23) et <b>rupture à 270,4 N</b> (cible 1 080) au coude, par décollement peau / remplissage dans le sens XZ. Le pied n°1 ne respecte ni FC5 ni FP1 : il faut raidir et renforcer le coude.</p>" }
         ] },
 
@@ -386,34 +397,34 @@ const PROJETS = {
           { type: "galerie", titre: "Contraintes dans les trois directions — nouveau pied", items: [{ src: "assets/img/mef-nouveau-s11.jpg", legende: "S11 (largeur) : faible partout" }, { src: "assets/img/mef-nouveau-s22.jpg", legende: "S22 (axe de la lame) : traction en bas, compression en haut" }, { src: "assets/img/mef-nouveau-s33-lame.jpg", legende: "S33 (hauteur) : concentrée dans la boucle" }] },
           { type: "texte-figure", fond: "teinte", titre: "La butée", html: "<p>[EXEMPLE] Ajoutée pour limiter la dorsiflexion comme une cheville naturelle. Contact à partir de […] mm de flèche, soit […]°.</p><p>L'analyse de marche donne la référence : 7,7° de flexion dorsale maximale pied nu et 10,4° avec prothèse (cf. étape 06). L'étape 06 propose un contact vers 8° de flexion dorsale et un arrêt vers 10°.</p>", src: "", legende: "Pied avec butée" },
           { type: "bilan", reussites: ["Simulation entièrement automatisée et paramétrée", "Essai compris dans les cônes de tolérance sur la première partie de la courbe", "Nouveau pied : flèche de 22,2 mm à 270 N et contraintes sous l'admissible à 1 080 N"], difficultes: ["Au-delà de 16 mm, craquements à l'essai : endommagement du PLA imprimé non modélisé, le modèle devient plus raide que le pied réel", "Convergence des contraintes dans la lame (S22) à compléter"] },
+          { type: "tableau", titre: "Du calcul RDM au modèle Abaqus recalé", entetes: ["", "RDM pied n°1", "Abaqus recalé"], lignes: [["Module E", "2 894 MPa, isotrope", "2 670 MPa (YZ − 10 %)"], ["Effort", "Ponctuel, fixe", "Plaque à 20°, μ = 0,15"], ["Modèle", "Poutre 1D pleine", "3D, tétraèdres C3D10"], ["Déplacements", "Petits", "Grands (NLgeom)"], ["Validité", "—", "≤ 16 mm (puis rupture)"]] },
           { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Modèle validé jusqu'à 16 mm (essai dans les cônes de tolérance), μ = 0,15, maillage de 33 900 nœuds (S22 à 3 % du maillage fin). Nouveau pied : <b>22,2 mm sous 270 N</b> et <b>44,5 MPa à 1 080 N</b> (admissible 46 MPa).</p>" }
         ] },
 
       /* ---------------------------------------------------------- 09 */
-      { id: "ecobilan", court: "Écobilan", titre: "Écobilan — impact environnemental du pied", statut: "a-venir",
-        intro: "Objectif : évaluer l'impact environnemental du pied sur tout son cycle de vie, de la matière première à la fin de vie, et repérer les leviers pour le réduire.",
+      { id: "ecobilan", court: "Écobilan", titre: "Écobilan — ACV simplifiée", statut: "fait",
+        intro: "Objectif : comparer l'impact climatique du pied PLA à celui d'une lame carbone, sur une même fonction, et repérer les leviers de réduction.",
         blocs: [
-          { type: "texte", fond: "teinte", titre: "Pourquoi un écobilan ?", html: "<p>Un enfant qui grandit change de prothèse souvent : un pied conçu pour <b>6 mois</b> sera produit plusieurs fois. Son impact environnemental compte donc autant que son coût. Le cahier des charges prévoit déjà un <b>matériau recyclable</b> en fin de vie.</p>" },
-          { type: "etapes", titre: "Les phases du cycle de vie étudiées", items: [
-            { titre: "Matière", texte: "Production du filament PLA. [à compléter]" },
-            { titre: "Fabrication", texte: "Impression FDM : énergie consommée, rebuts et supports. [à compléter]" },
-            { titre: "Transport", texte: "[à compléter]" },
-            { titre: "Utilisation", texte: "Durée de vie visée de 6 mois, renouvellement avec la croissance. [à compléter]" },
-            { titre: "Fin de vie", texte: "Matériau recyclable (cf. cahier des charges). [à compléter]" }] },
-          { type: "tableau", titre: "Bilan par phase", entetes: ["Phase", "Énergie (MJ)", "CO₂ (kg éq.)", "Part du total"], lignes: [
-            ["Matière", "[…]", "[…]", "[…]"], ["Fabrication", "[…]", "[…]", "[…]"], ["Transport", "[…]", "[…]", "[…]"], ["Utilisation", "[…]", "[…]", "[…]"], ["Fin de vie", "[…]", "[…]", "[…]"]] },
-          { type: "texte", fond: "sombre", titre: "Leviers d'amélioration", html: "<p>[À VENIR] Ex. : remplissage et masse, durée d'impression, choix du filament, recyclage des pieds devenus trop petits.</p>" },
-          { type: "docs", items: [{ nom: "Écobilan", lien: "" }] }
+          { type: "texte", fond: "teinte", titre: "Unité fonctionnelle", html: "<p><b>Permettre à un enfant de 8 ans (27 kg) de marcher pendant 12 mois</b>, avec un pied qui tient 1 080 N sans rupture et fléchit d'≈ 23 mm sous 270 N.</p>" },
+          { type: "tableau", titre: "Scénarios comparés", entetes: ["", "Description"], lignes: [["S0", "Lame composite carbone (référence du marché)"], ["S1", "Pied PLA imprimé, 2 pieds sur 12 mois (durée de vie 6 mois), incinération"], ["S2", "Pied PLA imprimé, 1 pied sur 12 mois + recyclage"]] },
+          { type: "tableau", titre: "Réchauffement climatique par phase (kg CO₂ éq. / UF)", entetes: ["Phase", "S0 carbone", "S1 PLA", "S2 PLA optimisé"], lignes: [["Matières", "14,59", "0,20", "0,11"], ["Fabrication", "0,87", "0,42", "0,22"], ["Transport", "0,11", "0,07", "0,04"], ["Fin de vie", "0,57", "0,57", "0,34"], ["<b>Total</b>", "<b>16,14</b>", "<b>1,27</b>", "<b>0,71</b>"]] },
+          { type: "barres", titre: "Total par scénario", unite: "kg CO₂ éq.", items: [{ label: "S0 — lame carbone", val: 16.14, alerte: true }, { label: "S1 — pied PLA", val: 1.27 }, { label: "S2 — PLA, 12 mois + recyclage", val: 0.71 }] },
+          { type: "texte", fond: "sombre", titre: "Commentaire", html: "<p><b>S1 / S0 : −92 %</b>, la fibre de carbone représente 79 % de l'impact de S0. Point chaud de S1 : <b>l'incinération du PLA</b> (45 %). Doubler la durée de vie et recycler (S2) gagne encore <b>−44 %</b>.</p><p>Limite : indicateurs eau et eutrophisation partiels (données PLA manquantes). Source : classeur du TD ACV.</p>" },
+          { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Le pied PLA émet <b>12 fois moins</b> qu'une lame carbone (1,27 contre 16,14 kg CO₂ éq.). Levier principal : allonger la durée de vie à 12 mois et recycler, soit 0,71 kg CO₂ éq. — ce qui renforce l'enjeu de l'essai de fatigue.</p>" }
         ] },
 
-      /* ---------------------------------------------------------- 10 */
       { id: "pied2", court: "Essai 2 & conclusion", titre: "Pied n°2 : essais du bloc 2 & conclusion", statut: "en-cours",
         intro: "Objectif : vérifier que le pied n°2 respecte le cahier des charges (23 mm sous 270 N, 1 080 N sans rupture) et qu'il se rapproche du comportement d'une cheville, puis conclure.",
         blocs: [
+          { type: "etapes", titre: "Du pied n°1 au pied n°2 : ce qui change", items: [
+            { titre: "Boucle de cheville", texte: "Remplace le coude à 135° : plus d'angle vif là où le pied n°1 a rompu." },
+            { titre: "Butées avant et arrière", texte: "La boucle se referme en fin de course et raidit le pied, comme une cheville en butée." },
+            { titre: "Lame à épaisseur variable", texte: "Règle la flèche : 22,2 mm sous 270 N en simulation." },
+            { titre: "Modèle recalé", texte: "E = 2 670 MPa au lieu de 2 894 isotrope ; μ = 0,15 plaque / pied, 0,30 en auto-contact de la butée." }] },
           { type: "chiffres", titre: "Cibles", items: [{ val: "23 mm", label: "Flèche sous 270 N (FC5)" }, { val: "1 080 N", label: "Sans rupture (FP1)" }, { val: "≤ 46 MPa", label: "Contrainte admissible (MEF)" }, { val: "7,5 N·m/°", label: "Raideur à l'attaque de la prothèse (marche)" }] },
           { type: "galerie", titre: "Le pied n°2", items: [{ src: "assets/img/pied2-photo-1.jpg", legende: "Pied n°2 imprimé — boucle de cheville, lame à section variable" }, { src: "assets/img/pied2-photo-2.jpg", legende: "Vue côté latéral, adaptateur pyramidal monté" }] },
           { type: "galerie", titre: "Contrôle dimensionnel", items: [{ src: "assets/img/pied2-metrologie-1.jpg", legende: "Pied bridé sur la machine à mesurer tridimensionnelle (palpeur Renishaw)" }, { src: "assets/img/pied2-metrologie-2.jpg", legende: "Palpage du bras et de la plaque" }] },
-          { type: "tableau", titre: "Métrologie", entetes: ["Cote", "CAO (mm)", "Mesurée (mm)", "Écart"], lignes: [["[…]", "[…]", "[…]", "[…]"]] },
+          { type: "chiffres", titre: "Métrologie (MMT, cotes e, a, c)", items: [{ val: "± 0,2 mm", label: "Capabilité de l'imprimante Ultimaker" }, { val: "+ 0,17 mm", label: "Écart mesuré ✓" }] },
 
           { type: "texte", fond: "teinte", titre: "Essai 1 — banc Instron (flexion à 20°)", html: "<p><b>Objectif :</b> mesurer la flèche sous 270 N et la tenue à 1 080 N. <b>Protocole :</b> identique au pied n°1 — pied encastré par l'adaptateur, plaque inclinée de 20° sur l'avant-pied, déplacement imposé, effort mesuré.</p>" },
           { type: "texte-figure", titre: "Montage", html: "<p>Instron 5566, plateau sur l'avant-pied, pied monté sur son adaptateur pyramidal (08/12/2026).</p>", src: "assets/img/pied2-banc.jpg", legende: "Pied n°2 sur l'Instron 5566 (08/12/2026)" },
@@ -432,7 +443,9 @@ const PROJETS = {
 
           { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p><b>Le pied n°2 tient 1 080 N sans rompre</b> (×4 par rapport au pied n°1) et donne <b>23,9 mm sous 270 N</b>, à 0,4 mm de la limite de confort. La simulation prédit ces deux grandeurs à moins de 7 % près : le modèle Abaqus est validé pour la suite. En ROS, l'attaque est corrigée mais le pied reste trop raide en flexion dorsale.</p>" },
           { type: "liste", titre: "Perspectives", items: ["Raidir légèrement la lame pour gagner 0,4 mm sous 270 N (FC5), tout en l'assouplissant en flexion dorsale (ROS) : compromis à arbitrer en MEF", "Ramener le moment nul vers la flexion plantaire (orientation de la plaque)", "Intégrer la butée (contact vers −8°, arrêt vers −10°)", "Essai de fatigue pour valider les 6 mois d'utilisation (FC4)"] },
-          { type: "docs", items: [{ nom: "Présentation finale", lien: "" }] }
+          { type: "bilan", titre: "Bilan du projet", reussites: ["Démarche complète, du besoin à l'essai sur banc", "Pied n°2 : 1 080 N tenus sans rupture, simulation validée à 7 % près", "Premier prototype dimensionné à la main, limites des modèles analysées", "Matières du semestre reliées autour d'un même projet"], difficultes: ["Ni fatigue sur 6 mois, ni chocs testés (FC4)", "Marche de référence adulte, mise à l'échelle", "Comportement réel d'une impression en couches non simulé (un seul module isotrope)"] },
+          { type: "liste", titre: "Retour d'expérience", items: ["Mesurer la résistance du matériau avant de dimensionner", "Le coude est une zone critique invisible au modèle poutre", "Le déplacement du point d'effort est invisible en modèle poutre", "L'orientation d'impression est un choix de conception", "Toujours partir du cas le plus défavorable : la sécurité de l'enfant"] },
+          { type: "docs", items: [{ nom: "Soutenance bloc 2", lien: "assets/docs/soutenance-bloc2.pdf" }] }
         ] }
     ]
   }
