@@ -403,14 +403,39 @@ const PROJETS = {
 
       /* ---------------------------------------------------------- 09 */
       { id: "ecobilan", court: "Écobilan", titre: "Écobilan — ACV simplifiée", statut: "fait",
-        intro: "Objectif : comparer l'impact climatique du pied PLA à celui d'une lame carbone, sur une même fonction, et repérer les leviers de réduction.",
+        intro: "Objectif : comparer l'impact environnemental du pied PLA à celui d'une lame carbone du marché, sur une même fonction, et en déduire une reconception plus sobre.",
         blocs: [
-          { type: "texte", fond: "teinte", titre: "Unité fonctionnelle", html: "<p><b>Permettre à un enfant de 8 ans (27 kg) de marcher pendant 12 mois</b>, avec un pied qui tient 1 080 N sans rupture et fléchit d'≈ 23 mm sous 270 N.</p>" },
-          { type: "tableau", titre: "Scénarios comparés", entetes: ["", "Description"], lignes: [["S0", "Lame composite carbone (référence du marché)"], ["S1", "Pied PLA imprimé, 2 pieds sur 12 mois (durée de vie 6 mois), incinération"], ["S2", "Pied PLA imprimé, 1 pied sur 12 mois + recyclage"]] },
-          { type: "tableau", titre: "Réchauffement climatique par phase (kg CO₂ éq. / UF)", entetes: ["Phase", "S0 carbone", "S1 PLA", "S2 PLA optimisé"], lignes: [["Matières", "14,59", "0,20", "0,11"], ["Fabrication", "0,87", "0,42", "0,22"], ["Transport", "0,11", "0,07", "0,04"], ["Fin de vie", "0,57", "0,57", "0,34"], ["<b>Total</b>", "<b>16,14</b>", "<b>1,27</b>", "<b>0,71</b>"]] },
-          { type: "barres", titre: "Total par scénario", unite: "kg CO₂ éq.", items: [{ label: "S0 — lame carbone", val: 16.14, alerte: true }, { label: "S1 — pied PLA", val: 1.27 }, { label: "S2 — PLA, 12 mois + recyclage", val: 0.71 }] },
-          { type: "texte", fond: "sombre", titre: "Commentaire", html: "<p><b>S1 / S0 : −92 %</b>, la fibre de carbone représente 79 % de l'impact de S0. Point chaud de S1 : <b>l'incinération du PLA</b> (45 %). Doubler la durée de vie et recycler (S2) gagne encore <b>−44 %</b>.</p><p>Limite : indicateurs eau et eutrophisation partiels (données PLA manquantes). Source : classeur du TD ACV.</p>" },
-          { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Le pied PLA émet <b>12 fois moins</b> qu'une lame carbone (1,27 contre 16,14 kg CO₂ éq.). Levier principal : allonger la durée de vie à 12 mois et recycler, soit 0,71 kg CO₂ éq. — ce qui renforce l'enjeu de l'essai de fatigue.</p>" }
+          { type: "texte", fond: "teinte", titre: "Unité fonctionnelle et frontières", html: "<p><b>UF :</b> permettre à un enfant de 8 ans (27 kg, pointure 35), amputé transtibial, de marcher <b>12 mois</b> avec un pied qui tient 1 080 N sans rupture et fléchit d'≈ 23 mm sous 270 N.</p><p><b>Frontières :</b> berceau → tombe (matières et chutes, fabrication, transports, utilisation, fin de vie sans crédit). <b>Exclus</b> (communs ou < 1 %) : adaptateur pyramidal, visserie, emboîture, chaussure, imprimante, emballage.</p>" },
+          { type: "tableau", titre: "Trois scénarios", entetes: ["", "Produit", "Masse / pied", "Durée de vie", "Pieds / UF", "Fin de vie"], lignes: [
+            ["S0", "Lame carbone / époxy + coque PU (type Össur Flex-Foot Junior)", "350 g", "12 mois", "1", "70 % incinération / 30 % décharge"],
+            ["S1", "Pied n°2 PLA imprimé (FDM)", "150 g (+10 % de pertes)", "6 mois", "<b>2</b>", "70 % incinération / 30 % décharge"],
+            ["S2", "PLA renforcé : parois 5 mm, talon gyroïde 15 %", "170 g (+5 %)", "<b>12 mois</b>", "1", "<b>100 % recyclage</b> (reprise)"]] },
+          { type: "tableau", titre: "Réchauffement climatique par phase (kg CO₂ éq. / UF)", entetes: ["Phase", "S0 carbone", "S1 PLA", "S2 PLA reconçu"], lignes: [["Matières", "14,59", "0,21", "0,11"], ["Fabrication", "0,87", "0,42", "0,23"], ["Transport", "0,11", "0,07", "0,04"], ["Utilisation", "0", "0", "0"], ["Fin de vie", "0,57", "0,57", "0,34"], ["<b>Total</b>", "<b>16,14</b>", "<b>1,27</b> <span class='mut'>(−92 %)</span>", "<b>0,71</b> <span class='mut'>(−44 % / S1)</span>"]] },
+          { type: "barres", titre: "Total par scénario", unite: "kg CO₂ éq.", items: [{ label: "S0 — lame carbone", val: 16.14, alerte: true }, { label: "S1 — pied PLA", val: 1.27 }, { label: "S2 — PLA reconçu", val: 0.71 }] },
+          { type: "tableau", titre: "Points critiques", entetes: ["Poste", "Part", "Cause"], lignes: [
+            ["Fibre de carbone (S0)", "79 % du GWP de S0", "72,3 kg CO₂ éq./kg de fibre"],
+            ["Incinération du PLA (S1)", "45 % du GWP de S1", "Le CO₂ absorbé par le maïs (−1,83 kg/kg) est relâché"],
+            ["Électricité d'impression (S1)", "21 % du GWP, 98 % de l'eau", "≈ 9 h d'impression à 120 W, deux fois par an"],
+            ["Matière PLA (S1)", "16 % du GWP", "0,62 kg CO₂ éq./kg (bilan biogénique inclus)"]] },
+          { type: "tableau", titre: "Sensibilité (GWP de S1 ou S0, kg CO₂ éq./UF)", entetes: ["Variante", "Valeur", "Écart", "S1 / S0"], lignes: [
+            ["S0 avec fibre à 31 kg/kg (médiane)", "8,87", "−45 %", "−86 %"],
+            ["S1 imprimé avec le mix électrique allemand", "2,16", "+70 %", "−87 %"],
+            ["S1 en fin de vie 100 % incinération", "1,50", "+18 %", "−91 %"],
+            ["S1 avec durée de vie de 3 mois (N = 4)", "2,53", "+100 %", "−84 %"],
+            ["S1 avec électricité FR ADEME 2024", "1,13", "−11 %", "−93 %"]] },
+          { type: "texte", fond: "sombre", titre: "Commentaire", html: "<p>Le pied PLA émet <b>12 fois moins</b> qu'une lame carbone, et l'écart reste ≥ 84 % dans toutes les variantes testées. Le premier poste de S1 n'est pas la matière mais sa <b>combustion en fin de vie</b>. Le levier dominant est la <b>durée de vie</b> : passer de 6 à 12 mois divise tous les flux par 2.</p><p>Limites : eutrophisation et eau partielles (pas de donnée PLA) ; eau connue : 2,88 m³ éq. pour S0 contre 1,40 pour S1 (sous-total).</p>" },
+          { type: "tableau", titre: "Exigences environnementales pour S2", entetes: ["", "Exigence", "S1", "Cible S2"], lignes: [
+            ["ENV01", "Durée de vie sans rupture ni perte de raideur > 10 %", "6 mois", "<b>12 mois</b>"],
+            ["ENV02", "GWP par UF", "1,27", "0,76 (atteint : 0,71)"],
+            ["ENV03", "PLA acheté par UF", "0,33 kg", "0,20 kg"],
+            ["ENV04", "Pertes d'impression", "10 %", "≤ 5 %"],
+            ["ENV05", "PLA repris et recyclé", "0 %", "100 %"],
+            ["ENV06", "Énergie d'impression par UF", "2,38 kWh", "1,26 kWh"]] },
+          { type: "etapes", titre: "Reconception S2 : pistes 1 + 3", items: [
+            { titre: "① Pied renforcé (retenu)", texte: "Parois 5 mm et plein sur 40 mm dans la zone de flexion, talon gyroïde 15 %, congés agrandis à la jonction lame-plaque : 12 mois, N = 1." },
+            { titre: "② Allègement seul (écarté)", texte: "150 → 120 g : −20 % de matière, mais risque de rupture ; si la durée de vie baisse, le gain disparaît." },
+            { titre: "③ Reprise et recyclage (retenu)", texte: "L'orthoprothésiste reprend le pied, envoyé à un recycleur de filament ; marquage « PLA — à rapporter » gravé dans la semelle." }] },
+                    { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>S1 réduit le GWP de <b>92 %</b> par rapport à la lame carbone (1,27 contre 16,14 kg CO₂ éq./UF). La reconception S2 (pied renforcé pour 12 mois + recyclage) gagne encore <b>44 %</b> (0,71 kg). Condition : <b>réussir l'essai de fatigue</b> sur 12 mois — le même essai que celui manquant pour valider FC4.</p>" }
         ] },
 
       { id: "pied2", court: "Essai 2 & conclusion", titre: "Pied n°2 : essais du bloc 2 & conclusion", statut: "en-cours",
