@@ -453,7 +453,7 @@ const PROJETS = {
           { type: "docs", items: [{ nom: "Classeur ACV complet (version web)", lien: "assets/docs/acv.html" }, { nom: "Classeur ACV .xlsx (TD écoconception, J. Hidalgo Crespo)", lien: "assets/docs/acv-pied-prothetique.xlsx" }, { nom: "Soutenance bloc 2", lien: "assets/docs/soutenance-bloc2.pdf" }] }
         ] },
 
-      { id: "pied2", court: "Essai 2 & conclusion", titre: "Pied n°2 : essais du bloc 2 & conclusion", statut: "en-cours",
+      { id: "pied2", court: "Essai 2 & conclusion", titre: "Pied n°2 : essais du bloc 2 & conclusion", statut: "fait",
         intro: "Objectif : vérifier que le pied n°2 respecte le cahier des charges (23 mm sous 270 N, 1 080 N sans rupture) et qu'il se rapproche du comportement d'une cheville, puis conclure.",
         blocs: [
           { type: "etapes", titre: "Du pied n°1 au pied n°2 : ce qui change", items: [
