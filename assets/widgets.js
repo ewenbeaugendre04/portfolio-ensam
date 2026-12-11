@@ -258,7 +258,7 @@ WIDGETS.convergence = function(el){
 
 WIDGETS.flexion = function(el){
   const D = FLEX_COURBES, C = cssv("--c");
-  const L = [["xy1", "XY 1 — à plat", "#3b6ea5", ""], ["xy2", "XY 2", "#3b6ea5", "5 4"], ["yz1", "YZ 1 — sur la tranche", C, ""], ["yz2", "YZ 2", C, "5 4"], ["z1", "XZ — debout", "#c27c14", ""], ["xy10", "XY creuse 10 % (export tronqué)", "#2f8a5a", "2 3"]];
+  const L = [["xy1", "XY 1 — à plat", "#3b6ea5", ""], ["xy2", "XY 2", "#3b6ea5", "5 4"], ["yz1", "YZ 1 — sur la tranche", C, ""], ["yz2", "YZ 2", C, "5 4"], ["z1", "XZ — debout", "#c27c14", ""], ["xy10", "XY creuse 10 %", "#2f8a5a", "2 3"]];
   const W = 720, H = 380, m = { l: 52, r: 16, t: 24, b: 44 }, xmax = 18, ymax = 550;
   const sx = v => m.l + v / xmax * (W - m.l - m.r), sy = v => H - m.b - v / ymax * (H - m.t - m.b);
   const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, class: "w-svg" }), ax = S("g", { class: "ax" }, svg);
