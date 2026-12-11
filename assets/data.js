@@ -402,7 +402,7 @@ const PROJETS = {
           { type: "bilan", reussites: ["Simulation entièrement automatisée et paramétrée", "Essai compris dans les cônes de tolérance sur la première partie de la courbe", "Nouveau pied : flèche de 22,2 mm à 270 N et contraintes sous l'admissible à 1 080 N"], difficultes: ["Au-delà de 16 mm, craquements à l'essai : endommagement du PLA imprimé non modélisé, le modèle devient plus raide que le pied réel", "Convergence des contraintes dans la lame (S22) à compléter"] },
           { type: "tableau", titre: "Du calcul RDM au modèle Abaqus recalé", entetes: ["", "RDM pied n°1", "Abaqus recalé"], lignes: [["Module E", "2 894 MPa, isotrope", "2 670 MPa (YZ − 10 %)"], ["Effort", "Ponctuel, fixe", "Plaque à 20°, μ = 0,15"], ["Modèle", "Poutre 1D pleine", "3D, tétraèdres C3D10"], ["Déplacements", "Petits", "Grands (NLgeom)"], ["Validité", "—", "≤ 16 mm (puis rupture)"]] },
           { type: "texte", fond: "couleur", titre: "Conclusion", html: "<p>Modèle validé jusqu'à 16 mm (essai dans les cônes de tolérance), μ = 0,15, maillage de 33 900 nœuds (S22 à 3 % du maillage fin). Nouveau pied : <b>22,2 mm sous 270 N</b> et <b>44,5 MPa à 1 080 N</b> (admissible 46 MPa).</p>" },
-          { type: "docs", items: [{ nom: "Soutenance bloc 2", lien: "assets/docs/soutenance-bloc2.pdf" }] }
+          { type: "docs", items: [{ nom: "Script Python Abaqus/CAE — calcul_quad3.py (645 lignes)", lien: "assets/docs/calcul_quad3.py" }, { nom: "Soutenance bloc 2", lien: "assets/docs/soutenance-bloc2.pdf" }] }
         ] },
 
       /* ---------------------------------------------------------- 09 */
